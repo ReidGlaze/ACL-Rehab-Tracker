@@ -48,3 +48,22 @@ test('long messages are cut at a sentence boundary', () => {
   assert.ok(short.length <= 140);
   assert.match(short, /\.$/);
 });
+
+test('language is optional and English is unchanged without it', () => {
+  const { normalizeLanguage } = require('../lib/kneeCheckCore');
+  const imageBase64 = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0]).toString('base64');
+  const plain = validateKneeCheckRequest({ imageBase64, measurementType: 'flexion' });
+  assert.deepEqual(Object.keys(plain).sort(), ['imageBase64', 'measurementType']);
+  for (const value of [undefined, null, 'en', 'en-US', 'fr', '', 42, {}]) {
+    assert.equal(normalizeLanguage(value), undefined);
+    const request = validateKneeCheckRequest({ imageBase64, measurementType: 'flexion', language: value });
+    assert.equal(request.language, undefined);
+    assert.equal(buildKneeCheckPrompt(request), buildKneeCheckPrompt({ measurementType: 'flexion' }));
+  }
+  assert.equal(normalizeLanguage('es-MX'), 'es');
+  assert.equal(normalizeLanguage('pt_BR'), 'pt');
+  assert.equal(normalizeLanguage('VI'), 'vi');
+  assert.equal(normalizeLanguage('ru'), 'ru');
+  assert.doesNotMatch(buildKneeCheckPrompt({ measurementType: 'flexion' }), /Write "message" in/);
+  assert.match(buildKneeCheckPrompt({ measurementType: 'flexion', language: 'pt' }), /Write "message" in Brazilian Portuguese/);
+});

@@ -19,6 +19,27 @@ export interface KneePhotoCheck {
 export interface KneeCheckRequest {
   imageBase64: string;
   measurementType: KneeMeasurementType;
+  /** Language for the patient-facing message. Absent means English, exactly as before. */
+  language?: KneeCheckLanguage;
+}
+
+/** Languages the app is translated into. English is the default and is never sent. */
+export const KNEE_CHECK_LANGUAGES = {
+  es: "Latin American Spanish",
+  pt: "Brazilian Portuguese",
+  vi: "Vietnamese",
+  ru: "Russian",
+} as const;
+export type KneeCheckLanguage = keyof typeof KNEE_CHECK_LANGUAGES;
+
+/**
+ * Reads the optional `language` field. Anything missing, malformed or unsupported (including
+ * "en") gives undefined, so older apps and unknown locales keep getting English.
+ */
+export function normalizeLanguage(value: unknown): KneeCheckLanguage | undefined {
+  if (typeof value !== "string") return undefined;
+  const code = value.trim().toLowerCase().split(/[-_]/)[0];
+  return code in KNEE_CHECK_LANGUAGES ? (code as KneeCheckLanguage) : undefined;
 }
 
 const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
@@ -39,10 +60,16 @@ export function validateKneeCheckRequest(data: unknown): KneeCheckRequest {
   if (value.measurementType !== "extension" && value.measurementType !== "flexion") {
     throw new Error("Unknown measurement type.");
   }
-  return { imageBase64: image, measurementType: value.measurementType };
+  const language = normalizeLanguage(value.language);
+  return language
+    ? { imageBase64: image, measurementType: value.measurementType, language }
+    : { imageBase64: image, measurementType: value.measurementType };
 }
 
-export function buildKneeCheckPrompt(opts: { measurementType: KneeMeasurementType }): string {
+export function buildKneeCheckPrompt(opts: { measurementType: KneeMeasurementType; language?: KneeCheckLanguage }): string {
+  const languageNote = opts.language
+    ? `\nWrite "message" in ${KNEE_CHECK_LANGUAGES[opts.language]}, in plain everyday words. Keep the JSON keys and the "problem" value in English.`
+    : "";
   const movement =
     opts.measurementType === "flexion"
       ? "They are bending one knee as far as they can (knee flexion)."
@@ -64,7 +91,7 @@ Respond with ONLY this JSON, no markdown:
 {"ok": true, "problem": "none", "message": null}
 
 "problem" is one of: "none", "no_person", "framing" (too close: only the knee or part of the leg, not the body), "leg_cropped" (hip or foot of the measured leg cut off or hidden), "camera_angle" (not a side view of the leg), "quality" (too dark or blurry).
-When "ok" is false, "message" is ONE short, friendly sentence (under 120 characters) telling the patient what to change. Otherwise "message" is null.`;
+When "ok" is false, "message" is ONE short, friendly sentence (under 120 characters) telling the patient what to change. Otherwise "message" is null.${languageNote}`;
 }
 
 /** Keeps the note short for the phone screen, cutting at a sentence boundary rather than mid-word. */

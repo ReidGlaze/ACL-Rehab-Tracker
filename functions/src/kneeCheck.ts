@@ -51,7 +51,7 @@ export const checkKneePhoto = onCall(
           role: "user",
           parts: [
             { inlineData: { mimeType: "image/jpeg", data: data.imageBase64 } },
-            { text: buildKneeCheckPrompt({ measurementType: data.measurementType }) },
+            { text: buildKneeCheckPrompt({ measurementType: data.measurementType, language: data.language }) },
           ],
         }],
         config: {
@@ -64,7 +64,7 @@ export const checkKneePhoto = onCall(
       });
       const result = parseKneeCheckText(response.text);
       // Outcome and timing only; never the photo or the model's message.
-      console.info("checkKneePhoto", { ms: Date.now() - started, model: KNEE_CHECK_MODEL, type: data.measurementType, ok: result.ok, problem: result.problem });
+      console.info("checkKneePhoto", { ms: Date.now() - started, model: KNEE_CHECK_MODEL, type: data.measurementType, language: data.language ?? "en", ok: result.ok, problem: result.problem });
       return result;
     } catch (error) {
       const status = (error as { status?: number }).status;
