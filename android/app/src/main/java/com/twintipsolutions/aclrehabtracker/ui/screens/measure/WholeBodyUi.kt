@@ -1,5 +1,9 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.measure
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.platform.LocalContext
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.stringResource
 import android.graphics.Bitmap
 import android.media.AudioManager
 import android.media.ToneGenerator
@@ -82,7 +86,7 @@ import kotlin.math.roundToInt
 @Composable
 fun BetaTag(modifier: Modifier = Modifier) {
     Text(
-        text = "Beta",
+        text = stringResource(R.string.beta),
         fontSize = 11.sp,
         fontWeight = FontWeight.SemiBold,
         color = AppColors.Primary,
@@ -111,13 +115,15 @@ private fun PlainTag(text: String) {
 /** The row on the Measure tab that shows which method is in use and opens the chooser. */
 @Composable
 fun MeasureModeRow(mode: MeasureMode, onClick: () -> Unit) {
+    val context = LocalContext.current
+    val rowDescription = stringResource(R.string.mode_row_description, mode.spokenTitle(context))
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(AppColors.Surface)
-            .clickable(onClickLabel = "Opens the method chooser", onClick = onClick)
-            .semantics(mergeDescendants = true) { contentDescription = "Measuring method: ${mode.spokenTitle}" }
+            .clickable(onClickLabel = stringResource(R.string.mode_row_click_label), onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = rowDescription }
             .testTag("measureMode.row")
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -129,20 +135,21 @@ fun MeasureModeRow(mode: MeasureMode, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("Method", fontSize = 15.sp, color = AppColors.TextSecondary, maxLines = 1)
+            Text(stringResource(R.string.mode_row_method), fontSize = 15.sp, color = AppColors.TextSecondary, maxLines = 1)
             Text(
-                mode.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Text,
+                stringResource(mode.titleRes), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Text,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false)
             )
             if (mode.isBeta) BetaTag()
         }
-        Text("Change", fontSize = 15.sp, color = AppColors.Primary, maxLines = 1)
+        Text(stringResource(R.string.mode_row_change), fontSize = 15.sp, color = AppColors.Primary, maxLines = 1)
     }
 }
 
 /** Lets the user pick a measuring method and explains, briefly, what each one does. */
 @Composable
 fun MeasureModeSheet(selection: MeasureMode, onSelect: (MeasureMode) -> Unit, onDone: () -> Unit) {
+    val context = LocalContext.current
     Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
             modifier = Modifier
@@ -153,13 +160,15 @@ fun MeasureModeSheet(selection: MeasureMode, onSelect: (MeasureMode) -> Unit, on
                 .padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text("How do you want to measure?", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)
+            Text(stringResource(R.string.mode_sheet_title), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)
             Text(
-                "Both methods save to the same history. You can switch any time.",
+                stringResource(R.string.mode_sheet_subtitle),
                 fontSize = 15.sp, color = AppColors.TextSecondary
             )
             MeasureMode.entries.forEach { mode ->
                 val isSelected = mode == selection
+                val optionDescription = "${mode.spokenTitle(context)}. ${stringResource(mode.summaryRes)}"
+                val optionState = stringResource(if (isSelected) R.string.common_selected else R.string.common_not_selected)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -168,8 +177,8 @@ fun MeasureModeSheet(selection: MeasureMode, onSelect: (MeasureMode) -> Unit, on
                         .border(2.dp, if (isSelected) AppColors.Primary else Color.Transparent, RoundedCornerShape(16.dp))
                         .clickable { onSelect(mode) }
                         .semantics(mergeDescendants = true) {
-                            contentDescription = "${mode.spokenTitle}. ${mode.summary}"
-                            stateDescription = if (isSelected) "Selected" else "Not selected"
+                            contentDescription = optionDescription
+                            stateDescription = optionState
                         }
                         .testTag("measureMode.${mode.key}")
                         .padding(16.dp),
@@ -177,11 +186,11 @@ fun MeasureModeSheet(selection: MeasureMode, onSelect: (MeasureMode) -> Unit, on
                 ) {
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(mode.title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Text)
-                            if (mode == MeasureMode.STANDARD) PlainTag("Default")
+                            Text(stringResource(mode.titleRes), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Text)
+                            if (mode == MeasureMode.STANDARD) PlainTag(stringResource(R.string.mode_default_tag))
                             if (mode.isBeta) BetaTag()
                         }
-                        Text(mode.summary, fontSize = 15.sp, color = AppColors.TextSecondary)
+                        Text(stringResource(mode.summaryRes), fontSize = 15.sp, color = AppColors.TextSecondary)
                     }
                     Box(
                         modifier = Modifier
@@ -203,19 +212,22 @@ fun MeasureModeSheet(selection: MeasureMode, onSelect: (MeasureMode) -> Unit, on
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("HOW WHOLE-BODY MODE WORKS", fontSize = 13.sp, color = AppColors.TextSecondary, letterSpacing = 1.sp)
+                    Text(
+                        stringResource(R.string.mode_explainer_heading), fontSize = 13.sp, color = AppColors.TextSecondary,
+                        letterSpacing = 1.sp, modifier = Modifier.weight(1f, fill = false)
+                    )
                     BetaTag()
                 }
                 ExplainerStep(
-                    1, "Whole body, side-on",
-                    "Prop your phone up or ask someone to take the photo. Head to feet in the picture, with the camera looking at the side of your leg."
+                    1, stringResource(R.string.mode_explainer_step1_title),
+                    stringResource(R.string.mode_explainer_step1_detail)
                 )
                 ExplainerStep(
-                    2, "Your phone measures the angle",
-                    "It marks your hip, knee and ankle and measures the angle between the lines. You see the lines on your photo and can drag a dot if one is off. Pinch the photo to zoom in."
+                    2, stringResource(R.string.mode_explainer_step2_title),
+                    stringResource(R.string.mode_explainer_step2_detail)
                 )
                 Text(
-                    "A close-up of just your knee won't work in this mode. Use Standard photo for those. Either way, this is for personal tracking and is not a medical device.",
+                    stringResource(R.string.mode_explainer_footer),
                     fontSize = 13.sp, color = AppColors.TextTertiary
                 )
             }
@@ -225,7 +237,7 @@ fun MeasureModeSheet(selection: MeasureMode, onSelect: (MeasureMode) -> Unit, on
                 modifier = Modifier.fillMaxWidth().height(52.dp).testTag("measureMode.done"),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.Primary),
                 shape = RoundedCornerShape(16.dp)
-            ) { Text("Done", fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
+            ) { Text(stringResource(R.string.common_done), fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
         }
     }
 }
@@ -309,7 +321,13 @@ fun PoseIllustration(type: MeasurementType, side: KneeSide?, modifier: Modifier 
 /** "How to pose" for Whole-body mode: one drawing per movement and four short rules. */
 @Composable
 fun PoseGuideSheet(type: MeasurementType, side: KneeSide?, onDone: () -> Unit) {
-    val legName = side?.let { "Your ${it.displayName.lowercase()} leg" } ?: "The leg you're measuring"
+    val legRule = stringResource(
+        when (side) {
+            KneeSide.LEFT -> R.string.pose_rule_left_leg
+            KneeSide.RIGHT -> R.string.pose_rule_right_leg
+            null -> R.string.pose_rule_measured_leg
+        }
+    )
     Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
             modifier = Modifier
@@ -321,7 +339,7 @@ fun PoseGuideSheet(type: MeasurementType, side: KneeSide?, onDone: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("How to pose", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)
+                Text(stringResource(R.string.pose_how_to), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = AppColors.Text)
                 BetaTag()
             }
             // The movement being measured now comes first.
@@ -339,14 +357,15 @@ fun PoseGuideSheet(type: MeasurementType, side: KneeSide?, onDone: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(movement.displayName, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Text)
-                        if (movement == type) PlainTag("Measuring now")
+                        Text(stringResource(movement.labelRes), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Text)
+                        if (movement == type) PlainTag(stringResource(R.string.pose_measuring_now))
                     }
                     PoseIllustration(movement, side)
                     Text(
-                        if (movement == MeasurementType.FLEXION)
-                            "Lie on your back and slide your heel in to bend the knee as far as it goes."
-                        else "Lie on your back and straighten the knee as far as it goes.",
+                        stringResource(
+                            if (movement == MeasurementType.FLEXION) R.string.pose_flexion_instruction
+                            else R.string.pose_extension_instruction
+                        ),
                         fontSize = 15.sp, color = AppColors.TextSecondary
                     )
                 }
@@ -361,14 +380,14 @@ fun PoseGuideSheet(type: MeasurementType, side: KneeSide?, onDone: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 listOf(
-                    "Side-on to the camera",
-                    "Whole body in the frame, head to feet",
-                    "Phone propped at knee height",
-                    "$legName nearest the camera",
+                    stringResource(R.string.pose_rule_side_on),
+                    stringResource(R.string.pose_rule_whole_body),
+                    stringResource(R.string.pose_rule_phone_height),
+                    legRule,
                 ).forEach { Text("•  $it", fontSize = 15.sp, color = AppColors.Text) }
             }
             Text(
-                "Sitting or standing works too, as long as the camera sees you from the side.",
+                stringResource(R.string.pose_footer),
                 fontSize = 13.sp, color = AppColors.TextTertiary
             )
             Button(
@@ -376,7 +395,7 @@ fun PoseGuideSheet(type: MeasurementType, side: KneeSide?, onDone: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().height(52.dp).testTag("poseGuide.done"),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.Primary),
                 shape = RoundedCornerShape(16.dp)
-            ) { Text("Got it", fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
+            ) { Text(stringResource(R.string.pose_got_it), fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
         }
     }
 }
@@ -403,7 +422,7 @@ class CountdownBeeper {
     }
 }
 
-enum class KneeJoint(val label: String) { HIP("Hip"), KNEE("Knee"), ANKLE("Ankle") }
+enum class KneeJoint(@StringRes val labelRes: Int) { HIP(R.string.joint_hip), KNEE(R.string.joint_knee), ANKLE(R.string.joint_ankle) }
 
 private const val MAX_ZOOM = 5f
 private const val DOUBLE_TAP_ZOOM = 2.5f
@@ -460,13 +479,16 @@ fun KneeKeypointEditor(
         )
         fun toScreen(p: NPoint, f: Rect) = Offset(f.left + p.x.toFloat() * f.width, f.top + p.y.toFloat() * f.height)
 
+        val photoDescription = stringResource(R.string.photo_marked_description)
+        val zoomDescription = if (isZoomed) stringResource(R.string.zoom_state_zoomed, zoom)
+        else stringResource(R.string.zoom_state_not_zoomed)
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
                 .testTag("keypoint.photo")
                 .semantics {
-                    contentDescription = "Photo with hip, knee and ankle marked"
-                    stateDescription = if (isZoomed) "Zoomed in %.1f times".format(zoom) else "Not zoomed"
+                    contentDescription = photoDescription
+                    stateDescription = zoomDescription
                 }
                 .pointerInput(bitmap, cw, ch) {
                     detectTransformGestures { centroid, pan, gestureZoom, _ ->
@@ -511,12 +533,13 @@ fun KneeKeypointEditor(
             // A dot that is zoomed out of view is not shown and can't catch touches.
             if (visible.contains(at) || active == joint) {
                 val isActive = active == joint
+                val jointDescription = stringResource(R.string.joint_point_description, stringResource(joint.labelRes))
                 Box(
                     modifier = Modifier
                         .offset { IntOffset((at.x - touchPx / 2).roundToInt(), (at.y - touchPx / 2).roundToInt()) }
                         .size(touch)
                         .testTag("keypoint.${joint.name.lowercase()}")
-                        .semantics { contentDescription = "${joint.label} point. Drag to adjust" }
+                        .semantics { contentDescription = jointDescription }
                         .pointerInput(joint, bitmap, cw, ch) {
                             detectDragGestures(
                                 onDragStart = { active = joint },
@@ -557,7 +580,7 @@ fun KneeKeypointEditor(
 
         if (isZoomed) {
             Box(modifier = Modifier.fillMaxSize().padding(10.dp), contentAlignment = Alignment.TopEnd) {
-                CameraPill("Reset zoom", "Reset zoom, %.1fx".format(zoom), isOn = false, tag = "keypoint.resetZoom") {
+                CameraPill(stringResource(R.string.zoom_reset), stringResource(R.string.zoom_reset_description, zoom), isOn = false, tag = "keypoint.resetZoom") {
                     zoom = 1f
                     offset = Offset.Zero
                 }

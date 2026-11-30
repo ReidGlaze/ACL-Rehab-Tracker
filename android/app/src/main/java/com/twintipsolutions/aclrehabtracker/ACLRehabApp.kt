@@ -1,5 +1,7 @@
 package com.twintipsolutions.aclrehabtracker
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -42,11 +44,12 @@ import com.twintipsolutions.aclrehabtracker.ui.theme.AppColors
 import kotlinx.coroutines.launch
 import java.util.Date
 
-sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
-    data object Home : Screen("home", "Home", Icons.Default.Home)
-    data object Measure : Screen("measure", "Measure", Icons.Default.Add)
-    data object History : Screen("history", "History", Icons.Default.DateRange)
-    data object Progress : Screen("progress", "Progress", Icons.Default.DateRange)
+/** `title` is the English name logged with screen views (it matches iOS); `labelRes` is what the tab shows. */
+sealed class Screen(val route: String, val title: String, @StringRes val labelRes: Int, val icon: ImageVector) {
+    data object Home : Screen("home", "Home", R.string.nav_home, Icons.Default.Home)
+    data object Measure : Screen("measure", "Measure", R.string.nav_measure, Icons.Default.Add)
+    data object History : Screen("history", "History", R.string.nav_history, Icons.Default.DateRange)
+    data object Progress : Screen("progress", "Progress", R.string.nav_progress, Icons.Default.DateRange)
 }
 
 private val bottomNavItems = listOf(
@@ -214,8 +217,8 @@ private fun MainTabView(onAccountDeleted: () -> Unit = {}) {
 
                 bottomNavItems.forEach { screen ->
                     NavigationBarItem(
-                        icon = { Icon(screen.icon, contentDescription = screen.title) },
-                        label = { Text(screen.title) },
+                        icon = { Icon(screen.icon, contentDescription = stringResource(screen.labelRes)) },
+                        label = { Text(stringResource(screen.labelRes)) },
                         selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true,
                         onClick = {
                             navController.navigate(screen.route) {

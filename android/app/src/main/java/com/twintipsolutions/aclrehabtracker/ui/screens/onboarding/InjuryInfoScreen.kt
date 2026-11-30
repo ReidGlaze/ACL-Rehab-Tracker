@@ -1,5 +1,7 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.onboarding
 
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -38,7 +40,7 @@ fun InjuryInfoScreen(
         Spacer(modifier = Modifier.height(60.dp))
 
         Text(
-            text = "Injury Details",
+            text = stringResource(R.string.injury_title),
             fontSize = 34.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.Text
@@ -47,7 +49,7 @@ fun InjuryInfoScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "This helps us personalize your tracking",
+            text = stringResource(R.string.injury_subtitle),
             fontSize = 17.sp,
             color = AppColors.TextSecondary
         )
@@ -56,7 +58,7 @@ fun InjuryInfoScreen(
 
         // Knee Selection
         Text(
-            text = "Which knee?",
+            text = stringResource(R.string.injury_which_knee),
             fontSize = 20.sp,
             fontWeight = FontWeight.SemiBold,
             color = AppColors.Text
@@ -80,7 +82,7 @@ fun InjuryInfoScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = knee.displayName,
+                        text = stringResource(knee.labelRes),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (isSelected) AppColors.Text else AppColors.TextSecondary
@@ -93,7 +95,7 @@ fun InjuryInfoScreen(
 
         // Injury Type Selection
         Text(
-            text = "Type of injury",
+            text = stringResource(R.string.injury_type_heading),
             fontSize = 20.sp,
             fontWeight = FontWeight.SemiBold,
             color = AppColors.Text
@@ -131,14 +133,14 @@ fun InjuryInfoScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = type.displayName,
+                            text = stringResource(type.labelRes),
                             fontSize = 17.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = if (isSelected) AppColors.Text else AppColors.TextSecondary
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = type.description,
+                            text = stringResource(type.descriptionRes),
                             fontSize = 13.sp,
                             color = AppColors.TextTertiary
                         )
@@ -160,7 +162,7 @@ fun InjuryInfoScreen(
             colors = ButtonDefaults.buttonColors(containerColor = AppColors.Primary),
             shape = RoundedCornerShape(16.dp)
         ) {
-            Text("Continue", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.common_continue), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
         }
 
         Spacer(modifier = Modifier.height(32.dp))

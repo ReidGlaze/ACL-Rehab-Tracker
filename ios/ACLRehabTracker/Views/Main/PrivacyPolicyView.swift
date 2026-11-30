@@ -11,8 +11,8 @@ struct PrivacyPolicyView: View {
                         .font(AppTypography.caption1)
                         .foregroundColor(AppColors.textSecondary)
 
-                    section(title: "What Data We Collect") {
-                        """
+                    section(title: String(localized: "What Data We Collect")) {
+                        String(localized: "privacy.collect.body", defaultValue: """
                         ACL Rehab Tracker collects the following information to help you track \
                         your rehabilitation progress:
 
@@ -23,19 +23,19 @@ struct PrivacyPolicyView: View {
 
                         All data is associated with an anonymous account — we do not collect \
                         your email, phone number, or any other personal identifiers.
-                        """
+                        """)
                     }
 
-                    section(title: "How Data Is Stored") {
-                        """
+                    section(title: String(localized: "How Data Is Stored")) {
+                        String(localized: "privacy.storage.body", defaultValue: """
                         Your data is stored securely in Google Firebase (Firestore and Cloud Storage) \
                         and is associated only with your anonymous user ID. Photos are stored in \
                         Firebase Storage and are only accessible to your account.
-                        """
+                        """)
                     }
 
-                    section(title: "AI Knee Angle Analysis") {
-                        """
+                    section(title: String(localized: "AI Knee Angle Analysis")) {
+                        String(localized: "privacy.ai.body", defaultValue: """
                         When you submit a photo for angle measurement, the following data is sent \
                         through a secure Google Cloud Function to an AI model hosted on Google Cloud \
                         Vertex AI (such as Anthropic's Claude or Google's Gemini):
@@ -49,20 +49,20 @@ struct PrivacyPolicyView: View {
                         Google Cloud Vertex AI. The photo is analyzed in real time and is not stored \
                         or retained by the AI model after processing. Google processes this data \
                         under their Cloud data processing terms.
-                        """
+                        """)
                     }
 
-                    section(title: "Analytics") {
-                        """
+                    section(title: String(localized: "Analytics")) {
+                        String(localized: "privacy.analytics.body", defaultValue: """
                         We use Google Analytics for Firebase to understand how the app is used, \
                         such as app opens, screens viewed, and whether measurements succeed. This \
                         usage data is tied to a random app identifier, not to your name, and never \
                         includes your photos, knee angles, or injury details.
-                        """
+                        """)
                     }
 
-                    section(title: "Third-Party Data Processing") {
-                        """
+                    section(title: String(localized: "Third-Party Data Processing")) {
+                        String(localized: "privacy.thirdParty.body", defaultValue: """
                         Your knee photos and injury details are processed on Google Cloud Vertex AI \
                         for AI-powered angle analysis, and anonymous usage data is processed by \
                         Google Analytics for Firebase. Google acts as a data processor for both.
@@ -70,19 +70,19 @@ struct PrivacyPolicyView: View {
                         Apart from this processing, we do not sell, share, or distribute \
                         your data to any other third parties. Your rehabilitation data is used \
                         solely to provide you with the app's features.
-                        """
+                        """)
                     }
 
-                    section(title: "Data Deletion") {
-                        """
+                    section(title: String(localized: "Data Deletion")) {
+                        String(localized: "privacy.deletion.body", defaultValue: """
                         Since your account is anonymous, uninstalling the app effectively removes \
                         your access to the data. If you would like your data permanently deleted \
                         from our servers, please contact us.
-                        """
+                        """)
                     }
 
-                    section(title: "Contact") {
-                        "If you have questions about this policy, contact us at support@twintipsolutions.com."
+                    section(title: String(localized: "Contact")) {
+                        String(localized: "If you have questions about this policy, contact us at support@twintipsolutions.com.")
                     }
                 }
                 .padding(AppSpacing.lg)

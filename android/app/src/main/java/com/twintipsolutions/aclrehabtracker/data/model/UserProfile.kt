@@ -1,11 +1,13 @@
 package com.twintipsolutions.aclrehabtracker.data.model
 
+import androidx.annotation.StringRes
 import com.google.firebase.Timestamp
+import com.twintipsolutions.aclrehabtracker.R
 import java.util.Date
 
-enum class KneeSide(val displayName: String) {
-    LEFT("Left"),
-    RIGHT("Right");
+enum class KneeSide(@StringRes val labelRes: Int) {
+    LEFT(R.string.knee_left),
+    RIGHT(R.string.knee_right);
 
     companion object {
         fun fromString(value: String): KneeSide {
@@ -18,12 +20,13 @@ enum class KneeSide(val displayName: String) {
     }
 }
 
-enum class InjuryType(val displayName: String, val firestoreValue: String, val description: String) {
-    ACL_ONLY("ACL Only", "acl_only", "Anterior cruciate ligament reconstruction"),
-    ACL_MENISCUS("ACL + Meniscus", "acl_meniscus", "ACL reconstruction with meniscus repair"),
-    ACL_MCL("ACL + MCL", "acl_mcl", "ACL and medial collateral ligament"),
-    ACL_MENISCUS_MCL("ACL + Meniscus + MCL", "acl_meniscus_mcl", "ACL, meniscus, and MCL repair"),
-    OTHER("Other", "other", "Other knee procedure");
+/** `firestoreValue` is what is stored and sent; only the two resources are shown, in the phone's language. */
+enum class InjuryType(@StringRes val labelRes: Int, val firestoreValue: String, @StringRes val descriptionRes: Int) {
+    ACL_ONLY(R.string.injury_acl_only, "acl_only", R.string.injury_acl_only_desc),
+    ACL_MENISCUS(R.string.injury_acl_meniscus, "acl_meniscus", R.string.injury_acl_meniscus_desc),
+    ACL_MCL(R.string.injury_acl_mcl, "acl_mcl", R.string.injury_acl_mcl_desc),
+    ACL_MENISCUS_MCL(R.string.injury_acl_meniscus_mcl, "acl_meniscus_mcl", R.string.injury_acl_meniscus_mcl_desc),
+    OTHER(R.string.injury_other, "other", R.string.injury_other_desc);
 
     companion object {
         fun fromString(value: String): InjuryType {

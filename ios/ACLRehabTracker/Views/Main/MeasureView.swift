@@ -150,7 +150,7 @@ struct MeasureView: View {
         .alert("Error", isPresented: $showError) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(errorMessage ?? "An error occurred")
+            Text(errorMessage ?? String(localized: "An error occurred"))
         }
         .sheet(isPresented: $showPhotoPicker) {
             ImagePickerView { image in
@@ -333,7 +333,7 @@ struct MeasureView: View {
                     }
                 }
             }
-            .accessibilityLabel(countdownRemaining != nil ? "Cancel self-timer" : "Take photo")
+            .accessibilityLabel(countdownRemaining != nil ? String(localized: "Cancel self-timer") : String(localized: "Take photo"))
             .accessibilityIdentifier("measure.capture")
             .disabled(isProcessing || (!cameraService.isCameraReady && isCameraLoading))
             .opacity((isProcessing || (!cameraService.isCameraReady && isCameraLoading)) ? 0.4 : 1.0)
@@ -359,12 +359,12 @@ struct MeasureView: View {
     #if ACL_MODEL_TEST
     private var modelTestControls: some View {
         VStack(alignment: .leading, spacing: AppSpacing.xs) {
-            Text("MODEL TEST BUILD")
+            Text(verbatim: "MODEL TEST BUILD")
                 .font(AppTypography.footnote)
                 .foregroundColor(AppColors.textSecondary)
                 .tracking(1)
 
-            Text("Every photo is measured by all \(Self.testBackends.count) models so the angles are directly comparable. The first result is the one saved.")
+            Text(verbatim: "Every photo is measured by all \(Self.testBackends.count) models so the angles are directly comparable. The first result is the one saved.")
                 .font(AppTypography.caption1)
                 .foregroundColor(AppColors.textSecondary)
         }
@@ -470,10 +470,10 @@ struct MeasureView: View {
                 selfTimerSeconds = selfTimerSeconds == 0 ? 5 : (selfTimerSeconds == 5 ? 10 : 0)
                 AnalyticsService.selfTimerChanged(seconds: selfTimerSeconds)
             }) {
-                Label(selfTimerSeconds == 0 ? "Off" : "\(selfTimerSeconds)s", systemImage: "timer")
+                Label(selfTimerSeconds == 0 ? String(localized: "Off") : String(localized: "\(selfTimerSeconds)s"), systemImage: "timer")
             }
             .buttonStyle(CameraPillStyle(isOn: selfTimerSeconds > 0))
-            .accessibilityLabel(selfTimerSeconds == 0 ? "Self-timer off" : "Self-timer \(selfTimerSeconds) seconds")
+            .accessibilityLabel(selfTimerSeconds == 0 ? String(localized: "Self-timer off") : String(localized: "Self-timer \(selfTimerSeconds) seconds"))
             .accessibilityHint("Changes between off, 5 and 10 seconds")
             .accessibilityIdentifier("measure.selfTimer")
         }
@@ -486,7 +486,7 @@ struct MeasureView: View {
         ZStack {
             Color.black.opacity(0.35)
             VStack(spacing: AppSpacing.sm) {
-                Text("\(remaining)")
+                Text(verbatim: "\(remaining)")
                     .font(.system(size: 120, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .foregroundColor(.white)
@@ -547,7 +547,7 @@ struct MeasureView: View {
         }
 
         return VStack(spacing: AppSpacing.lg) {
-            Text(noLeg ? "Couldn't measure this photo" : "Let's retake that")
+            Text(noLeg ? String(localized: "Couldn't measure this photo") : String(localized: "Let's retake that"))
                 .font(AppTypography.title2)
                 .foregroundColor(AppColors.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -559,8 +559,8 @@ struct MeasureView: View {
 
             VStack(alignment: .leading, spacing: AppSpacing.sm) {
                 Text(note ?? (noLeg
-                    ? "Your phone couldn't find your hip, knee and ankle."
-                    : "This photo may not give a reliable angle."))
+                    ? String(localized: "Your phone couldn't find your hip, knee and ankle.")
+                    : String(localized: "This photo may not give a reliable angle.")))
                     .font(AppTypography.headline)
                     .foregroundColor(AppColors.text)
                     .fixedSize(horizontal: false, vertical: true)
@@ -606,7 +606,7 @@ struct MeasureView: View {
     private var resultView: some View {
         VStack(spacing: AppSpacing.lg) {
             // Header
-            Text("\(measurementType.displayName) Result")
+            Text(measurementType == .extension ? String(localized: "Extension Result") : String(localized: "Flexion Result"))
                 .font(AppTypography.title2)
                 .foregroundColor(AppColors.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -677,7 +677,7 @@ struct MeasureView: View {
                 .foregroundColor(AppColors.textSecondary)
                 .tracking(1)
 
-            Text("\(displayedAngle)\u{00B0}")
+            Text(verbatim: "\(displayedAngle)\u{00B0}")
                 .font(.system(size: 64, weight: .bold))
                 .foregroundColor(AppColors.text)
                 .accessibilityIdentifier("measure.angle")
@@ -687,7 +687,7 @@ struct MeasureView: View {
                 .foregroundColor(AppColors.textTertiary)
 
             if accurateKeypoints != nil {
-                Text(accurateNote ?? "Measured on your phone from the dots on the photo. Drag a dot if it's off. Pinch the photo to zoom in.")
+                Text(accurateNote ?? String(localized: "Measured on your phone from the dots on the photo. Drag a dot if it's off. Pinch the photo to zoom in."))
                     .font(AppTypography.footnote)
                     .foregroundColor(accurateNote == nil ? AppColors.textSecondary : AppColors.warning)
                     .multilineTextAlignment(.center)
@@ -728,7 +728,7 @@ struct MeasureView: View {
                             .font(AppTypography.headline)
                             .foregroundColor(AppColors.text)
                     } else {
-                        Text("failed")
+                        Text(verbatim: "failed")
                             .font(AppTypography.caption1)
                             .foregroundColor(AppColors.textTertiary)
                     }
@@ -875,7 +875,7 @@ struct MeasureView: View {
                 let fileURL = tempDir.appendingPathComponent(fileName)
 
                 guard let jpegData = image.jpegData(compressionQuality: 0.9) else {
-                    throw NSError(domain: "MeasureView", code: 2, userInfo: [NSLocalizedDescriptionKey: "Failed to convert image"])
+                    throw NSError(domain: "MeasureView", code: 2, userInfo: [NSLocalizedDescriptionKey: String(localized: "Failed to convert image")])
                 }
                 try jpegData.write(to: fileURL)
 
@@ -978,17 +978,21 @@ struct MeasureView: View {
     /// The note under an Accurate result when something needs the user's eye; nil when nothing does.
     /// A wrong-side photo matters most, then an unsure detection, then a side that can't be told.
     static func resultNote(for estimate: KneePoseEstimate, requested: KneeSide?) -> String? {
-        let name = requested?.displayName.lowercased() ?? ""
         let fit = KneeGeometry.sideFit(requested: requested.map { $0 == .left ? .left : .right },
                                        facing: estimate.sideFacingCamera)
         if case .opposite(let facing) = fit {
-            return "Your \(facing.rawValue) side is facing the camera, but your profile says \(name) knee. Check the dots are on your \(name) leg, or retake with it nearest the camera."
+            // One whole sentence per case, so each language can word it naturally.
+            return facing == .right
+                ? String(localized: "Your right side is facing the camera, but your profile says left knee. Check the dots are on your left leg, or retake with it nearest the camera.")
+                : String(localized: "Your left side is facing the camera, but your profile says right knee. Check the dots are on your right leg, or retake with it nearest the camera.")
         }
         if estimate.confidence < lowConfidence {
-            return "Your phone wasn't sure about this photo. Check the dots and drag any that are off."
+            return String(localized: "Your phone wasn't sure about this photo. Check the dots and drag any that are off.")
         }
         if fit == .unknown {
-            return "Couldn't tell which side is facing the camera. Check the dots are on your \(name) leg."
+            return requested == .left
+                ? String(localized: "Couldn't tell which side is facing the camera. Check the dots are on your left leg.")
+                : String(localized: "Couldn't tell which side is facing the camera. Check the dots are on your right leg.")
         }
         return nil
     }
@@ -1163,7 +1167,11 @@ struct MeasureView: View {
                     let notification = UINotificationFeedbackGenerator()
                     notification.notificationOccurred(.error)
                     screenState = .result
-                    errorMessage = "Failed to save measurement: \(error.localizedDescription)"
+                    // The detail comes from the system or Firebase and is usually English, so the
+                    // other languages show their own whole sentence instead.
+                    errorMessage = AppLanguage.isEnglish
+                        ? "Failed to save measurement: \(error.localizedDescription)"
+                        : String(localized: "Failed to save measurement. Please try again.")
                     showError = true
                 }
             }
@@ -1216,16 +1224,16 @@ private struct AnalyzingStatusView: View {
     var mode: MeasureMode = .standard
 
     private static let standardSteps: [(message: String, startsAt: Duration)] = [
-        ("Analyzing your photo...", .zero),
-        ("Measuring your knee angle...", .seconds(4)),
-        ("Almost done...", .seconds(11)),
+        (String(localized: "Analyzing your photo..."), .zero),
+        (String(localized: "Measuring your knee angle..."), .seconds(4)),
+        (String(localized: "Almost done..."), .seconds(11)),
     ]
 
     /// Accurate mode runs on the phone, so it is quicker; the wait is the photo check.
     private static let accurateSteps: [(message: String, startsAt: Duration)] = [
-        ("Finding your hip, knee and ankle...", .zero),
-        ("Checking the photo...", .seconds(2)),
-        ("Almost done...", .seconds(7)),
+        (String(localized: "Finding your hip, knee and ankle..."), .zero),
+        (String(localized: "Checking the photo..."), .seconds(2)),
+        (String(localized: "Almost done..."), .seconds(7)),
     ]
 
     private var steps: [(message: String, startsAt: Duration)] {
@@ -1244,7 +1252,7 @@ private struct AnalyzingStatusView: View {
                 .foregroundColor(.white)
                 .contentTransition(.opacity)
                 .animation(.easeInOut, value: stepIndex)
-            Text(mode == .accurate ? "This usually takes a few seconds" : "This usually takes about 15 seconds")
+            Text(mode == .accurate ? String(localized: "This usually takes a few seconds") : String(localized: "This usually takes about 15 seconds"))
                 .font(AppTypography.footnote)
                 .foregroundColor(.white.opacity(0.7))
         }

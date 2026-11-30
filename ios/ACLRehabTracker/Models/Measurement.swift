@@ -7,15 +7,15 @@ enum MeasurementType: String, Codable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .extension: return "Extension"
-        case .flexion: return "Flexion"
+        case .extension: return String(localized: "Extension")
+        case .flexion: return String(localized: "Flexion")
         }
     }
 
     var shortName: String {
         switch self {
-        case .extension: return "EXT"
-        case .flexion: return "FLX"
+        case .extension: return String(localized: "EXT")
+        case .flexion: return String(localized: "FLX")
         }
     }
 

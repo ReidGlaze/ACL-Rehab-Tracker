@@ -14,6 +14,16 @@ enum MainTab: String, CaseIterable {
     case history = "History"
     case progress = "Progress"
 
+    /// The name shown on the tab. The raw value stays English: analytics and launch arguments use it.
+    var title: String {
+        switch self {
+        case .home: return String(localized: "Home")
+        case .measure: return String(localized: "Measure")
+        case .history: return String(localized: "History")
+        case .progress: return String(localized: "Progress")
+        }
+    }
+
     var icon: String {
         switch self {
         case .home: return "house.fill"
@@ -120,25 +130,25 @@ struct ContentView: View {
         TabView(selection: $selectedTab) {
             HomeView(onNavigateToMeasure: { selectedTab = .measure })
                 .tabItem {
-                    Label(MainTab.home.rawValue, systemImage: MainTab.home.icon)
+                    Label(MainTab.home.title, systemImage: MainTab.home.icon)
                 }
                 .tag(MainTab.home)
 
             MeasureView()
                 .tabItem {
-                    Label(MainTab.measure.rawValue, systemImage: MainTab.measure.icon)
+                    Label(MainTab.measure.title, systemImage: MainTab.measure.icon)
                 }
                 .tag(MainTab.measure)
 
             HistoryView()
                 .tabItem {
-                    Label(MainTab.history.rawValue, systemImage: MainTab.history.icon)
+                    Label(MainTab.history.title, systemImage: MainTab.history.icon)
                 }
                 .tag(MainTab.history)
 
             RehabProgressView()
                 .tabItem {
-                    Label(MainTab.progress.rawValue, systemImage: MainTab.progress.icon)
+                    Label(MainTab.progress.title, systemImage: MainTab.progress.icon)
                 }
                 .tag(MainTab.progress)
         }
@@ -179,7 +189,7 @@ struct ContentView: View {
             #endif
         } catch {
             print("Auth error: \(error)")
-            errorMessage = "Unable to connect. Please check your internet connection and try again."
+            errorMessage = String(localized: "Unable to connect. Please check your internet connection and try again.")
         }
     }
 

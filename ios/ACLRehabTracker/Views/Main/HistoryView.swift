@@ -4,6 +4,15 @@ enum HistoryFilterType: String, CaseIterable {
     case all = "All"
     case `extension` = "Extension"
     case flexion = "Flexion"
+
+    /// The name on the chip. The raw value stays English.
+    var title: String {
+        switch self {
+        case .all: return String(localized: "All")
+        case .extension: return String(localized: "Extension")
+        case .flexion: return String(localized: "Flexion")
+        }
+    }
 }
 
 struct HistoryView: View {
@@ -99,7 +108,7 @@ struct HistoryView: View {
         HStack(spacing: AppSpacing.sm) {
             ForEach(HistoryFilterType.allCases, id: \.self) { filterType in
                 Button(action: { filter = filterType }) {
-                    Text(filterType.rawValue)
+                    Text(filterType.title)
                         .font(AppTypography.subhead)
                         .foregroundColor(filter == filterType ? AppColors.text : AppColors.textSecondary)
                         .padding(.vertical, AppSpacing.sm)
@@ -310,7 +319,7 @@ struct HistoryView: View {
                 }
             } catch {
                 await MainActor.run {
-                    errorMessage = "Failed to delete measurement."
+                    errorMessage = String(localized: "Failed to delete measurement.")
                     measurementToDelete = nil
                 }
             }
@@ -333,7 +342,7 @@ struct HistoryView: View {
         } catch {
             print("Error loading measurements: \(error)")
             await MainActor.run {
-                errorMessage = "Failed to load history."
+                errorMessage = String(localized: "Failed to load history.")
                 isLoading = false
             }
         }

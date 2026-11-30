@@ -1,5 +1,11 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.measure
 
+import com.twintipsolutions.aclrehabtracker.util.errorText
+import com.twintipsolutions.aclrehabtracker.util.aiLanguageCode
+import com.twintipsolutions.aclrehabtracker.data.pose.ResultNote
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -137,7 +143,7 @@ fun MeasureScreen(testHooks: MeasureTestHooks? = null) {
     /** The photo as displayed (upright), with the dots drawn on it. */
     var wholeBodyBitmap by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
     var wholeBodyKeypoints by remember { mutableStateOf<KneeKeypoints?>(null) }
-    var wholeBodyNote by remember { mutableStateOf<String?>(null) }
+    var wholeBodyNote by remember { mutableStateOf<ResultNote?>(null) }
     var wholeBodyAdjusted by remember { mutableStateOf(false) }
 
     val requestedKnee: KneeLeg? = (testHooks?.injuredKnee ?: userProfile?.injuredKnee)?.let {
@@ -167,7 +173,7 @@ fun MeasureScreen(testHooks: MeasureTestHooks? = null) {
             screenState = MeasureScreenState.RETAKE
         } else {
             wholeBodyKeypoints = estimate.keypoints
-            wholeBodyNote = KneeGeometry.resultNote(estimate, requestedKnee)
+            wholeBodyNote = KneeGeometry.resultNoteKind(estimate, requestedKnee)
             wholeBodyAdjusted = false
             screenState = MeasureScreenState.RESULT
         }
@@ -215,14 +221,15 @@ fun MeasureScreen(testHooks: MeasureTestHooks? = null) {
                     val result = GeminiPoseService.detectKneeAngle(
                         imagePath = tempFile.absolutePath,
                         injuredKnee = userProfile?.injuredKnee?.name?.lowercase(),
-                        injuryType = userProfile?.injuryType?.firestoreValue
+                        injuryType = userProfile?.injuryType?.firestoreValue,
+                        language = context.aiLanguageCode()
                     )
                     AnalyticsService.measurementAnalyzed(type, AnalyticsService.Source.LIBRARY)
                     poseResult = result
                     screenState = MeasureScreenState.RESULT
                 } catch (e: Exception) {
                     AnalyticsService.measurementFailed(type, AnalyticsService.Source.LIBRARY, stage)
-                    errorMessage = e.message ?: "Failed to analyze image"
+                    errorMessage = context.errorText(e, R.string.measure_failed_analyze)
                     screenState = MeasureScreenState.CAMERA
                 }
             }
@@ -283,7 +290,8 @@ fun MeasureScreen(testHooks: MeasureTestHooks? = null) {
                 val result = GeminiPoseService.detectKneeAngle(
                     imagePath = path,
                     injuredKnee = userProfile?.injuredKnee?.name?.lowercase(),
-                    injuryType = userProfile?.injuryType?.firestoreValue
+                    injuryType = userProfile?.injuryType?.firestoreValue,
+                    language = context.aiLanguageCode()
                 )
                 AnalyticsService.measurementAnalyzed(type, AnalyticsService.Source.CAMERA)
                 poseResult = result
@@ -291,7 +299,7 @@ fun MeasureScreen(testHooks: MeasureTestHooks? = null) {
             } catch (e: Exception) {
                 AnalyticsService.measurementFailed(type, AnalyticsService.Source.CAMERA, stage)
                 hapticError()
-                errorMessage = e.message ?: "Failed to analyze image"
+                errorMessage = context.errorText(e, R.string.measure_failed_analyze)
                 screenState = MeasureScreenState.CAMERA
             }
         }
@@ -334,14 +342,15 @@ fun MeasureScreen(testHooks: MeasureTestHooks? = null) {
                 val result = GeminiPoseService.detectKneeAngle(
                     imagePath = path,
                     injuredKnee = userProfile?.injuredKnee?.name?.lowercase(),
-                    injuryType = userProfile?.injuryType?.firestoreValue
+                    injuryType = userProfile?.injuryType?.firestoreValue,
+                    language = context.aiLanguageCode()
                 )
                 poseResult = result
                 screenState = MeasureScreenState.RESULT
             } catch (e: Exception) {
                 AnalyticsService.measurementFailed(type, null, AnalyticsService.FailureStage.ANALYSIS)
                 hapticError()
-                errorMessage = e.message ?: "Failed to analyze image"
+                errorMessage = context.errorText(e, R.string.measure_failed_analyze)
                 screenState = MeasureScreenState.CAMERA
             }
         }
@@ -381,7 +390,7 @@ fun MeasureScreen(testHooks: MeasureTestHooks? = null) {
                 FirestoreService.saveMeasurement(uid, measurement)
                 // Reset with success feedback
                 hapticSuccess()
-                successMessage = "Measurement saved!"
+                successMessage = context.getString(R.string.measure_saved)
                 screenState = MeasureScreenState.CAMERA
                 capturedImagePath = null
                 poseResult = null
@@ -413,7 +422,7 @@ fun MeasureScreen(testHooks: MeasureTestHooks? = null) {
             } catch (e: Exception) {
                 AnalyticsService.measurementFailed(selectedType, null, AnalyticsService.FailureStage.SAVE)
                 hapticError()
-                errorMessage = e.message ?: "Failed to save"
+                errorMessage = context.errorText(e, R.string.measure_failed_save)
                 screenState = MeasureScreenState.RESULT
             }
         }
@@ -538,11 +547,11 @@ fun MeasureScreen(testHooks: MeasureTestHooks? = null) {
         if (errorMessage != null) {
             AlertDialog(
                 onDismissRequest = { errorMessage = null },
-                title = { Text("Error", color = AppColors.Text) },
+                title = { Text(stringResource(R.string.common_error), color = AppColors.Text) },
                 text = { Text(errorMessage ?: "", color = AppColors.TextSecondary) },
                 confirmButton = {
                     TextButton(onClick = { errorMessage = null }) {
-                        Text("OK", color = AppColors.Primary)
+                        Text(stringResource(R.string.common_ok), color = AppColors.Primary)
                     }
                 },
                 containerColor = AppColors.Surface
@@ -588,7 +597,7 @@ private fun CameraView(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Measure",
+                text = stringResource(R.string.nav_measure),
                 fontSize = 34.sp,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.Text
@@ -618,7 +627,7 @@ private fun CameraView(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = type.displayName,
+                        text = stringResource(type.labelRes),
                         color = if (isSelected) AppColors.Text else AppColors.TextSecondary,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -649,10 +658,10 @@ private fun CameraView(
                     verticalArrangement = Arrangement.Center,
                     modifier = Modifier.testTag("measure.noCamera")
                 ) {
-                    Text(text = "Camera not available", color = AppColors.Text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text(text = stringResource(R.string.camera_not_available), color = AppColors.Text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Use the photo library button below instead",
+                        text = stringResource(R.string.camera_use_library),
                         color = AppColors.TextSecondary,
                         fontSize = 14.sp,
                         textAlign = TextAlign.Center,
@@ -692,13 +701,13 @@ private fun CameraView(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = "Camera access required",
+                        text = stringResource(R.string.camera_access_required),
                         color = AppColors.TextSecondary,
                         fontSize = 17.sp
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "To photograph your knee for angle measurement",
+                        text = stringResource(R.string.camera_access_reason),
                         color = AppColors.TextTertiary,
                         fontSize = 13.sp,
                         textAlign = TextAlign.Center,
@@ -710,7 +719,7 @@ private fun CameraView(
                         colors = ButtonDefaults.buttonColors(containerColor = AppColors.Primary),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Grant Permission")
+                        Text(stringResource(R.string.camera_grant_permission))
                     }
                 }
             }
@@ -730,7 +739,7 @@ private fun CameraView(
                             modifier = Modifier.testTag("measure.countdown")
                         )
                         Text(
-                            text = "Get into position. Tap the button to cancel.",
+                            text = stringResource(R.string.countdown_hint),
                             fontSize = 15.sp,
                             color = Color.White,
                             textAlign = TextAlign.Center,
@@ -742,10 +751,12 @@ private fun CameraView(
                     modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(10.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    CameraPill("How to pose", "How to pose", isOn = false, tag = "measure.poseGuide", onClick = onShowPoseGuide)
+                    CameraPill(stringResource(R.string.pose_how_to), stringResource(R.string.pose_how_to), isOn = false, tag = "measure.poseGuide", onClick = onShowPoseGuide)
                     CameraPill(
-                        text = if (selfTimerSeconds == 0) "Timer off" else "Timer ${selfTimerSeconds}s",
-                        description = if (selfTimerSeconds == 0) "Self-timer off" else "Self-timer $selfTimerSeconds seconds",
+                        text = if (selfTimerSeconds == 0) stringResource(R.string.timer_off)
+                        else stringResource(R.string.timer_seconds_short, selfTimerSeconds),
+                        description = if (selfTimerSeconds == 0) stringResource(R.string.self_timer_off)
+                        else pluralStringResource(R.plurals.self_timer_seconds, selfTimerSeconds, selfTimerSeconds),
                         isOn = selfTimerSeconds > 0,
                         tag = "measure.selfTimer",
                         onClick = onCycleSelfTimer
@@ -758,7 +769,7 @@ private fun CameraView(
 
         // Instructions
         Text(
-            text = mode.instruction(selectedType),
+            text = stringResource(mode.instructionRes(selectedType)),
             color = AppColors.TextSecondary,
             fontSize = 15.sp,
             textAlign = TextAlign.Center,
@@ -790,20 +801,23 @@ private fun CameraView(
                     painter = androidx.compose.ui.res.painterResource(
                         id = android.R.drawable.ic_menu_gallery
                     ),
-                    contentDescription = "Pick from library",
+                    contentDescription = stringResource(R.string.camera_pick_from_library),
                     tint = AppColors.Text,
                     modifier = Modifier.size(24.dp)
                 )
             }
 
             // Capture button (center)
+            val captureDescription = stringResource(
+                if (countdownRemaining != null) R.string.camera_cancel_self_timer else R.string.camera_take_photo
+            )
             Box(
                 modifier = Modifier
                     .size(80.dp)
                     .clip(CircleShape)
                     .background(AppColors.Background)
                     .clickable(enabled = canCapture) { onCapture() }
-                    .semantics { contentDescription = if (countdownRemaining != null) "Cancel self-timer" else "Take photo" }
+                    .semantics { contentDescription = captureDescription }
                     .testTag("measure.capture"),
                 contentAlignment = Alignment.Center
             ) {
@@ -847,7 +861,7 @@ private fun CameraView(
             ) {
                 Icon(
                     imageVector = Icons.Default.Refresh,
-                    contentDescription = "Switch camera",
+                    contentDescription = stringResource(R.string.camera_switch),
                     tint = if (canCapture) AppColors.Text else AppColors.Text.copy(alpha = 0.4f),
                     modifier = Modifier.size(24.dp)
                 )
@@ -860,9 +874,9 @@ private fun CameraView(
 
 /** Analysis steps as (message, starts at ms). Keep in sync with iOS `AnalyzingStatusView`. */
 private val analyzingSteps = listOf(
-    "Analyzing your photo..." to 0L,
-    "Measuring your knee angle..." to 4_000L,
-    "Almost done..." to 11_000L
+    R.string.analyzing_photo to 0L,
+    R.string.analyzing_measuring to 4_000L,
+    R.string.analyzing_almost_done to 11_000L
 )
 
 /**
@@ -877,7 +891,7 @@ private fun AnalyzingStatus(mode: MeasureMode = MeasureMode.STANDARD) {
             CircularProgressIndicator(modifier = Modifier.size(40.dp), color = AppColors.Primary, strokeWidth = 3.dp)
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "Finding your hip, knee and ankle...",
+                text = stringResource(R.string.analyzing_whole_body),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = AppColors.Text,
@@ -903,14 +917,14 @@ private fun AnalyzingStatus(mode: MeasureMode = MeasureMode.STANDARD) {
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = analyzingSteps[stepIndex].first,
+            text = stringResource(analyzingSteps[stepIndex].first),
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold,
             color = AppColors.Text
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "This usually takes about 15 seconds",
+            text = stringResource(R.string.analyzing_duration),
             fontSize = 13.sp,
             color = AppColors.TextSecondary,
             textAlign = TextAlign.Center
@@ -931,7 +945,7 @@ private fun ResultView(
     wholeBodyKeypoints: KneeKeypoints? = null,
     onKeypointsChange: (KneeKeypoints) -> Unit = {},
     onKeypointsEdited: () -> Unit = {},
-    wholeBodyNote: String? = null
+    wholeBodyNote: ResultNote? = null
 ) {
     val isWholeBody = wholeBodyBitmap != null && wholeBodyKeypoints != null
     Column(
@@ -942,7 +956,9 @@ private fun ResultView(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "${measurementType.displayName} Result",
+            text = stringResource(
+                if (measurementType == MeasurementType.EXTENSION) R.string.result_title_extension else R.string.result_title_flexion
+            ),
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.Text,
@@ -975,7 +991,7 @@ private fun ResultView(
                 bitmap?.let {
                     Image(
                         bitmap = it.asImageBitmap(),
-                        contentDescription = "Captured photo",
+                        contentDescription = stringResource(R.string.result_captured_photo),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
                     )
@@ -995,7 +1011,7 @@ private fun ResultView(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "MEASURED ANGLE",
+                text = stringResource(R.string.result_measured_angle),
                 fontSize = 13.sp,
                 color = AppColors.TextSecondary,
                 letterSpacing = 1.sp
@@ -1009,14 +1025,14 @@ private fun ResultView(
                 modifier = Modifier.testTag("measure.angle")
             )
             Text(
-                text = "Goal: ${goalAngle}°",
+                text = stringResource(R.string.goal_format, goalAngle),
                 fontSize = 17.sp,
                 color = AppColors.TextTertiary
             )
             if (isWholeBody) {
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = wholeBodyNote ?: "Measured on your phone from the dots on the photo. Drag a dot if it's off. Pinch the photo to zoom in.",
+                    text = wholeBodyNote?.let { resultNoteText(it) } ?: stringResource(R.string.result_whole_body_note),
                     fontSize = 13.sp,
                     color = if (wholeBodyNote == null) AppColors.TextSecondary else AppColors.Warning,
                     textAlign = TextAlign.Center,
@@ -1025,7 +1041,7 @@ private fun ResultView(
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "For personal tracking only. Not for medical diagnosis.",
+                text = stringResource(R.string.result_disclaimer),
                 fontSize = 12.sp,
                 color = AppColors.TextTertiary,
                 textAlign = TextAlign.Center
@@ -1050,7 +1066,7 @@ private fun ResultView(
                     contentColor = AppColors.Text
                 )
             ) {
-                Text("Retake", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.common_retake), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             }
 
             Button(
@@ -1069,12 +1085,24 @@ private fun ResultView(
                         strokeWidth = 2.dp
                     )
                 } else {
-                    Text("Save", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.common_save), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
     }
 }
+
+/** The note under a Whole-body mode angle, in the phone's language. */
+@Composable
+private fun resultNoteText(note: ResultNote): String = stringResource(
+    when (note) {
+        is ResultNote.OppositeSide ->
+            if (note.facing == KneeLeg.RIGHT) R.string.note_opposite_facing_right else R.string.note_opposite_facing_left
+        ResultNote.LowConfidence -> R.string.note_low_confidence
+        is ResultNote.UnknownSide ->
+            if (note.requested == KneeLeg.LEFT) R.string.note_unknown_side_left else R.string.note_unknown_side_right
+    }
+)
 
 /** Whole-body mode only: the phone couldn't find a hip, knee and ankle in the photo. */
 @Composable
@@ -1093,7 +1121,7 @@ private fun WholeBodyRetakeView(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Couldn't measure this photo",
+            text = stringResource(R.string.retake_title),
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.Text,
@@ -1111,7 +1139,7 @@ private fun WholeBodyRetakeView(
             bitmap?.let {
                 Image(
                     bitmap = it.asImageBitmap(),
-                    contentDescription = "Captured photo",
+                    contentDescription = stringResource(R.string.result_captured_photo),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Fit
                 )
@@ -1127,19 +1155,22 @@ private fun WholeBodyRetakeView(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "Your phone couldn't find your hip, knee and ankle.",
+                text = stringResource(R.string.retake_message),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = AppColors.Text,
                 modifier = Modifier.testTag("retake.message")
             )
             Text(
-                text = "Whole-body mode needs your whole body in the photo, head to feet, taken from the side.",
+                text = stringResource(R.string.retake_detail),
                 fontSize = 15.sp,
                 color = AppColors.TextSecondary
             )
             Text(
-                text = "How to pose for ${measurementType.displayName.lowercase()}",
+                text = stringResource(
+                    if (measurementType == MeasurementType.EXTENSION) R.string.retake_how_to_pose_extension
+                    else R.string.retake_how_to_pose_flexion
+                ),
                 fontSize = 15.sp,
                 color = AppColors.Primary,
                 modifier = Modifier.clickable(onClick = onShowPoseGuide).testTag("retake.poseGuide")
@@ -1151,13 +1182,13 @@ private fun WholeBodyRetakeView(
             modifier = Modifier.fillMaxWidth().height(52.dp).testTag("retake.retake"),
             colors = ButtonDefaults.buttonColors(containerColor = AppColors.Primary),
             shape = RoundedCornerShape(16.dp)
-        ) { Text("Retake", fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
+        ) { Text(stringResource(R.string.common_retake), fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedButton(
             onClick = onUseStandard,
             modifier = Modifier.fillMaxWidth().height(52.dp).testTag("retake.useStandard"),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.Text)
-        ) { Text("Measure with Standard photo", fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
+        ) { Text(stringResource(R.string.retake_use_standard), fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
     }
 }

@@ -1,5 +1,8 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.progress
 
+import androidx.compose.ui.platform.LocalContext
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -32,6 +35,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProgressScreen() {
+    val context = LocalContext.current
     var measurements by remember { mutableStateOf<List<Measurement>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
     var isRefreshing by remember { mutableStateOf(false) }
@@ -47,7 +51,7 @@ fun ProgressScreen() {
         try {
             measurements = FirestoreService.getMeasurements(uid)
         } catch (_: Exception) {
-            errorMessage = "Failed to load progress data."
+            errorMessage = context.getString(R.string.progress_load_failed)
         }
         isLoading = false
     }
@@ -72,10 +76,10 @@ fun ProgressScreen() {
     if (errorMessage != null) {
         AlertDialog(
             onDismissRequest = { errorMessage = null },
-            title = { Text("Error") },
+            title = { Text(stringResource(R.string.common_error)) },
             text = { Text(errorMessage ?: "") },
             confirmButton = {
-                TextButton(onClick = { errorMessage = null }) { Text("OK") }
+                TextButton(onClick = { errorMessage = null }) { Text(stringResource(R.string.common_ok)) }
             }
         )
     }
@@ -109,7 +113,7 @@ fun ProgressScreen() {
     ) {
         // Header
         Text(
-            text = "Progress",
+            text = stringResource(R.string.nav_progress),
             fontSize = 34.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.Text
@@ -183,7 +187,7 @@ private fun StatusCard(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = type.displayName.uppercase(),
+            text = stringResource(type.capsLabelRes),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
             color = color,
@@ -198,7 +202,7 @@ private fun StatusCard(
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = if (value != null) "Goal: ${type.goalAngle}°" else "No data",
+            text = if (value != null) stringResource(R.string.goal_format, type.goalAngle) else stringResource(R.string.progress_no_data),
             fontSize = 11.sp,
             color = AppColors.TextTertiary
         )
@@ -237,7 +241,7 @@ private fun DualLineChart(
             .padding(16.dp)
     ) {
         Text(
-            text = "Progress Over Time",
+            text = stringResource(R.string.progress_over_time),
             fontSize = 17.sp,
             fontWeight = FontWeight.SemiBold,
             color = AppColors.Text
@@ -247,8 +251,8 @@ private fun DualLineChart(
 
         // Legend
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-            LegendItem(color = AppColors.ExtensionBlue, label = "Extension", goal = "Goal: 0°")
-            LegendItem(color = AppColors.FlexionPink, label = "Flexion", goal = "Goal: 135°")
+            LegendItem(color = AppColors.ExtensionBlue, label = stringResource(MeasurementType.EXTENSION.labelRes), goal = stringResource(R.string.goal_format, MeasurementType.EXTENSION.goalAngle))
+            LegendItem(color = AppColors.FlexionPink, label = stringResource(MeasurementType.FLEXION.labelRes), goal = stringResource(R.string.goal_format, MeasurementType.FLEXION.goalAngle))
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -271,14 +275,14 @@ private fun DualLineChart(
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "No data yet",
+                        text = stringResource(R.string.progress_empty_title),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = AppColors.TextSecondary
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Take measurements to track\nyour progress",
+                        text = stringResource(R.string.progress_empty_body),
                         fontSize = 15.sp,
                         color = AppColors.TextTertiary,
                         textAlign = TextAlign.Center
@@ -431,7 +435,7 @@ private fun StatsSection(measurements: List<Measurement>) {
                 .padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(text = "Total Measurements", fontSize = 15.sp, color = AppColors.TextSecondary)
+            Text(text = stringResource(R.string.progress_total), fontSize = 15.sp, color = AppColors.TextSecondary)
             Text(text = "${measurements.size}", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Text)
         }
     }
@@ -466,7 +470,7 @@ private fun StatsRow(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = type.displayName,
+                text = stringResource(type.labelRes),
                 fontSize = 15.sp,
                 color = AppColors.Text
             )
@@ -474,7 +478,7 @@ private fun StatsRow(
 
         // Best
         Column(horizontalAlignment = Alignment.End) {
-            Text(text = "Best", fontSize = 11.sp, color = AppColors.TextTertiary)
+            Text(text = stringResource(R.string.progress_best), fontSize = 11.sp, color = AppColors.TextTertiary)
             Text(text = best, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = color)
         }
 
@@ -482,7 +486,7 @@ private fun StatsRow(
 
         // Latest
         Column(horizontalAlignment = Alignment.End) {
-            Text(text = "Latest", fontSize = 11.sp, color = AppColors.TextTertiary)
+            Text(text = stringResource(R.string.progress_latest), fontSize = 11.sp, color = AppColors.TextTertiary)
             Text(text = latest, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Text)
         }
     }

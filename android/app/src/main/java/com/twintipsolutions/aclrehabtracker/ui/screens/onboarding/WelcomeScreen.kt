@@ -1,5 +1,7 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.onboarding
 
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
@@ -37,7 +39,7 @@ fun WelcomeScreen(onContinue: () -> Unit) {
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "ACL Rehab\nTracker",
+                    text = stringResource(R.string.welcome_app_title),
                     fontSize = 40.sp,
                     fontWeight = FontWeight.Bold,
                     color = AppColors.Text,
@@ -48,7 +50,7 @@ fun WelcomeScreen(onContinue: () -> Unit) {
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Track your recovery journey",
+                    text = stringResource(R.string.welcome_tagline),
                     fontSize = 17.sp,
                     color = AppColors.TextSecondary,
                     textAlign = TextAlign.Center
@@ -56,11 +58,11 @@ fun WelcomeScreen(onContinue: () -> Unit) {
 
                 Spacer(modifier = Modifier.height(48.dp))
 
-                FeatureRow(title = "Measure", description = "Capture knee angles with your camera")
+                FeatureRow(title = stringResource(R.string.welcome_feature_measure), description = stringResource(R.string.welcome_feature_measure_desc))
                 Spacer(modifier = Modifier.height(16.dp))
-                FeatureRow(title = "Track", description = "Monitor your progress over time")
+                FeatureRow(title = stringResource(R.string.welcome_feature_track), description = stringResource(R.string.welcome_feature_track_desc))
                 Spacer(modifier = Modifier.height(16.dp))
-                FeatureRow(title = "Store", description = "Keep photos of your measurements")
+                FeatureRow(title = stringResource(R.string.welcome_feature_store), description = stringResource(R.string.welcome_feature_store_desc))
             }
         }
 
@@ -74,7 +76,7 @@ fun WelcomeScreen(onContinue: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = AppColors.Primary),
             shape = RoundedCornerShape(16.dp)
         ) {
-            Text("Get Started", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.welcome_get_started), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }

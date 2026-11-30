@@ -11,11 +11,11 @@ struct WelcomeView: View {
 
             // Header Section
             VStack(alignment: .leading, spacing: 0) {
-                Text("ACL Rehab")
+                Text(verbatim: "ACL Rehab")
                     .font(AppTypography.largeTitle)
                     .foregroundColor(AppColors.text)
 
-                Text("Tracker")
+                Text(verbatim: "Tracker")
                     .font(AppTypography.largeTitle)
                     .foregroundColor(AppColors.primary)
 
@@ -41,9 +41,9 @@ struct WelcomeView: View {
 
             // Feature List
             VStack(alignment: .leading, spacing: AppSpacing.md) {
-                FeatureItem(text: "Measure knee extension & flexion")
-                FeatureItem(text: "Track progress week over week")
-                FeatureItem(text: "Visual proof with photo storage")
+                FeatureItem(text: String(localized: "Measure knee extension & flexion"))
+                FeatureItem(text: String(localized: "Track progress week over week"))
+                FeatureItem(text: String(localized: "Visual proof with photo storage"))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, AppSpacing.lg)

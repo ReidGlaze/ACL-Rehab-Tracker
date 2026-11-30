@@ -1,6 +1,8 @@
 package com.twintipsolutions.aclrehabtracker.data.model
 
 import android.content.Context
+import androidx.annotation.StringRes
+import com.twintipsolutions.aclrehabtracker.R
 
 /**
  * How the Measure tab turns a photo into an angle. Stored on the device only. The default is the
@@ -8,29 +10,26 @@ import android.content.Context
  *
  * Users see ACCURATE as "Whole-body mode" with a Beta tag. The internal name and the stored key
  * match iOS (`MeasureMode.accurate`, preference "measureMode").
+ *
+ * `title` is the English name, kept for code and tests; the screen shows `titleRes` and
+ * `summaryRes` in the phone's language.
  */
-enum class MeasureMode(val key: String, val title: String, val summary: String) {
-    STANDARD(
-        "standard", "Standard photo",
-        "Take a photo of your knee from the side. AI estimates the angle. About 15 seconds.",
-    ),
-    ACCURATE(
-        "accurate", "Whole-body mode",
-        "Get your whole body in the photo. Your phone finds your hip, knee and ankle and measures between them.",
-    );
+enum class MeasureMode(val key: String, val title: String, @StringRes val titleRes: Int, @StringRes val summaryRes: Int) {
+    STANDARD("standard", "Standard photo", R.string.mode_standard, R.string.mode_standard_summary),
+    ACCURATE("accurate", "Whole-body mode", R.string.mode_whole_body, R.string.mode_whole_body_summary);
 
     val isBeta: Boolean get() = this == ACCURATE
 
     /** The name as a screen reader should say it. */
-    val spokenTitle: String get() = if (isBeta) "$title, beta" else title
+    fun spokenTitle(context: Context): String =
+        if (isBeta) context.getString(R.string.mode_spoken_beta, context.getString(titleRes)) else context.getString(titleRes)
 
-    fun instruction(type: MeasurementType): String = when (this) {
-        STANDARD -> if (type == MeasurementType.EXTENSION)
-            "Straighten your leg as much as possible and capture from the side"
-        else "Bend your knee as much as possible and capture from the side"
-        ACCURATE -> if (type == MeasurementType.EXTENSION)
-            "Step back until your whole body is in the photo, side-on. Then straighten your leg as much as possible"
-        else "Step back until your whole body is in the photo, side-on. Then bend your knee as much as possible"
+    @StringRes
+    fun instructionRes(type: MeasurementType): Int = when (this) {
+        STANDARD -> if (type == MeasurementType.EXTENSION) R.string.instruction_standard_extension
+        else R.string.instruction_standard_flexion
+        ACCURATE -> if (type == MeasurementType.EXTENSION) R.string.instruction_whole_body_extension
+        else R.string.instruction_whole_body_flexion
     }
 
     companion object {

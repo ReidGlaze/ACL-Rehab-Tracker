@@ -28,29 +28,25 @@ struct DateHelpers {
 
     /// Format a date for short display (e.g., "Jan 15")
     static func formatShortDate(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d"
+        let formatter = AppLanguage.dateFormatter(english: "MMM d", template: "MMMd")
         return formatter.string(from: date)
     }
 
     /// Format a time for display (e.g., "2:30 PM")
     static func formatTime(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "h:mm a"
+        let formatter = AppLanguage.dateFormatter(english: "h:mm a", template: "jmm")
         return formatter.string(from: date)
     }
 
     /// Format a date with weekday (e.g., "Monday, January 15, 2024")
     static func formatFullDate(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "EEEE, MMMM d, yyyy"
+        let formatter = AppLanguage.dateFormatter(english: "EEEE, MMMM d, yyyy", template: "EEEEMMMMdyyyy")
         return formatter.string(from: date)
     }
 
     /// Get today's date formatted (e.g., "January 15")
     static var todayFormatted: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMMM d"
+        let formatter = AppLanguage.dateFormatter(english: "MMMM d", template: "MMMMd")
         return formatter.string(from: Date())
     }
 

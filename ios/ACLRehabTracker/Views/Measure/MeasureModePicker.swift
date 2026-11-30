@@ -109,7 +109,7 @@ struct MeasureModeChooser: View {
                             .font(AppTypography.headline)
                             .foregroundColor(AppColors.text)
                         if mode == .standard {
-                            tag("Default")
+                            tag(String(localized: "Default"))
                         }
                         if mode.isBeta { BetaTag() }
                     }
@@ -136,7 +136,7 @@ struct MeasureModeChooser: View {
             )
             .cornerRadius(AppRadius.lg)
         }
-        .accessibilityLabel("\(mode.spokenTitle). \(mode.summary)")
+        .accessibilityLabel(Text(verbatim: "\(mode.spokenTitle). \(mode.summary)"))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityIdentifier("measureMode.\(mode.rawValue)")
     }
@@ -163,16 +163,16 @@ struct MeasureModeChooser: View {
             .accessibilityElement(children: .combine)
 
             step(1, icon: "figure.stand",
-                 title: "Whole body, side-on",
-                 detail: "Prop your phone up or ask someone to take the photo. Head to feet in the picture, with the camera looking at the side of your leg.")
+                 title: String(localized: "Whole body, side-on"),
+                 detail: String(localized: "Prop your phone up or ask someone to take the photo. Head to feet in the picture, with the camera looking at the side of your leg."))
             if KneeAnalyzer.photoCheckEnabled {
                 step(2, icon: "checkmark.shield",
-                     title: "AI checks the photo",
-                     detail: "It only decides whether the photo is usable, for example that your leg isn't cut off. If not, it tells you what to change.")
+                     title: String(localized: "AI checks the photo"),
+                     detail: String(localized: "It only decides whether the photo is usable, for example that your leg isn't cut off. If not, it tells you what to change."))
             }
             step(KneeAnalyzer.photoCheckEnabled ? 3 : 2, icon: "iphone",
-                 title: "Your phone measures the angle",
-                 detail: "It marks your hip, knee and ankle and measures the angle between the lines. You see the lines on your photo and can drag a dot if one is off. Pinch the photo to zoom in.")
+                 title: String(localized: "Your phone measures the angle"),
+                 detail: String(localized: "It marks your hip, knee and ankle and measures the angle between the lines. You see the lines on your photo and can drag a dot if one is off. Pinch the photo to zoom in."))
 
             Text("A close-up of just your knee won't work in this mode. Use Standard photo for those. Either way, this is for personal tracking and is not a medical device.")
                 .font(AppTypography.footnote)
@@ -195,7 +195,7 @@ struct MeasureModeChooser: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(number). \(title)")
+                Text(verbatim: "\(number). \(title)")
                     .font(AppTypography.headline)
                     .foregroundColor(AppColors.text)
                 Text(detail)
@@ -211,7 +211,7 @@ struct MeasureModeChooser: View {
 /// The small "Beta" tag shown next to the Whole-body mode name.
 struct BetaTag: View {
     var body: some View {
-        Text("Beta")
+        Text(verbatim: "Beta")
             .font(AppTypography.caption2.weight(.semibold))
             .foregroundColor(AppColors.primary)
             .padding(.vertical, 2)
@@ -219,7 +219,7 @@ struct BetaTag: View {
             .background(AppColors.primary.opacity(0.15))
             .cornerRadius(AppRadius.sm)
             .fixedSize()
-            .accessibilityLabel("Beta")
+            .accessibilityLabel(Text(verbatim: "Beta"))
     }
 }
 

@@ -1,5 +1,8 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.settings
 
+import com.twintipsolutions.aclrehabtracker.util.DateHelpers
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,10 +34,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import com.twintipsolutions.aclrehabtracker.BuildConfig
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,7 +89,7 @@ fun ProfileScreen(
             }
         } catch (_: Exception) {
             loadCachedProfile()
-            errorMessage = "Failed to load profile."
+            errorMessage = context.getString(R.string.profile_load_failed)
         }
         isLoading = false
     }
@@ -96,12 +97,12 @@ fun ProfileScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Profile") },
+                title = { Text(stringResource(R.string.profile_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(R.string.common_back)
                         )
                     }
                 },
@@ -158,7 +159,7 @@ fun ProfileScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Name",
+                        text = stringResource(R.string.profile_name),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = AppColors.Text
@@ -167,7 +168,7 @@ fun ProfileScreen(
                         value = name,
                         onValueChange = { name = it },
                         modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("Your name") },
+                        placeholder = { Text(stringResource(R.string.name_placeholder)) },
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = AppColors.Text,
@@ -191,7 +192,7 @@ fun ProfileScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Injured Knee",
+                        text = stringResource(R.string.profile_injured_knee),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = AppColors.Text
@@ -217,7 +218,7 @@ fun ProfileScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = side.displayName,
+                                    text = stringResource(side.labelRes),
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = if (isSelected) AppColors.Text else AppColors.TextSecondary
@@ -235,7 +236,7 @@ fun ProfileScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Injury Type",
+                        text = stringResource(R.string.profile_injury_type),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = AppColors.Text
@@ -258,7 +259,7 @@ fun ProfileScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = type.displayName,
+                                text = stringResource(type.labelRes),
                                 fontSize = 17.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (isSelected) AppColors.Text else AppColors.TextSecondary,
@@ -267,7 +268,7 @@ fun ProfileScreen(
                             if (isSelected) {
                                 Icon(
                                     Icons.Default.Check,
-                                    contentDescription = "Selected",
+                                    contentDescription = stringResource(R.string.common_selected),
                                     tint = AppColors.Success
                                 )
                             }
@@ -284,7 +285,7 @@ fun ProfileScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Surgery Date",
+                        text = stringResource(R.string.surgery_date_title),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = AppColors.Text
@@ -300,8 +301,8 @@ fun ProfileScreen(
                     ) {
                         Text(
                             text = surgeryDate?.let {
-                                SimpleDateFormat("MMMM d, yyyy", Locale.getDefault()).format(it)
-                            } ?: "Select date",
+                                DateHelpers.formatDate(it)
+                            } ?: stringResource(R.string.profile_select_date),
                             fontSize = 17.sp,
                             color = if (surgeryDate != null) AppColors.Text else AppColors.TextTertiary
                         )
@@ -328,7 +329,7 @@ fun ProfileScreen(
                                     FirestoreService.saveUserProfile(uid, profile)
                                     onBack()
                                 } catch (_: Exception) {
-                                    errorMessage = "Failed to save profile. Please try again."
+                                    errorMessage = context.getString(R.string.profile_save_failed)
                                 }
                             }
                             isSaving = false
@@ -349,7 +350,7 @@ fun ProfileScreen(
                         )
                     } else {
                         Text(
-                            text = "Save Changes",
+                            text = stringResource(R.string.profile_save_changes),
                             fontSize = 17.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -360,7 +361,7 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 TextButton(onClick = onNavigateToPrivacyPolicy) {
                     Text(
-                        text = "Privacy Policy",
+                        text = stringResource(R.string.privacy_policy),
                         fontSize = 13.sp,
                         color = AppColors.TextSecondary,
                         textDecoration = TextDecoration.Underline
@@ -371,7 +372,7 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.height(24.dp))
                 TextButton(onClick = { showDeleteConfirmation = true }) {
                     Text(
-                        text = "Delete Account",
+                        text = stringResource(R.string.profile_delete_account),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.error
                     )
@@ -380,7 +381,7 @@ fun ProfileScreen(
                 // Version Info
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                    text = stringResource(R.string.profile_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
                     fontSize = 11.sp,
                     color = AppColors.TextTertiary,
                     textAlign = TextAlign.Center,
@@ -394,10 +395,10 @@ fun ProfileScreen(
     if (errorMessage != null) {
         AlertDialog(
             onDismissRequest = { errorMessage = null },
-            title = { Text("Error") },
+            title = { Text(stringResource(R.string.common_error)) },
             text = { Text(errorMessage ?: "") },
             confirmButton = {
-                TextButton(onClick = { errorMessage = null }) { Text("OK") }
+                TextButton(onClick = { errorMessage = null }) { Text(stringResource(R.string.common_ok)) }
             }
         )
     }
@@ -406,8 +407,8 @@ fun ProfileScreen(
     if (showDeleteConfirmation) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirmation = false },
-            title = { Text("Delete Account?") },
-            text = { Text("This will permanently delete your account and all data. This action cannot be undone.") },
+            title = { Text(stringResource(R.string.profile_delete_title)) },
+            text = { Text(stringResource(R.string.profile_delete_body)) },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteConfirmation = false
@@ -422,15 +423,15 @@ fun ProfileScreen(
                                 .edit().putBoolean("onboarding_complete", false).apply()
                             onAccountDeleted()
                         } catch (_: Exception) {
-                            errorMessage = "Failed to delete account. Please try again."
+                            errorMessage = context.getString(R.string.profile_delete_failed)
                         }
                     }
                 }) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteConfirmation = false }) { Text("Cancel") }
+                TextButton(onClick = { showDeleteConfirmation = false }) { Text(stringResource(R.string.common_cancel)) }
             }
         )
     }
@@ -449,12 +450,12 @@ fun ProfileScreen(
                     }
                     showDatePicker = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(R.string.common_ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.common_cancel))
                 }
             }
         ) {

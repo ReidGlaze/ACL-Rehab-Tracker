@@ -1,5 +1,8 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.home
 
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -26,9 +29,7 @@ import com.twintipsolutions.aclrehabtracker.ui.theme.AppColors
 import com.twintipsolutions.aclrehabtracker.util.DateHelpers
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,7 +81,7 @@ fun HomeScreen(
             if (userProfile == null) {
                 userProfile = loadCachedProfile()
             }
-            errorMessage = "Failed to load data. Pull to refresh to try again."
+            errorMessage = context.getString(R.string.home_load_failed)
         }
         isLoading = false
     }
@@ -97,10 +98,10 @@ fun HomeScreen(
     if (errorMessage != null) {
         AlertDialog(
             onDismissRequest = { errorMessage = null },
-            title = { Text("Error") },
+            title = { Text(stringResource(R.string.common_error)) },
             text = { Text(errorMessage ?: "") },
             confirmButton = {
-                TextButton(onClick = { errorMessage = null }) { Text("OK") }
+                TextButton(onClick = { errorMessage = null }) { Text(stringResource(R.string.common_ok)) }
             }
         )
     }
@@ -133,8 +134,8 @@ fun HomeScreen(
                 Column {
                     val greeting = userProfile?.name
                         ?.takeIf { it.isNotEmpty() }
-                        ?.let { "Hey, $it" }
-                        ?: "Today"
+                        ?.let { stringResource(R.string.home_greeting, it) }
+                        ?: stringResource(R.string.home_today)
                     Text(
                         text = greeting,
                         fontSize = 34.sp,
@@ -185,7 +186,7 @@ fun HomeScreen(
                     if (daysUntilSurgery > 0) {
                         // Surgery is in the future
                         Text(
-                            text = "Surgery in",
+                            text = stringResource(R.string.home_surgery_in),
                             fontSize = 17.sp,
                             color = AppColors.Background
                         )
@@ -196,14 +197,14 @@ fun HomeScreen(
                             color = AppColors.Background
                         )
                         Text(
-                            text = if (daysUntilSurgery == 1) "Day" else "Days",
+                            text = pluralStringResource(R.plurals.home_days, daysUntilSurgery),
                             fontSize = 17.sp,
                             color = AppColors.Background
                         )
                     } else if (daysUntilSurgery == 0 && weekPostOp == 0) {
                         // Surgery day
                         Text(
-                            text = "Week",
+                            text = stringResource(R.string.home_week),
                             fontSize = 17.sp,
                             color = AppColors.Background
                         )
@@ -214,14 +215,14 @@ fun HomeScreen(
                             color = AppColors.Background
                         )
                         Text(
-                            text = "Surgery Day",
+                            text = stringResource(R.string.home_surgery_day),
                             fontSize = 17.sp,
                             color = AppColors.Background
                         )
                     } else {
                         // Post-op recovery
                         Text(
-                            text = "Week",
+                            text = stringResource(R.string.home_week),
                             fontSize = 17.sp,
                             color = AppColors.Background
                         )
@@ -232,7 +233,7 @@ fun HomeScreen(
                             color = AppColors.Background
                         )
                         Text(
-                            text = "Post-Op Recovery",
+                            text = stringResource(R.string.home_post_op_recovery),
                             fontSize = 17.sp,
                             color = AppColors.Background
                         )
@@ -244,7 +245,7 @@ fun HomeScreen(
 
             // Latest Measurements
             Text(
-                text = "Latest Measurements",
+                text = stringResource(R.string.home_latest_measurements),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = AppColors.Text
@@ -257,15 +258,15 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 MeasurementCard(
-                    title = "EXTENSION",
+                    title = stringResource(MeasurementType.EXTENSION.capsLabelRes),
                     value = latestExtension?.angle?.let { "${it}°" } ?: "--",
-                    goal = "Goal: 0°",
+                    goal = stringResource(R.string.goal_format, MeasurementType.EXTENSION.goalAngle),
                     modifier = Modifier.weight(1f)
                 )
                 MeasurementCard(
-                    title = "FLEXION",
+                    title = stringResource(MeasurementType.FLEXION.capsLabelRes),
                     value = latestFlexion?.angle?.let { "${it}°" } ?: "--",
-                    goal = "Goal: 135°",
+                    goal = stringResource(R.string.goal_format, MeasurementType.FLEXION.goalAngle),
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -282,7 +283,7 @@ fun HomeScreen(
                 shape = RoundedCornerShape(16.dp)
             ) {
                 Text(
-                    text = "Measure Now",
+                    text = stringResource(R.string.home_measure_now),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -293,7 +294,7 @@ fun HomeScreen(
             if (lastTimestamp != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "Last updated: ${SimpleDateFormat("MMM d, h:mm a", Locale.getDefault()).format(lastTimestamp)}",
+                    text = stringResource(R.string.home_last_updated, DateHelpers.formatShortDateTime(lastTimestamp)),
                     fontSize = 12.sp,
                     color = AppColors.TextTertiary,
                     textAlign = TextAlign.Center,

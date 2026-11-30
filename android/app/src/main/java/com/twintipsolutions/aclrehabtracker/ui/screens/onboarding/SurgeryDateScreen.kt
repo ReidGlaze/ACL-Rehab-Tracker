@@ -1,5 +1,7 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.onboarding
 
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -59,7 +61,7 @@ fun SurgeryDateScreen(
         Spacer(modifier = Modifier.height(60.dp))
 
         Text(
-            text = "Surgery Date",
+            text = stringResource(R.string.surgery_date_title),
             fontSize = 34.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.Text
@@ -68,7 +70,7 @@ fun SurgeryDateScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "When did you have your surgery?",
+            text = stringResource(R.string.surgery_date_question),
             fontSize = 17.sp,
             color = AppColors.TextSecondary
         )
@@ -82,7 +84,7 @@ fun SurgeryDateScreen(
                 .padding(horizontal = 24.dp, vertical = 12.dp)
         ) {
             Text(
-                text = "Week $weekPostOp Post-Op",
+                text = stringResource(R.string.week_post_op_format, weekPostOp),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = AppColors.Background
@@ -132,7 +134,7 @@ fun SurgeryDateScreen(
                     strokeWidth = 2.dp
                 )
             } else {
-                Text("Start Tracking", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.surgery_start_tracking), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }

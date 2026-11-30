@@ -66,8 +66,13 @@ struct PoseGuideSheet: View {
     let side: KneeSide?
     @Environment(\.dismiss) private var dismiss
 
-    private var legName: String {
-        side.map { "Your \($0.displayName.lowercased()) leg" } ?? "The leg you're measuring"
+    /// The fourth rule, as one whole sentence per case so each language can word it naturally.
+    private var nearestLegRule: String {
+        switch side {
+        case .left: return String(localized: "Your left leg nearest the camera")
+        case .right: return String(localized: "Your right leg nearest the camera")
+        case nil: return String(localized: "The leg you're measuring nearest the camera")
+        }
     }
 
     var body: some View {
@@ -87,10 +92,10 @@ struct PoseGuideSheet: View {
                     }
 
                     VStack(alignment: .leading, spacing: AppSpacing.sm) {
-                        rule("arrow.left.and.right", "Side-on to the camera")
-                        rule("figure.stand", "Whole body in the frame, head to feet")
-                        rule("iphone", "Phone propped at knee height")
-                        rule("checkmark.circle", "\(legName) nearest the camera")
+                        rule("arrow.left.and.right", String(localized: "Side-on to the camera"))
+                        rule("figure.stand", String(localized: "Whole body in the frame, head to feet"))
+                        rule("iphone", String(localized: "Phone propped at knee height"))
+                        rule("checkmark.circle", nearestLegRule)
                     }
                     .padding(AppSpacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -137,8 +142,8 @@ struct PoseGuideSheet: View {
             }
             PoseIllustration(type: movement, side: side)
             Text(movement == .flexion
-                 ? "Lie on your back and slide your heel in to bend the knee as far as it goes."
-                 : "Lie on your back and straighten the knee as far as it goes.")
+                 ? String(localized: "Lie on your back and slide your heel in to bend the knee as far as it goes.")
+                 : String(localized: "Lie on your back and straighten the knee as far as it goes."))
                 .font(AppTypography.subhead)
                 .foregroundColor(AppColors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)

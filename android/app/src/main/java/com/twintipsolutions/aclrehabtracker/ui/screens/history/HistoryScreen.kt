@@ -1,5 +1,9 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.history
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.platform.LocalContext
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,15 +38,16 @@ import com.twintipsolutions.aclrehabtracker.ui.theme.AppColors
 import com.twintipsolutions.aclrehabtracker.util.DateHelpers
 import kotlinx.coroutines.launch
 
-private enum class HistoryFilter(val label: String) {
-    ALL("All"),
-    EXTENSION("Extension"),
-    FLEXION("Flexion")
+private enum class HistoryFilter(@StringRes val labelRes: Int) {
+    ALL(R.string.common_all),
+    EXTENSION(R.string.measurement_extension),
+    FLEXION(R.string.measurement_flexion)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen() {
+    val context = LocalContext.current
     var measurements by remember { mutableStateOf<List<Measurement>>(emptyList()) }
     var selectedFilter by remember { mutableStateOf(HistoryFilter.ALL) }
     var selectedWeek by remember { mutableStateOf<Int?>(null) }
@@ -62,7 +67,7 @@ fun HistoryScreen() {
         try {
             measurements = FirestoreService.getMeasurements(uid)
         } catch (_: Exception) {
-            errorMessage = "Failed to load history."
+            errorMessage = context.getString(R.string.history_load_failed)
         }
         isLoading = false
     }
@@ -93,10 +98,10 @@ fun HistoryScreen() {
     if (measurementToDelete != null) {
         AlertDialog(
             onDismissRequest = { measurementToDelete = null },
-            title = { Text("Delete Measurement", color = AppColors.Text) },
+            title = { Text(stringResource(R.string.history_delete_title), color = AppColors.Text) },
             text = {
                 Text(
-                    "This will permanently delete this measurement and its photo. This cannot be undone.",
+                    stringResource(R.string.history_delete_body),
                     color = AppColors.TextSecondary
                 )
             },
@@ -117,16 +122,16 @@ fun HistoryScreen() {
                             // Remove from local list
                             measurements = measurements.filter { it.id != measurement.id }
                         } catch (_: Exception) {
-                            errorMessage = "Failed to delete measurement."
+                            errorMessage = context.getString(R.string.history_delete_failed)
                         }
                     }
                 }) {
-                    Text("Delete", color = Color.Red)
+                    Text(stringResource(R.string.common_delete), color = Color.Red)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { measurementToDelete = null }) {
-                    Text("Cancel", color = AppColors.TextSecondary)
+                    Text(stringResource(R.string.common_cancel), color = AppColors.TextSecondary)
                 }
             }
         )
@@ -135,10 +140,10 @@ fun HistoryScreen() {
     if (errorMessage != null) {
         AlertDialog(
             onDismissRequest = { errorMessage = null },
-            title = { Text("Error") },
+            title = { Text(stringResource(R.string.common_error)) },
             text = { Text(errorMessage ?: "") },
             confirmButton = {
-                TextButton(onClick = { errorMessage = null }) { Text("OK") }
+                TextButton(onClick = { errorMessage = null }) { Text(stringResource(R.string.common_ok)) }
             }
         )
     }
@@ -156,7 +161,7 @@ fun HistoryScreen() {
             ) {
                 AsyncImage(
                     model = selectedPhotoUrl,
-                    contentDescription = "Measurement photo",
+                    contentDescription = stringResource(R.string.history_photo),
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(3f / 4f)
@@ -171,7 +176,7 @@ fun HistoryScreen() {
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.Surface),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Close", color = AppColors.Text, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.common_close), color = AppColors.Text, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -199,7 +204,7 @@ fun HistoryScreen() {
 
             // Header
             Text(
-                text = "History",
+                text = stringResource(R.string.nav_history),
                 fontSize = 34.sp,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.Text
@@ -221,7 +226,7 @@ fun HistoryScreen() {
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     ) {
                         Text(
-                            text = filter.label,
+                            text = stringResource(filter.labelRes),
                             fontSize = 15.sp,
                             color = if (isSelected) AppColors.Text else AppColors.TextSecondary,
                             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
@@ -251,7 +256,7 @@ fun HistoryScreen() {
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
                         ) {
                             Text(
-                                text = "All",
+                                text = stringResource(R.string.common_all),
                                 fontSize = 13.sp,
                                 color = if (isSelected) AppColors.Text else AppColors.TextSecondary,
                                 fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
@@ -273,7 +278,7 @@ fun HistoryScreen() {
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
                         ) {
                             Text(
-                                text = "Wk $week",
+                                text = stringResource(R.string.history_week_chip, week),
                                 fontSize = 13.sp,
                                 color = if (isSelected) AppColors.Text else AppColors.TextSecondary,
                                 fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
@@ -301,14 +306,14 @@ fun HistoryScreen() {
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "No measurements yet",
+                            text = stringResource(R.string.history_empty_title),
                             fontSize = 20.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = AppColors.Text
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Take your first measurement to see it here",
+                            text = stringResource(R.string.history_empty_body),
                             fontSize = 17.sp,
                             color = AppColors.TextSecondary
                         )
@@ -360,7 +365,7 @@ fun HistoryScreen() {
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Delete,
-                                            contentDescription = "Delete",
+                                            contentDescription = stringResource(R.string.common_delete),
                                             tint = Color.White
                                         )
                                     }
@@ -391,7 +396,9 @@ internal fun MeasurementRow(measurement: Measurement, onTap: () -> Unit) {
         AppColors.FlexionPink
     }
 
-    val shortName = if (measurement.type == MeasurementType.EXTENSION) "EXT" else "FLX"
+    val shortName = stringResource(
+        if (measurement.type == MeasurementType.EXTENSION) R.string.history_short_extension else R.string.history_short_flexion
+    )
 
     Row(
         modifier = Modifier
@@ -413,7 +420,7 @@ internal fun MeasurementRow(measurement: Measurement, onTap: () -> Unit) {
             if (measurement.photoUrl.isNotEmpty()) {
                 AsyncImage(
                     model = measurement.photoUrl,
-                    contentDescription = "Measurement photo",
+                    contentDescription = stringResource(R.string.history_photo),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
@@ -422,7 +429,7 @@ internal fun MeasurementRow(measurement: Measurement, onTap: () -> Unit) {
                     painter = androidx.compose.ui.res.painterResource(
                         id = android.R.drawable.ic_menu_camera
                     ),
-                    contentDescription = "No photo",
+                    contentDescription = stringResource(R.string.history_no_photo),
                     tint = AppColors.TextTertiary,
                     modifier = Modifier.size(20.dp)
                 )
@@ -472,7 +479,7 @@ internal fun MeasurementRow(measurement: Measurement, onTap: () -> Unit) {
                 Spacer(modifier = Modifier.height(2.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Whole-body mode",
+                        text = stringResource(R.string.mode_whole_body),
                         fontSize = 13.sp,
                         color = AppColors.TextSecondary,
                         maxLines = 1,
@@ -487,7 +494,7 @@ internal fun MeasurementRow(measurement: Measurement, onTap: () -> Unit) {
         // Week badge
         Column(horizontalAlignment = Alignment.End) {
             Text(
-                text = "Week ${measurement.weekPostOp}",
+                text = stringResource(R.string.week_format, measurement.weekPostOp),
                 fontSize = 11.sp,
                 color = AppColors.TextSecondary,
                 modifier = Modifier

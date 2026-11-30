@@ -85,9 +85,9 @@ enum StorageError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .imageConversionFailed:
-            return "Failed to convert image to JPEG data"
+            return String(localized: "Failed to convert image to JPEG data")
         case .invalidURL:
-            return "Invalid storage URL"
+            return String(localized: "Invalid storage URL")
         }
     }
 }

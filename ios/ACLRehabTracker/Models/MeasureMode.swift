@@ -13,8 +13,8 @@ enum MeasureMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .standard: return "Standard photo"
-        case .accurate: return "Whole-body mode"
+        case .standard: return String(localized: "Standard photo")
+        case .accurate: return String(localized: "Whole-body mode")
         }
     }
 
@@ -22,7 +22,7 @@ enum MeasureMode: String, CaseIterable, Identifiable {
     var isBeta: Bool { self == .accurate }
 
     /// The name as VoiceOver should read it.
-    var spokenTitle: String { isBeta ? "\(title), beta" : title }
+    var spokenTitle: String { isBeta ? String(localized: "\(title), beta") : title }
 
     var icon: String {
         switch self {
@@ -35,9 +35,9 @@ enum MeasureMode: String, CaseIterable, Identifiable {
     var summary: String {
         switch self {
         case .standard:
-            return "Take a photo of your knee from the side. AI estimates the angle. About 15 seconds."
+            return String(localized: "Take a photo of your knee from the side. AI estimates the angle. About 15 seconds.")
         case .accurate:
-            return "Get your whole body in the photo. Your phone finds your hip, knee and ankle and measures between them."
+            return String(localized: "Get your whole body in the photo. Your phone finds your hip, knee and ankle and measures between them.")
         }
     }
 
@@ -45,13 +45,13 @@ enum MeasureMode: String, CaseIterable, Identifiable {
     func instruction(for type: MeasurementType) -> String {
         switch (self, type) {
         case (.standard, .extension):
-            return "Straighten your leg as much as possible and capture from the side"
+            return String(localized: "Straighten your leg as much as possible and capture from the side")
         case (.standard, .flexion):
-            return "Bend your knee as much as possible and capture from the side"
+            return String(localized: "Bend your knee as much as possible and capture from the side")
         case (.accurate, .extension):
-            return "Step back until your whole body is in the photo, side-on. Then straighten your leg as much as possible"
+            return String(localized: "Step back until your whole body is in the photo, side-on. Then straighten your leg as much as possible")
         case (.accurate, .flexion):
-            return "Step back until your whole body is in the photo, side-on. Then bend your knee as much as possible"
+            return String(localized: "Step back until your whole body is in the photo, side-on. Then bend your knee as much as possible")
         }
     }
 }

@@ -62,6 +62,15 @@ sealed interface SideFit {
     data object Unknown : SideFit
 }
 
+/** Why a Whole-body mode result carries a note. The screen turns it into text in the phone's language. */
+sealed interface ResultNote {
+    /** The other side of the body is toward the camera than the knee saved in the profile. */
+    data class OppositeSide(val facing: KneeLeg, val requested: KneeLeg) : ResultNote
+    data object LowConfidence : ResultNote
+    /** Can't tell which side is toward the camera. */
+    data class UnknownSide(val requested: KneeLeg) : ResultNote
+}
+
 /**
  * Angle maths and leg choice for Whole-body mode. A straight port of the iOS `KneeAngleMath` and
  * `KneeGeometry`, kept free of Android classes so it runs in plain unit tests. Keep the two in step.
@@ -176,22 +185,30 @@ object KneeGeometry {
     }
 
     /**
-     * The note under the angle, or null when nothing needs saying. `kneeName` is "left"/"right"
-     * from the profile. Same wording and order as iOS `MeasureView.resultNote`.
+     * Which note goes under the angle, or null when nothing needs saying. Same order as iOS
+     * `MeasureView.resultNote`. The screen shows it from string resources (`note_*`).
      */
-    fun resultNote(estimate: KneePoseEstimate, requested: KneeLeg?): String? {
-        val name = requested?.key ?: ""
+    fun resultNoteKind(estimate: KneePoseEstimate, requested: KneeLeg?): ResultNote? {
         val fit = sideFit(requested, estimate.sideFacingCamera)
-        if (fit is SideFit.Opposite) {
-            return "Your ${fit.facing.key} side is facing the camera, but your profile says $name knee. " +
-                "Check the dots are on your $name leg, or retake with it nearest the camera."
-        }
-        if (estimate.confidence < LOW_CONFIDENCE) {
-            return "Your phone wasn't sure about this photo. Check the dots and drag any that are off."
-        }
-        if (fit == SideFit.Unknown) {
-            return "Couldn't tell which side is facing the camera. Check the dots are on your $name leg."
-        }
+        if (fit is SideFit.Opposite && requested != null) return ResultNote.OppositeSide(fit.facing, requested)
+        if (estimate.confidence < LOW_CONFIDENCE) return ResultNote.LowConfidence
+        if (fit == SideFit.Unknown && requested != null) return ResultNote.UnknownSide(requested)
         return null
     }
+
+    /**
+     * The note in English, for plain unit tests and logs. The app shows the `note_*` string
+     * resources instead (their English text is the same); keep the two in step.
+     */
+    fun resultNote(estimate: KneePoseEstimate, requested: KneeLeg?): String? =
+        when (val note = resultNoteKind(estimate, requested)) {
+            is ResultNote.OppositeSide ->
+                "Your ${note.facing.key} side is facing the camera, but your profile says ${note.requested.key} knee. " +
+                    "Check the dots are on your ${note.requested.key} leg, or retake with it nearest the camera."
+            ResultNote.LowConfidence ->
+                "Your phone wasn't sure about this photo. Check the dots and drag any that are off."
+            is ResultNote.UnknownSide ->
+                "Couldn't tell which side is facing the camera. Check the dots are on your ${note.requested.key} leg."
+            null -> null
+        }
 }

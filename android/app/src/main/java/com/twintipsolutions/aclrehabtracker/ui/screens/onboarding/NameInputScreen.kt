@@ -1,5 +1,7 @@
 package com.twintipsolutions.aclrehabtracker.ui.screens.onboarding
 
+import com.twintipsolutions.aclrehabtracker.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -38,7 +40,7 @@ fun NameInputScreen(
         Spacer(modifier = Modifier.height(60.dp))
 
         Text(
-            text = "What's your name?",
+            text = stringResource(R.string.name_title),
             fontSize = 34.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.Text
@@ -47,7 +49,7 @@ fun NameInputScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "We'll use this to personalize your experience",
+            text = stringResource(R.string.name_subtitle),
             fontSize = 17.sp,
             color = AppColors.TextSecondary
         )
@@ -72,7 +74,7 @@ fun NameInputScreen(
                     Box {
                         if (name.isEmpty()) {
                             Text(
-                                "Your name",
+                                stringResource(R.string.name_placeholder),
                                 fontSize = 28.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = AppColors.TextTertiary

@@ -6,9 +6,11 @@ import android.util.Base64
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.functions.FirebaseFunctions
+import com.twintipsolutions.aclrehabtracker.R
 import com.twintipsolutions.aclrehabtracker.data.model.Keypoint
 import com.twintipsolutions.aclrehabtracker.data.model.PoseResult
 import com.google.firebase.functions.FirebaseFunctionsException
+import com.twintipsolutions.aclrehabtracker.util.LocalizedException
 import kotlinx.coroutines.tasks.await
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -18,20 +20,27 @@ import kotlin.math.roundToInt
 object GeminiPoseService {
     private val functions = FirebaseFunctions.getInstance("us-central1")
 
+    /**
+     * `language` is the language the UI is showing ("es", "pt", "vi", "ru"), or null for English,
+     * in which case the request is exactly what it has always been. Failures are thrown as
+     * [LocalizedException] so the screen shows them in the phone's language.
+     */
     suspend fun detectKneeAngle(
         imagePath: String,
         injuredKnee: String? = null,
-        injuryType: String? = null
+        injuryType: String? = null,
+        language: String? = null
     ): PoseResult {
         val bitmap = BitmapFactory.decodeFile(imagePath)
-            ?: throw Exception("Could not load image from path")
-        return detectKneeAngle(bitmap, injuredKnee, injuryType)
+            ?: throw LocalizedException(R.string.error_load_image)
+        return detectKneeAngle(bitmap, injuredKnee, injuryType, language)
     }
 
     suspend fun detectKneeAngle(
         bitmap: Bitmap,
         injuredKnee: String? = null,
-        injuryType: String? = null
+        injuryType: String? = null,
+        language: String? = null
     ): PoseResult {
         val resized = resizeImage(bitmap, 1024)
         val base64 = bitmapToBase64(resized)
@@ -41,6 +50,7 @@ object GeminiPoseService {
         )
         injuredKnee?.let { data["injuredKnee"] = it }
         injuryType?.let { data["injuryType"] = it }
+        language?.takeIf { it.isNotEmpty() }?.let { data["language"] = it }
 
         // Ensure user is authenticated before calling Cloud Function
         var user = FirebaseAuth.getInstance().currentUser
@@ -62,26 +72,28 @@ object GeminiPoseService {
                 .await()
         } catch (e: FirebaseFunctionsException) {
             Log.e("GeminiPoseService", "FirebaseFunctionsException: code=${e.code}, message=${e.message}, details=${e.details}", e)
-            throw when (e.code) {
-                FirebaseFunctionsException.Code.UNAUTHENTICATED ->
-                    Exception("Authentication error. Please restart the app and try again.")
-                FirebaseFunctionsException.Code.UNAVAILABLE ->
-                    Exception("AI service is temporarily unavailable. Please try again later.")
-                FirebaseFunctionsException.Code.DEADLINE_EXCEEDED ->
-                    Exception("Analysis took too long. Please try again with a clearer photo.")
-                else ->
-                    Exception("Could not analyze the photo. Please try again.")
-            }
+            // The server's own error text is English, so it is never shown; each known case has
+            // app-side text. In English the last two read the same as the generic message.
+            throw LocalizedException(
+                when (e.code) {
+                    FirebaseFunctionsException.Code.UNAUTHENTICATED -> R.string.error_authentication
+                    FirebaseFunctionsException.Code.UNAVAILABLE -> R.string.error_ai_unavailable
+                    FirebaseFunctionsException.Code.DEADLINE_EXCEEDED -> R.string.error_timeout
+                    FirebaseFunctionsException.Code.RESOURCE_EXHAUSTED -> R.string.error_rate_limit
+                    FirebaseFunctionsException.Code.FAILED_PRECONDITION -> R.string.error_unmeasurable
+                    else -> R.string.error_analysis_generic
+                }
+            )
         } catch (e: Exception) {
             Log.e("GeminiPoseService", "Exception: ${e.javaClass.name}: ${e.message}", e)
-            throw Exception("Could not analyze the photo. Please check your connection and try again.")
+            throw LocalizedException(R.string.error_analysis_connection)
         }
 
         @Suppress("UNCHECKED_CAST")
         val responseData = result.getData() as Map<String, Any>
 
         val rawAngle = (responseData["angle"] as? Number)?.toInt()
-            ?: throw Exception("AI could not detect knee angle. Please try repositioning your leg and take another photo.")
+            ?: throw LocalizedException(R.string.error_no_angle)
         val angle = rawAngle.coerceIn(0, 180)
         val confidence = (responseData["confidence"] as? Number)?.toDouble() ?: 0.0
 

@@ -230,19 +230,19 @@ enum CameraError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notAuthorized:
-            return "Camera access not authorized"
+            return String(localized: "Camera access not authorized")
         case .noCameraAvailable:
-            return "No camera available"
+            return String(localized: "No camera available")
         case .setupFailed:
-            return "Failed to setup camera"
+            return String(localized: "Failed to setup camera")
         case .cameraNotInitialized:
-            return "Camera not initialized"
+            return String(localized: "Camera not initialized")
         case .captureFailed(let message):
-            return "Failed to capture photo: \(message)"
+            return String(localized: "Failed to capture photo: \(message)")
         case .processingFailed:
-            return "Failed to process photo data"
+            return String(localized: "Failed to process photo data")
         case .saveFailed:
-            return "Failed to save photo"
+            return String(localized: "Failed to save photo")
         }
     }
 }

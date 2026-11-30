@@ -67,7 +67,7 @@ struct HomeView: View {
     private var header: some View {
         HStack {
             VStack(alignment: .leading) {
-                Text(userName.isEmpty ? "Today" : "Hey, \(userName)")
+                Text(userName.isEmpty ? String(localized: "Today") : String(localized: "Hey, \(userName)"))
                     .font(AppTypography.largeTitle)
                     .foregroundColor(AppColors.text)
 
@@ -84,7 +84,7 @@ struct HomeView: View {
                     .fill(AppColors.surfaceLight)
                     .frame(width: 44, height: 44)
                     .overlay(
-                        Text(userName.isEmpty ? "?" : String(userName.prefix(1)).uppercased())
+                        Text(verbatim: userName.isEmpty ? "?" : String(userName.prefix(1)).uppercased())
                             .font(AppTypography.headline)
                             .foregroundColor(AppColors.text)
                     )
@@ -102,11 +102,11 @@ struct HomeView: View {
                     .font(AppTypography.body)
                     .foregroundColor(AppColors.background.opacity(0.8))
 
-                Text("\(daysUntilSurgery)")
+                Text(verbatim: "\(daysUntilSurgery)")
                     .font(.system(size: 72, weight: .bold))
                     .foregroundColor(AppColors.background)
 
-                Text(daysUntilSurgery == 1 ? "Day" : "Days")
+                Text(Self.daysLabel(daysUntilSurgery))
                     .font(AppTypography.headline)
                     .foregroundColor(AppColors.background.opacity(0.9))
             } else if daysUntilSurgery == 0 && weekPostOp == 0 {
@@ -115,7 +115,7 @@ struct HomeView: View {
                     .font(AppTypography.body)
                     .foregroundColor(AppColors.background.opacity(0.8))
 
-                Text("0")
+                Text(verbatim: "0")
                     .font(.system(size: 72, weight: .bold))
                     .foregroundColor(AppColors.background)
 
@@ -128,7 +128,7 @@ struct HomeView: View {
                     .font(AppTypography.body)
                     .foregroundColor(AppColors.background.opacity(0.8))
 
-                Text("\(weekPostOp)")
+                Text(verbatim: "\(weekPostOp)")
                     .font(.system(size: 72, weight: .bold))
                     .foregroundColor(AppColors.background)
 
@@ -152,15 +152,15 @@ struct HomeView: View {
 
             HStack(spacing: AppSpacing.md) {
                 MeasurementCard(
-                    label: "Extension",
+                    label: MeasurementType.extension.displayName,
                     value: latestExtension.map { "\($0.angle)°" },
-                    goal: "Goal: 0°"
+                    goal: String(localized: "Goal: \(MeasurementType.extension.goalAngle)°")
                 )
 
                 MeasurementCard(
-                    label: "Flexion",
+                    label: MeasurementType.flexion.displayName,
                     value: latestFlexion.map { "\($0.angle)°" },
-                    goal: "Goal: 135°"
+                    goal: String(localized: "Goal: \(MeasurementType.flexion.goalAngle)°")
                 )
             }
         }
@@ -193,15 +193,28 @@ struct HomeView: View {
         } catch {
             print("Error loading home data: \(error)")
             await MainActor.run {
-                errorMessage = "Failed to load data. Pull to refresh to try again."
+                errorMessage = String(localized: "Failed to load data. Pull to refresh to try again.")
                 isLoading = false
             }
         }
     }
 
+    /// "Day" or "Days" under the big number. The number is shown on its own line above, so this
+    /// is only the word, in the form the number calls for (Russian has three forms).
+    static func daysLabel(_ count: Int) -> String {
+        if AppLanguage.backendCode == "ru" {
+            let lastTwo = count % 100, last = count % 10
+            if last == 1 && lastTwo != 11 { return String(localized: "Day") }
+            if (2...4).contains(last) && !(12...14).contains(lastTwo) {
+                return String(localized: "days.few", defaultValue: "Days", comment: "The word for days after a number ending in 2, 3 or 4 (Russian: \"дня\"). Same as \"Days\" in languages without this form.")
+            }
+            return String(localized: "Days")
+        }
+        return count == 1 ? String(localized: "Day") : String(localized: "Days")
+    }
+
     private func formatLastUpdate(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d, h:mm a"
+        let formatter = AppLanguage.dateFormatter(english: "MMM d, h:mm a", template: "MMMdjmm")
         return formatter.string(from: date)
     }
 }
@@ -219,7 +232,7 @@ struct MeasurementCard: View {
                 .foregroundColor(AppColors.textSecondary)
                 .tracking(1)
 
-            Text(value ?? "--")
+            Text(verbatim: value ?? "--")
                 .font(.system(size: 36, weight: .bold))
                 .foregroundColor(value != nil ? AppColors.text : AppColors.textTertiary)
 

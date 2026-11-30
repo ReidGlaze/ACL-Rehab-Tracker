@@ -1,5 +1,6 @@
 package com.twintipsolutions.aclrehabtracker.util
 
+import android.text.format.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -7,6 +8,22 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 object DateHelpers {
+    /** Languages the app is translated into. Their dates follow the language's own order. */
+    private val translatedLanguages = setOf("es", "pt", "vi", "ru")
+
+    /**
+     * Formats a date for display. English (and any language the app has no translation for) keeps
+     * the fixed pattern the app has always used, so its output does not change. A translated
+     * language gets the same fields in that language's natural order ("30 de noviembre de 2026").
+     */
+    fun format(date: Date, englishPattern: String, skeleton: String): String {
+        val locale = Locale.getDefault()
+        val pattern = if (locale.language in translatedLanguages) {
+            runCatching { DateFormat.getBestDateTimePattern(locale, skeleton) }.getOrDefault(englishPattern)
+        } else englishPattern
+        return SimpleDateFormat(pattern, locale).format(date)
+    }
+
     fun calculateWeekPostOp(surgeryDate: Date?): Int {
         if (surgeryDate == null) return 0
         val diffMillis = Date().time - surgeryDate.time
@@ -34,23 +51,28 @@ object DateHelpers {
     }
 
     fun formatDate(date: Date): String {
-        return SimpleDateFormat("MMMM d, yyyy", Locale.getDefault()).format(date)
+        return format(date, "MMMM d, yyyy", "yMMMMd")
     }
 
     fun formatShortDate(date: Date): String {
-        return SimpleDateFormat("MMM d", Locale.getDefault()).format(date)
+        return format(date, "MMM d", "MMMd")
     }
 
     fun formatTime(date: Date): String {
-        return SimpleDateFormat("h:mm a", Locale.getDefault()).format(date)
+        return format(date, "h:mm a", "jm")
     }
 
     fun formatFullDate(date: Date): String {
-        return SimpleDateFormat("EEEE, MMMM d, yyyy", Locale.getDefault()).format(date)
+        return format(date, "EEEE, MMMM d, yyyy", "yMMMMEEEEd")
     }
 
     fun todayFormatted(): String {
-        return SimpleDateFormat("MMMM d", Locale.getDefault()).format(Date())
+        return format(Date(), "MMMM d", "MMMMd")
+    }
+
+    /** Short date and time, as under the Home cards ("Nov 3, 4:05 PM" in English). */
+    fun formatShortDateTime(date: Date): String {
+        return format(date, "MMM d, h:mm a", "MMMdjm")
     }
 
     fun dateKey(date: Date): String {

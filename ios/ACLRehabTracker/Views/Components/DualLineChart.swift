@@ -61,8 +61,8 @@ struct DualLineChart: View {
     // MARK: - Legend
     private var legend: some View {
         HStack(spacing: AppSpacing.lg) {
-            legendItem(color: extensionColor, label: "Extension", goal: "Goal: 0°")
-            legendItem(color: flexionColor, label: "Flexion", goal: "Goal: 135°")
+            legendItem(color: extensionColor, label: MeasurementType.extension.displayName, goal: String(localized: "Goal: \(MeasurementType.extension.goalAngle)°"))
+            legendItem(color: flexionColor, label: MeasurementType.flexion.displayName, goal: String(localized: "Goal: \(MeasurementType.flexion.goalAngle)°"))
         }
     }
 
@@ -253,8 +253,7 @@ struct DualLineChart: View {
         let dates = allDates
         guard !dates.isEmpty else { return AnyView(EmptyView()) }
 
-        let formatter = DateFormatter()
-        formatter.dateFormat = "M/d"
+        let formatter = AppLanguage.dateFormatter(english: "M/d", template: "Md")
 
         return AnyView(
             HStack {

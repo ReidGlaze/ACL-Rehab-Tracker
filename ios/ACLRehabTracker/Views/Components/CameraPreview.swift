@@ -67,21 +67,21 @@ struct PoseOverlay: View {
                     JointMarker(
                         position: convertToViewCoordinates(pose.hip, in: geometry.size),
                         confidence: pose.hip.confidence,
-                        label: "Hip"
+                        label: String(localized: "Hip")
                     )
 
                     // Knee marker
                     JointMarker(
                         position: convertToViewCoordinates(pose.knee, in: geometry.size),
                         confidence: pose.knee.confidence,
-                        label: "Knee"
+                        label: String(localized: "Knee")
                     )
 
                     // Ankle marker
                     JointMarker(
                         position: convertToViewCoordinates(pose.ankle, in: geometry.size),
                         confidence: pose.ankle.confidence,
-                        label: "Ankle"
+                        label: String(localized: "Ankle")
                     )
 
                     // Live angle display
@@ -193,8 +193,8 @@ struct CameraGuideOverlay: View {
 // MARK: - Camera Placeholder
 
 struct CameraPlaceholder: View {
-    var message: String = "Camera Preview"
-    var submessage: String = "Position your leg in frame"
+    var message: String = String(localized: "Camera Preview")
+    var submessage: String = String(localized: "Position your leg in frame")
 
     var body: some View {
         VStack(spacing: AppSpacing.sm) {

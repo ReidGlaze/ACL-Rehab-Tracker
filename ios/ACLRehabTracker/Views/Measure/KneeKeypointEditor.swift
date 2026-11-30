@@ -28,6 +28,15 @@ struct KneeKeypointEditor: View {
 
     enum Joint: String, CaseIterable { case hip, knee, ankle }
 
+    /// What VoiceOver calls each dot.
+    private static func pointName(_ joint: Joint) -> String {
+        switch joint {
+        case .hip: return String(localized: "Hip point")
+        case .knee: return String(localized: "Knee point")
+        case .ankle: return String(localized: "Ankle point")
+        }
+    }
+
     private var isZoomed: Bool { zoom > 1.01 }
 
     var body: some View {
@@ -63,7 +72,7 @@ struct KneeKeypointEditor: View {
                     .allowsHitTesting(false)
                     .accessibilityElement()
                     .accessibilityLabel("Photo with hip, knee and ankle marked")
-                    .accessibilityValue(isZoomed ? String(format: "Zoomed in %.1f times", Double(zoom)) : "Not zoomed")
+                    .accessibilityValue(isZoomed ? String(localized: "Zoomed in \(String(format: "%.1f", Double(zoom))) times") : String(localized: "Not zoomed"))
                     .accessibilityHint("Pinch to zoom, drag to move around, double tap to zoom in or out")
                     .accessibilityIdentifier("keypoint.photo")
 
@@ -233,7 +242,7 @@ struct KneeKeypointEditor: View {
                     onEdit()
                 }
         )
-        .accessibilityLabel("\(joint.rawValue.capitalized) point")
+        .accessibilityLabel(Self.pointName(joint))
         .accessibilityHint("Drag to adjust")
         .accessibilityIdentifier("keypoint.\(joint.rawValue)")
     }

@@ -1,11 +1,13 @@
 package com.twintipsolutions.aclrehabtracker.data.model
 
+import androidx.annotation.StringRes
 import com.google.firebase.Timestamp
+import com.twintipsolutions.aclrehabtracker.R
 import java.util.Date
 
-enum class MeasurementType(val displayName: String, val goalAngle: Int) {
-    EXTENSION("Extension", 0),
-    FLEXION("Flexion", 135);
+enum class MeasurementType(@StringRes val labelRes: Int, @StringRes val capsLabelRes: Int, val goalAngle: Int) {
+    EXTENSION(R.string.measurement_extension, R.string.measurement_extension_caps, 0),
+    FLEXION(R.string.measurement_flexion, R.string.measurement_flexion_caps, 135);
 
     companion object {
         fun fromString(value: String): MeasurementType {

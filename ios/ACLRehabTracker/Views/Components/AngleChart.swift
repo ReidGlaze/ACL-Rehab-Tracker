@@ -15,12 +15,12 @@ struct AngleChart: View {
 
     private var milestones: [(value: Int, label: String)] {
         if chartType == .extension {
-            return [(value: 0, label: "Full Extension")]
+            return [(value: 0, label: String(localized: "Full Extension"))]
         }
         return [
             (value: 90, label: "90°"),
             (value: 120, label: "120°"),
-            (value: 135, label: "Full Flexion")
+            (value: 135, label: String(localized: "Full Flexion"))
         ]
     }
 
@@ -30,7 +30,7 @@ struct AngleChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppSpacing.md) {
-            Text("\(chartType.displayName) Over Time")
+            Text(chartType == .extension ? String(localized: "Extension Over Time") : String(localized: "Flexion Over Time"))
                 .font(AppTypography.headline)
                 .foregroundColor(AppColors.text)
 

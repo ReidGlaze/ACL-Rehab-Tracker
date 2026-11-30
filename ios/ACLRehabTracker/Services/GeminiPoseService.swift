@@ -41,6 +41,11 @@ class GeminiPoseService {
             requestData["model"] = model
         }
 
+        // The language on screen, so any text the AI writes comes back in it. Left out in English.
+        if let language = AppLanguage.backendCode {
+            requestData["language"] = language
+        }
+
         // Call the Cloud Function
         do {
             let callable = functions.httpsCallable(functionName)
@@ -62,18 +67,23 @@ class GeminiPoseService {
                 let code = FunctionsErrorCode(rawValue: error.code)
                 switch code {
                 case .unauthenticated:
-                    throw GeminiPoseError.detectionFailed("Authentication error. Please restart the app and try again.")
+                    throw GeminiPoseError.detectionFailed(String(localized: "Authentication error. Please restart the app and try again."))
                 case .permissionDenied:
-                    throw GeminiPoseError.detectionFailed("This test account is not enabled yet. Share the tester UID with your developer.")
+                    throw GeminiPoseError.detectionFailed(String(localized: "This test account is not enabled yet. Share the tester UID with your developer."))
                 case .unavailable:
-                    throw GeminiPoseError.detectionFailed("AI service is temporarily unavailable. Please try again later.")
+                    throw GeminiPoseError.detectionFailed(String(localized: "AI service is temporarily unavailable. Please try again later."))
                 case .deadlineExceeded:
-                    throw GeminiPoseError.detectionFailed("Analysis took too long. Please try again with a clearer photo.")
+                    throw GeminiPoseError.detectionFailed(String(localized: "Analysis took too long. Please try again with a clearer photo."))
+                // In English these two fall through to the general message, as they always have.
+                case .resourceExhausted where !AppLanguage.isEnglish:
+                    throw GeminiPoseError.detectionFailed(String(localized: "Too many photos were analyzed in a short time. Please wait a little and try again."))
+                case .failedPrecondition where !AppLanguage.isEnglish:
+                    throw GeminiPoseError.detectionFailed(String(localized: "The knee angle could not be measured in this photo. Try another photo taken from the side, with your whole leg visible."))
                 default:
-                    throw GeminiPoseError.detectionFailed("Could not analyze the photo. Please try again.")
+                    throw GeminiPoseError.detectionFailed(String(localized: "Could not analyze the photo. Please try again."))
                 }
             }
-            throw GeminiPoseError.detectionFailed("Could not analyze the photo. Please check your connection and try again.")
+            throw GeminiPoseError.detectionFailed(String(localized: "Could not analyze the photo. Please check your connection and try again."))
         }
     }
 
@@ -146,11 +156,11 @@ enum GeminiPoseError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .imageLoadFailed:
-            return "Failed to load image"
+            return String(localized: "Failed to load image")
         case .noResponse:
-            return "No response from server"
+            return String(localized: "No response from server")
         case .invalidResponse:
-            return "Could not parse server response"
+            return String(localized: "Could not parse server response")
         case .detectionFailed(let message):
             return message
         }

@@ -26,7 +26,7 @@ struct ProfileView: View {
                         .fill(AppColors.surfaceLight)
                         .frame(width: 80, height: 80)
                         .overlay(
-                            Text(name.isEmpty ? "?" : String(name.prefix(1)).uppercased())
+                            Text(verbatim: name.isEmpty ? "?" : String(name.prefix(1)).uppercased())
                                 .font(.system(size: 32, weight: .bold))
                                 .foregroundColor(AppColors.text)
                         )
@@ -205,7 +205,7 @@ struct ProfileView: View {
                             dismiss()
                         } catch {
                             print("Error deleting account: \(error)")
-                            errorMessage = "Failed to delete account. Please try again."
+                            errorMessage = String(localized: "Failed to delete account. Please try again.")
                         }
                         isDeleting = false
                     }
@@ -230,7 +230,7 @@ struct ProfileView: View {
             }
         } catch {
             print("Error loading profile: \(error)")
-            errorMessage = "Failed to load profile."
+            errorMessage = String(localized: "Failed to load profile.")
         }
         isLoading = false
     }
@@ -250,7 +250,7 @@ struct ProfileView: View {
                 dismiss()
             } catch {
                 print("Error saving profile: \(error)")
-                errorMessage = "Failed to save profile. Please try again."
+                errorMessage = String(localized: "Failed to save profile. Please try again.")
             }
             isSaving = false
         }

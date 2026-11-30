@@ -95,7 +95,7 @@ struct RehabProgressView: View {
                     .frame(height: 4)
                     .padding(.top, AppSpacing.xs)
             } else {
-                Text("--")
+                Text(verbatim: "--")
                     .font(.system(size: 36, weight: .bold))
                     .foregroundColor(AppColors.textTertiary)
 
@@ -203,7 +203,7 @@ struct RehabProgressView: View {
         } catch {
             print("Error loading measurements: \(error)")
             await MainActor.run {
-                errorMessage = "Failed to load progress data."
+                errorMessage = String(localized: "Failed to load progress data.")
                 isLoading = false
             }
         }

@@ -63,10 +63,15 @@ final class KneeAnalyzer {
         do {
             let callable = functions.httpsCallable("checkKneePhoto")
             callable.timeoutInterval = 30
-            let response = try await callable.call([
+            var requestData: [String: Any] = [
                 "imageBase64": jpeg.base64EncodedString(),
                 "measurementType": type.rawValue,
-            ] as [String: Any])
+            ]
+            // So the check's note to the user comes back in the language on screen. Left out in English.
+            if let language = AppLanguage.backendCode {
+                requestData["language"] = language
+            }
+            let response = try await callable.call(requestData)
             return Self.parseCheck(response.data)
         } catch {
             return nil

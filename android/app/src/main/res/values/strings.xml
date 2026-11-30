@@ -1,4 +1,262 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">ACL Rehab</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">ACL Rehab</string>
+
+    <!-- The language the UI is showing, sent to the backend as `language`. Empty means English: the field is not sent. -->
+    <string name="ai_language_code"></string>
+    <string name="beta" translatable="false">Beta</string>
+    <string name="welcome_app_title" translatable="false">ACL Rehab\nTracker</string>
+
+    <!-- Common -->
+    <string name="common_error">Error</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_back">Back</string>
+    <string name="common_close">Close</string>
+    <string name="common_done">Done</string>
+    <string name="common_continue">Continue</string>
+    <string name="common_save">Save</string>
+    <string name="common_retake">Retake</string>
+    <string name="common_all">All</string>
+    <string name="common_selected">Selected</string>
+    <string name="common_not_selected">Not selected</string>
+    <string name="goal_format">Goal: %1$d°</string>
+    <string name="measurement_extension">Extension</string>
+    <string name="measurement_flexion">Flexion</string>
+    <string name="measurement_extension_caps">EXTENSION</string>
+    <string name="measurement_flexion_caps">FLEXION</string>
+    <string name="week_format">Week %1$d</string>
+    <string name="week_post_op_format">Week %1$d Post-Op</string>
+
+    <!-- Bottom navigation and screen titles -->
+    <string name="nav_home">Home</string>
+    <string name="nav_measure">Measure</string>
+    <string name="nav_history">History</string>
+    <string name="nav_progress">Progress</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_tagline">Track your recovery journey</string>
+    <string name="welcome_feature_measure">Measure</string>
+    <string name="welcome_feature_measure_desc">Capture knee angles with your camera</string>
+    <string name="welcome_feature_track">Track</string>
+    <string name="welcome_feature_track_desc">Monitor your progress over time</string>
+    <string name="welcome_feature_store">Store</string>
+    <string name="welcome_feature_store_desc">Keep photos of your measurements</string>
+    <string name="welcome_get_started">Get Started</string>
+    <string name="name_title">What\'s your name?</string>
+    <string name="name_subtitle">We\'ll use this to personalize your experience</string>
+    <string name="name_placeholder">Your name</string>
+    <string name="injury_title">Injury Details</string>
+    <string name="injury_subtitle">This helps us personalize your tracking</string>
+    <string name="injury_which_knee">Which knee?</string>
+    <string name="injury_type_heading">Type of injury</string>
+    <string name="knee_left">Left</string>
+    <string name="knee_right">Right</string>
+    <string name="injury_acl_only">ACL Only</string>
+    <string name="injury_acl_only_desc">Anterior cruciate ligament reconstruction</string>
+    <string name="injury_acl_meniscus">ACL + Meniscus</string>
+    <string name="injury_acl_meniscus_desc">ACL reconstruction with meniscus repair</string>
+    <string name="injury_acl_mcl">ACL + MCL</string>
+    <string name="injury_acl_mcl_desc">ACL and medial collateral ligament</string>
+    <string name="injury_acl_meniscus_mcl">ACL + Meniscus + MCL</string>
+    <string name="injury_acl_meniscus_mcl_desc">ACL, meniscus, and MCL repair</string>
+    <string name="injury_other">Other</string>
+    <string name="injury_other_desc">Other knee procedure</string>
+    <string name="surgery_date_title">Surgery Date</string>
+    <string name="surgery_date_question">When did you have your surgery?</string>
+    <string name="surgery_start_tracking">Start Tracking</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hey, %1$s</string>
+    <string name="home_today">Today</string>
+
+    <!-- Stacked on the Home card: this line, then the number of days, then the plural below. -->
+    <string name="home_surgery_in">Surgery in</string>
+    <plurals name="home_days" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Day</item>
+        <item quantity="other">Days</item>
+    </plurals>
+    <string name="home_week">Week</string>
+    <string name="home_surgery_day">Surgery Day</string>
+    <string name="home_post_op_recovery">Post-Op Recovery</string>
+    <string name="home_latest_measurements">Latest Measurements</string>
+    <string name="home_measure_now">Measure Now</string>
+    <string name="home_last_updated">Last updated: %1$s</string>
+    <string name="home_load_failed">Failed to load data. Pull to refresh to try again.</string>
+
+    <!-- Progress -->
+    <string name="progress_load_failed">Failed to load progress data.</string>
+    <string name="progress_no_data">No data</string>
+    <string name="progress_over_time">Progress Over Time</string>
+    <string name="progress_empty_title">No data yet</string>
+    <string name="progress_empty_body">Take measurements to track\nyour progress</string>
+    <string name="progress_total">Total Measurements</string>
+    <string name="progress_best">Best</string>
+    <string name="progress_latest">Latest</string>
+
+    <!-- History -->
+    <string name="history_load_failed">Failed to load history.</string>
+    <string name="history_delete_title">Delete Measurement</string>
+    <string name="history_delete_body">This will permanently delete this measurement and its photo. This cannot be undone.</string>
+    <string name="history_delete_failed">Failed to delete measurement.</string>
+    <string name="history_photo">Measurement photo</string>
+    <string name="history_no_photo">No photo</string>
+
+    <!-- Short week chip, e.g. Wk 12. -->
+    <string name="history_week_chip">Wk %1$d</string>
+    <string name="history_empty_title">No measurements yet</string>
+    <string name="history_empty_body">Take your first measurement to see it here</string>
+
+    <!-- Short badge on a history row for extension / flexion. -->
+    <string name="history_short_extension">EXT</string>
+    <string name="history_short_flexion">FLX</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_load_failed">Failed to load profile.</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_injured_knee">Injured Knee</string>
+    <string name="profile_injury_type">Injury Type</string>
+    <string name="profile_select_date">Select date</string>
+    <string name="profile_save_failed">Failed to save profile. Please try again.</string>
+    <string name="profile_save_changes">Save Changes</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="profile_delete_account">Delete Account</string>
+    <string name="profile_version">Version %1$s (%2$d)</string>
+    <string name="profile_delete_title">Delete Account?</string>
+    <string name="profile_delete_body">This will permanently delete your account and all data. This action cannot be undone.</string>
+    <string name="profile_delete_failed">Failed to delete account. Please try again.</string>
+
+    <!-- Privacy policy -->
+    <string name="privacy_last_updated">Last updated: November 3, 2026</string>
+    <string name="privacy_collect_title">What Data We Collect</string>
+    <string name="privacy_collect_body">ACL Rehab Tracker collects the following information to help you track your rehabilitation progress:\n\n• Your name (for personalization)\n• Surgery date and injury details (to calculate recovery week)\n• Knee angle measurements (extension and flexion values)\n• Knee photos you submit for AI angle analysis\n\nAll data is associated with an anonymous account — we do not collect your email, phone number, or any other personal identifiers.</string>
+    <string name="privacy_storage_title">How Data Is Stored</string>
+    <string name="privacy_storage_body">Your data is stored securely in Google Firebase (Firestore and Cloud Storage) and is associated only with your anonymous user ID. Photos are stored in Firebase Storage and are only accessible to your account.</string>
+    <string name="privacy_ai_title">AI Knee Angle Analysis</string>
+    <string name="privacy_ai_body">When you submit a photo for angle measurement, your knee photo, injured knee side, and injury type are sent through a secure Google Cloud Function to an AI model hosted on Google Cloud Vertex AI (such as Anthropic\'s Claude or Google\'s Gemini) to estimate your knee angle. The specific AI model may change as we improve accuracy, but processing always takes place on Google Cloud Vertex AI. The photo is analyzed in real time and is not stored or retained by the AI model after processing. Google processes this data under their Cloud data processing terms.</string>
+    <string name="privacy_analytics_title">Analytics</string>
+    <string name="privacy_analytics_body">We use Google Analytics for Firebase to understand how the app is used, such as app opens, screens viewed, and whether measurements succeed. This usage data is tied to a random app identifier, not to your name, and never includes your photos, knee angles, or injury details.</string>
+    <string name="privacy_sharing_title">Third-Party Sharing</string>
+    <string name="privacy_sharing_body">Your knee photos and injury details are processed on Google Cloud Vertex AI for angle analysis, and anonymous usage data is processed by Google Analytics for Firebase. Google acts as a data processor for both. Apart from this processing, we do not sell, share, or distribute your data to any other third parties. Your rehabilitation data is used solely to provide you with the app\'s features.</string>
+    <string name="privacy_deletion_title">Data Deletion</string>
+    <string name="privacy_deletion_body">Since your account is anonymous, uninstalling the app effectively removes your access to the data. If you would like your data permanently deleted from our servers, please contact us.</string>
+    <string name="privacy_contact_title">Contact</string>
+    <string name="privacy_contact_body">If you have questions about this policy, contact us at support@twintipsolutions.com.</string>
+
+    <!-- Measure: camera -->
+    <string name="measure_failed_analyze">Failed to analyze image</string>
+    <string name="measure_failed_save">Failed to save</string>
+    <string name="measure_saved">Measurement saved!</string>
+    <string name="camera_not_available">Camera not available</string>
+    <string name="camera_use_library">Use the photo library button below instead</string>
+    <string name="camera_access_required">Camera access required</string>
+    <string name="camera_access_reason">To photograph your knee for angle measurement</string>
+    <string name="camera_grant_permission">Grant Permission</string>
+    <string name="countdown_hint">Get into position. Tap the button to cancel.</string>
+    <string name="pose_how_to">How to pose</string>
+    <string name="timer_off">Timer off</string>
+
+    <!-- Short pill on the camera preview: the self-timer length in seconds. -->
+    <string name="timer_seconds_short">Timer %1$ds</string>
+    <string name="self_timer_off">Self-timer off</string>
+    <plurals name="self_timer_seconds">
+        <item quantity="one">Self-timer %1$d second</item>
+        <item quantity="other">Self-timer %1$d seconds</item>
+    </plurals>
+    <string name="camera_pick_from_library">Pick from library</string>
+    <string name="camera_cancel_self_timer">Cancel self-timer</string>
+    <string name="camera_take_photo">Take photo</string>
+    <string name="camera_switch">Switch camera</string>
+    <string name="analyzing_photo">Analyzing your photo...</string>
+    <string name="analyzing_measuring">Measuring your knee angle...</string>
+    <string name="analyzing_almost_done">Almost done...</string>
+    <string name="analyzing_whole_body">Finding your hip, knee and ankle...</string>
+    <string name="analyzing_duration">This usually takes about 15 seconds</string>
+
+    <!-- Measure: result -->
+    <string name="result_title_extension">Extension Result</string>
+    <string name="result_title_flexion">Flexion Result</string>
+    <string name="result_captured_photo">Captured photo</string>
+    <string name="result_measured_angle">MEASURED ANGLE</string>
+    <string name="result_whole_body_note">Measured on your phone from the dots on the photo. Drag a dot if it\'s off. Pinch the photo to zoom in.</string>
+    <string name="result_disclaimer">For personal tracking only. Not for medical diagnosis.</string>
+
+    <!-- Notes under a Whole-body mode result. One string per combination of sides so each language reads naturally. -->
+    <string name="note_opposite_facing_right">Your right side is facing the camera, but your profile says left knee. Check the dots are on your left leg, or retake with it nearest the camera.</string>
+    <string name="note_opposite_facing_left">Your left side is facing the camera, but your profile says right knee. Check the dots are on your right leg, or retake with it nearest the camera.</string>
+    <string name="note_low_confidence">Your phone wasn\'t sure about this photo. Check the dots and drag any that are off.</string>
+    <string name="note_unknown_side_left">Couldn\'t tell which side is facing the camera. Check the dots are on your left leg.</string>
+    <string name="note_unknown_side_right">Couldn\'t tell which side is facing the camera. Check the dots are on your right leg.</string>
+
+    <!-- Measure: Whole-body mode could not find a leg -->
+    <string name="retake_title">Couldn\'t measure this photo</string>
+    <string name="retake_message">Your phone couldn\'t find your hip, knee and ankle.</string>
+    <string name="retake_detail">Whole-body mode needs your whole body in the photo, head to feet, taken from the side.</string>
+    <string name="retake_how_to_pose_extension">How to pose for extension</string>
+    <string name="retake_how_to_pose_flexion">How to pose for flexion</string>
+    <string name="retake_use_standard">Measure with Standard photo</string>
+
+    <!-- Measure: errors. In English the rate-limit and unmeasurable cases read the same as the generic one, as they always have. -->
+    <string name="error_authentication">Authentication error. Please restart the app and try again.</string>
+    <string name="error_ai_unavailable">AI service is temporarily unavailable. Please try again later.</string>
+    <string name="error_timeout">Analysis took too long. Please try again with a clearer photo.</string>
+    <string name="error_analysis_generic">Could not analyze the photo. Please try again.</string>
+    <string name="error_rate_limit">Could not analyze the photo. Please try again.</string>
+    <string name="error_unmeasurable">Could not analyze the photo. Please try again.</string>
+    <string name="error_analysis_connection">Could not analyze the photo. Please check your connection and try again.</string>
+    <string name="error_no_angle">AI could not detect knee angle. Please try repositioning your leg and take another photo.</string>
+    <string name="error_load_image">Could not load image from path</string>
+    <string name="error_camera_not_ready">Camera not ready</string>
+
+    <!-- Measuring methods -->
+    <string name="mode_standard">Standard photo</string>
+    <string name="mode_standard_summary">Take a photo of your knee from the side. AI estimates the angle. About 15 seconds.</string>
+    <string name="mode_whole_body">Whole-body mode</string>
+    <string name="mode_whole_body_summary">Get your whole body in the photo. Your phone finds your hip, knee and ankle and measures between them.</string>
+
+    <!-- How a screen reader says a method that carries the Beta tag. -->
+    <string name="mode_spoken_beta">%1$s, beta</string>
+    <string name="instruction_standard_extension">Straighten your leg as much as possible and capture from the side</string>
+    <string name="instruction_standard_flexion">Bend your knee as much as possible and capture from the side</string>
+    <string name="instruction_whole_body_extension">Step back until your whole body is in the photo, side-on. Then straighten your leg as much as possible</string>
+    <string name="instruction_whole_body_flexion">Step back until your whole body is in the photo, side-on. Then bend your knee as much as possible</string>
+    <string name="mode_row_click_label">Opens the method chooser</string>
+    <string name="mode_row_description">Measuring method: %1$s</string>
+    <string name="mode_row_method">Method</string>
+    <string name="mode_row_change">Change</string>
+    <string name="mode_sheet_title">How do you want to measure?</string>
+    <string name="mode_sheet_subtitle">Both methods save to the same history. You can switch any time.</string>
+    <string name="mode_default_tag">Default</string>
+    <string name="mode_explainer_heading">HOW WHOLE-BODY MODE WORKS</string>
+    <string name="mode_explainer_step1_title">Whole body, side-on</string>
+    <string name="mode_explainer_step1_detail">Prop your phone up or ask someone to take the photo. Head to feet in the picture, with the camera looking at the side of your leg.</string>
+    <string name="mode_explainer_step2_title">Your phone measures the angle</string>
+    <string name="mode_explainer_step2_detail">It marks your hip, knee and ankle and measures the angle between the lines. You see the lines on your photo and can drag a dot if one is off. Pinch the photo to zoom in.</string>
+    <string name="mode_explainer_footer">A close-up of just your knee won\'t work in this mode. Use Standard photo for those. Either way, this is for personal tracking and is not a medical device.</string>
+
+    <!-- Pose guide -->
+    <string name="pose_measuring_now">Measuring now</string>
+    <string name="pose_flexion_instruction">Lie on your back and slide your heel in to bend the knee as far as it goes.</string>
+    <string name="pose_extension_instruction">Lie on your back and straighten the knee as far as it goes.</string>
+    <string name="pose_rule_side_on">Side-on to the camera</string>
+    <string name="pose_rule_whole_body">Whole body in the frame, head to feet</string>
+    <string name="pose_rule_phone_height">Phone propped at knee height</string>
+    <string name="pose_rule_left_leg">Your left leg nearest the camera</string>
+    <string name="pose_rule_right_leg">Your right leg nearest the camera</string>
+    <string name="pose_rule_measured_leg">The leg you\'re measuring nearest the camera</string>
+    <string name="pose_footer">Sitting or standing works too, as long as the camera sees you from the side.</string>
+    <string name="pose_got_it">Got it</string>
+
+    <!-- Dots on the result photo -->
+    <string name="joint_hip">Hip</string>
+    <string name="joint_knee">Knee</string>
+    <string name="joint_ankle">Ankle</string>
+    <string name="joint_point_description">%1$s point. Drag to adjust</string>
+    <string name="photo_marked_description">Photo with hip, knee and ankle marked</string>
+    <string name="zoom_state_zoomed">Zoomed in %1$.1f times</string>
+    <string name="zoom_state_not_zoomed">Not zoomed</string>
+    <string name="zoom_reset">Reset zoom</string>
+    <string name="zoom_reset_description">Reset zoom, %1$.1fx</string>
 </resources>

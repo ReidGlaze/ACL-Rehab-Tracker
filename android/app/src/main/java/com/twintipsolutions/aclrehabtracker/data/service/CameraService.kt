@@ -16,6 +16,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
+import com.twintipsolutions.aclrehabtracker.R
+import com.twintipsolutions.aclrehabtracker.util.LocalizedException
 import java.io.File
 import java.io.FileOutputStream
 import kotlin.coroutines.resume
@@ -104,7 +106,7 @@ class CameraService(private val context: Context) {
 
     suspend fun capturePhoto(): String = suspendCoroutine { continuation ->
         val capture = imageCapture ?: run {
-            continuation.resumeWithException(Exception("Camera not ready"))
+            continuation.resumeWithException(LocalizedException(R.string.error_camera_not_ready))
             return@suspendCoroutine
         }
 

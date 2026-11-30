@@ -9,8 +9,8 @@ enum KneeSide: String, Codable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .left: return "Left"
-        case .right: return "Right"
+        case .left: return String(localized: "Left")
+        case .right: return String(localized: "Right")
         }
     }
 }
@@ -26,21 +26,21 @@ enum InjuryType: String, Codable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .aclOnly: return "ACL Only"
-        case .aclMeniscus: return "ACL + Meniscus"
-        case .aclMcl: return "ACL + MCL"
-        case .aclMeniscusMcl: return "ACL + Meniscus + MCL"
-        case .other: return "Other"
+        case .aclOnly: return String(localized: "ACL Only")
+        case .aclMeniscus: return String(localized: "ACL + Meniscus")
+        case .aclMcl: return String(localized: "ACL + MCL")
+        case .aclMeniscusMcl: return String(localized: "ACL + Meniscus + MCL")
+        case .other: return String(localized: "Other")
         }
     }
 
     var description: String {
         switch self {
-        case .aclOnly: return "Anterior cruciate ligament reconstruction"
-        case .aclMeniscus: return "ACL reconstruction with meniscus repair"
-        case .aclMcl: return "ACL and medial collateral ligament"
-        case .aclMeniscusMcl: return "ACL, meniscus, and MCL repair"
-        case .other: return "Other knee procedure"
+        case .aclOnly: return String(localized: "Anterior cruciate ligament reconstruction")
+        case .aclMeniscus: return String(localized: "ACL reconstruction with meniscus repair")
+        case .aclMcl: return String(localized: "ACL and medial collateral ligament")
+        case .aclMeniscusMcl: return String(localized: "ACL, meniscus, and MCL repair")
+        case .other: return String(localized: "Other knee procedure")
         }
     }
 }
