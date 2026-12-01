@@ -29,6 +29,7 @@ export const KNEE_CHECK_LANGUAGES = {
   pt: "Brazilian Portuguese",
   vi: "Vietnamese",
   ru: "Russian",
+  hi: "Hindi (Devanagari script, with Western digits 0-9)",
 } as const;
 export type KneeCheckLanguage = keyof typeof KNEE_CHECK_LANGUAGES;
 

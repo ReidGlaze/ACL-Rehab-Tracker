@@ -64,6 +64,8 @@ test('language is optional and English is unchanged without it', () => {
   assert.equal(normalizeLanguage('pt_BR'), 'pt');
   assert.equal(normalizeLanguage('VI'), 'vi');
   assert.equal(normalizeLanguage('ru'), 'ru');
+  assert.equal(normalizeLanguage('hi'), 'hi');
+  assert.equal(normalizeLanguage('hi-IN'), 'hi');
   assert.doesNotMatch(buildKneeCheckPrompt({ measurementType: 'flexion' }), /Write "message" in/);
   assert.match(buildKneeCheckPrompt({ measurementType: 'flexion', language: 'pt' }), /Write "message" in Brazilian Portuguese/);
 });
