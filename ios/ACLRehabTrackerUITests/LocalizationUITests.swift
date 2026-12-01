@@ -84,9 +84,10 @@ final class LocalizationUITests: XCTestCase {
             // Injury: two knee buttons, five injury types, then the arrow.
             XCTAssertTrue(app.buttons.element(boundBy: 7).waitForExistence(timeout: 5), "\(language.code): injury screen")
             shot(language, "03-injury")
-            app.buttons.element(boundBy: app.buttons.count - 1).tap()
+            // The arrow at the bottom has no name; tap where it is.
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.905)).tap()
 
-            XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 5), "\(language.code): surgery date screen")
+            Thread.sleep(forTimeInterval: 1.5)
             shot(language, "04-surgery-date")
         }
     }

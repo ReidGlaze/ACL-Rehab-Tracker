@@ -55,7 +55,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld giây"
+            "value": "%llds"
           }
         }
       }
@@ -80,13 +80,13 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Фото одного колена крупным планом в этом режиме не подойдёт. Для таких фото используйте «Обычное фото». В любом случае это только для личного отслеживания, а не медицинское изделие."
+            "value": "Фото одного колена крупным планом в этом режиме не подойдёт. Для таких фото используйте «Обычное фото». В любом случае это предназначено для личного отслеживания и не является медицинским изделием."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ảnh chụp cận cảnh chỉ có đầu gối sẽ không dùng được ở chế độ này. Với những ảnh đó, hãy dùng Ảnh tiêu chuẩn. Dù dùng cách nào, tính năng này chỉ để tự theo dõi và không phải là thiết bị y tế."
+            "value": "Ảnh chụp cận cảnh chỉ có đầu gối sẽ không dùng được ở chế độ này. Với những ảnh đó, hãy dùng Ảnh tiêu chuẩn. Dù dùng cách nào, tính năng này dùng để tự theo dõi và không phải là thiết bị y tế."
           }
         }
       }
@@ -1767,6 +1767,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "GẬP"
+          }
+        }
+      }
+    },
+    "Failed to capture photo. Please try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo tomar la foto. Inténtalo de nuevo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível tirar a foto. Tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сделать фото. Попробуйте ещё раз."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không chụp được ảnh. Vui lòng thử lại."
           }
         }
       }
@@ -5708,7 +5736,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть полную политику конфиденциальности"
+            "value": "Политика конфиденциальности"
           }
         },
         "vi": {
@@ -6392,6 +6420,7 @@
       }
     },
     "days.few": {
+      "comment": "The word for days after a number ending in 2, 3 or 4 (Russian: \"дня\"). Same as \"Days\" in languages without this form.",
       "extractionState": "extracted_with_value",
       "localizations": {
         "en": {
@@ -6422,6 +6451,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ngày"
+          }
+        }
+      }
+    },
+    "measureMode.accurate.short": {
+      "comment": "Short name of Whole-body mode for narrow rows. Must fit beside a Beta tag in about 15 characters.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Whole-body mode"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuerpo completo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corpo inteiro"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всё тело"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ toàn thân"
           }
         }
       }

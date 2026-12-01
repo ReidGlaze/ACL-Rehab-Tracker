@@ -421,10 +421,11 @@ struct MeasurementRow: View {
                     // Only Whole-body mode saves carry a method; older and Standard photo rows show nothing here.
                     if measurement.method == .onDevice {
                         HStack(spacing: 6) {
-                            Text("Whole-body mode")
+                            Text(MeasureMode.accurate.shortTitle)
                                 .font(AppTypography.caption1)
                                 .foregroundColor(AppColors.textSecondary)
                                 .lineLimit(1)
+                                .minimumScaleFactor(AppLanguage.isEnglish ? 1 : 0.75)
                                 .accessibilityIdentifier("history.rowMethod")
                             BetaTag()
                         }

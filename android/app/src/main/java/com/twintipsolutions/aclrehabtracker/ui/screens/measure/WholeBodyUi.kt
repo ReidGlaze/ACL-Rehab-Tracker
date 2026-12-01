@@ -129,7 +129,8 @@ fun MeasureModeRow(mode: MeasureMode, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // The name takes whatever width "Change" leaves, and only then shortens.
+        // The name takes whatever width "Change" leaves. A long translated name wraps to a second
+        // line instead of being cut off; the English names fit on one line, so they look the same.
         Row(
             modifier = Modifier.weight(1f),
             verticalAlignment = Alignment.CenterVertically,
@@ -138,7 +139,7 @@ fun MeasureModeRow(mode: MeasureMode, onClick: () -> Unit) {
             Text(stringResource(R.string.mode_row_method), fontSize = 15.sp, color = AppColors.TextSecondary, maxLines = 1)
             Text(
                 stringResource(mode.titleRes), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Text,
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false)
+                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false)
             )
             if (mode.isBeta) BetaTag()
         }

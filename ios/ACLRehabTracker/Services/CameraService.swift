@@ -238,7 +238,11 @@ enum CameraError: LocalizedError {
         case .cameraNotInitialized:
             return String(localized: "Camera not initialized")
         case .captureFailed(let message):
-            return String(localized: "Failed to capture photo: \(message)")
+            // The detail comes from the system and can be English, so the other languages show
+            // their own whole sentence instead.
+            return AppLanguage.isEnglish
+                ? String(localized: "Failed to capture photo: \(message)")
+                : String(localized: "Failed to capture photo. Please try again.")
         case .processingFailed:
             return String(localized: "Failed to process photo data")
         case .saveFailed:

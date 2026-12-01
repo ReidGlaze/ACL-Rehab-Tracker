@@ -18,6 +18,17 @@ enum MeasureMode: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The name where there is little room (the Method row, History rows). English uses the full
+    /// name there too; languages whose full name is too long for those rows give a shorter one.
+    var shortTitle: String {
+        switch self {
+        case .standard: return title
+        case .accurate:
+            return String(localized: "measureMode.accurate.short", defaultValue: "Whole-body mode",
+                          comment: "Short name of Whole-body mode for narrow rows. Must fit beside a Beta tag in about 15 characters.")
+        }
+    }
+
     /// Whole-body mode is new and still being tuned, so its name carries a small "Beta" tag.
     var isBeta: Bool { self == .accurate }
 

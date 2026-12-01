@@ -18,11 +18,11 @@ struct MeasureModeRow: View {
                     .font(AppTypography.subhead)
                     .foregroundColor(AppColors.textSecondary)
 
-                Text(mode.title)
+                Text(mode.shortTitle)
                     .font(AppTypography.subhead.weight(.semibold))
                     .foregroundColor(AppColors.text)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(AppLanguage.isEnglish ? 0.8 : 0.7)
 
                 if mode.isBeta { BetaTag() }
 
@@ -104,14 +104,20 @@ struct MeasureModeChooser: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: AppSpacing.sm) {
-                        Text(mode.title)
-                            .font(AppTypography.headline)
-                            .foregroundColor(AppColors.text)
-                        if mode == .standard {
-                            tag(String(localized: "Default"))
+                    // On one line when the name and its tags fit (always, in English); otherwise
+                    // the tags go under the name instead of squeezing it onto two lines.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: AppSpacing.sm) {
+                            cardTitle(mode)
+                            cardTags(mode)
                         }
-                        if mode.isBeta { BetaTag() }
+                        VStack(alignment: .leading, spacing: 4) {
+                            cardTitle(mode)
+                                .multilineTextAlignment(.leading)
+                            HStack(spacing: AppSpacing.sm) {
+                                cardTags(mode)
+                            }
+                        }
                     }
                     Text(mode.summary)
                         .font(AppTypography.subhead)
@@ -139,6 +145,20 @@ struct MeasureModeChooser: View {
         .accessibilityLabel(Text(verbatim: "\(mode.spokenTitle). \(mode.summary)"))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityIdentifier("measureMode.\(mode.rawValue)")
+    }
+
+    private func cardTitle(_ mode: MeasureMode) -> some View {
+        Text(mode.title)
+            .font(AppTypography.headline)
+            .foregroundColor(AppColors.text)
+    }
+
+    @ViewBuilder
+    private func cardTags(_ mode: MeasureMode) -> some View {
+        if mode == .standard {
+            tag(String(localized: "Default"))
+        }
+        if mode.isBeta { BetaTag() }
     }
 
     private func tag(_ text: String) -> some View {
