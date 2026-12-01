@@ -58,6 +58,13 @@ final class KneeAnalyzer {
     /// can't run must never stop the user from measuring.
     func checkPhoto(image: UIImage, type: MeasurementType) async -> KneePhotoCheck? {
         guard Self.photoCheckEnabled else { return nil }
+        // Same gate as the angle request: no AI request from the China mainland App Store.
+        guard await AppRegion.aiRequestsAllowed() else {
+            #if DEBUG
+            print("ACL_AI_REQUEST blocked checkKneePhoto (China storefront)")
+            #endif
+            return nil
+        }
         guard let cgImage = image.uprightCGImage(maxDimension: 1280),
               let jpeg = UIImage(cgImage: cgImage).jpegData(compressionQuality: 0.8) else { return nil }
         do {
@@ -71,6 +78,9 @@ final class KneeAnalyzer {
             if let language = AppLanguage.backendCode {
                 requestData["language"] = language
             }
+            #if DEBUG
+            print("ACL_AI_REQUEST sent checkKneePhoto")
+            #endif
             let response = try await callable.call(requestData)
             return Self.parseCheck(response.data)
         } catch {

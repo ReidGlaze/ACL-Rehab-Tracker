@@ -59,6 +59,8 @@ struct ContentView: View {
             }
         }
         .task {
+            // Start the App Store storefront lookup with the app, before any measuring screen.
+            _ = AppRegion.shared
             await ensureAuthenticated()
         }
         .alert("Error", isPresented: .init(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {

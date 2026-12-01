@@ -44,7 +44,25 @@ struct MeasureView: View {
     /// Which method the spinner is describing; differs from the setting during a one-photo fallback.
     @State private var processingMode: MeasureMode = .standard
 
-    private var measureMode: MeasureMode { MeasureMode(rawValue: measureModeRaw) ?? .standard }
+    /// The App Store the app comes from. In the China mainland store there is one method only.
+    @ObservedObject private var region = AppRegion.shared
+
+    /// The method in use. In the China mainland store it is always Whole-body mode, whatever was
+    /// stored; the stored choice is left alone, so it applies again outside that store.
+    private var measureMode: MeasureMode {
+        let stored = MeasureMode(rawValue: measureModeRaw) ?? .standard
+        guard region.isChinaStorefront else { return stored }
+        #if DEBUG
+        // Tests: `-testIgnoreRegionInUI YES` lets the screen ask for Standard photo in the China
+        // store, to show that the request is still stopped where requests are built.
+        if UserDefaults.standard.bool(forKey: "testIgnoreRegionInUI") { return stored }
+        #endif
+        return .accurate
+    }
+
+    /// The AI consent sheet describes sending the photo to an AI service. Nothing is sent to one
+    /// in the China mainland store, so it is not shown there.
+    private var needsAIConsent: Bool { !aiAnalysisConsented && !region.isChinaStorefront }
 
     // Accurate mode extras: the pose guide and the self-timer. Neither appears in Standard photo.
     @AppStorage("accuratePoseGuideSeen") private var poseGuideSeen = false
@@ -158,10 +176,10 @@ struct MeasureView: View {
             }
         }
         .sheet(isPresented: $showModeSheet) {
-            MeasureModeSheet(selection: Binding(
+            MeasureModeSheet(onlyWholeBody: region.isChinaStorefront, selection: Binding(
                 get: { measureMode },
                 set: { newMode in
-                    guard newMode != measureMode else { return }
+                    guard !region.isChinaStorefront, newMode != measureMode else { return }
                     measureModeRaw = newMode.rawValue
                     AnalyticsService.measureModeSelected(newMode)
                 }
@@ -235,7 +253,7 @@ struct MeasureView: View {
                 .padding(.bottom, AppSpacing.sm)
 
             // Measuring method (Standard photo by default)
-            MeasureModeRow(mode: measureMode) { showModeSheet = true }
+            MeasureModeRow(mode: measureMode, isOnlyMethod: region.isChinaStorefront) { showModeSheet = true }
                 .padding(.horizontal, AppSpacing.lg)
                 .padding(.bottom, AppSpacing.sm)
                 .disabled(screenState == .processing)
@@ -282,7 +300,7 @@ struct MeasureView: View {
         HStack {
             // Photo Library picker (left)
             Button(action: {
-                if aiAnalysisConsented {
+                if !needsAIConsent {
                     showPhotoPicker = true
                 } else {
                     pendingAction = .photoPicker
@@ -304,7 +322,7 @@ struct MeasureView: View {
             Button(action: {
                 if countdownRemaining != nil {
                     cancelCountdown()
-                } else if !aiAnalysisConsented {
+                } else if needsAIConsent {
                     pendingAction = .capture
                     showConsentSheet = true
                 } else if measureMode == .accurate, selfTimerSeconds > 0 {
@@ -584,11 +602,14 @@ struct MeasureView: View {
                 .buttonStyle(PrimaryButtonStyle(isEnabled: true))
 
                 if noLeg {
-                    Button(action: measureWithStandardInstead) {
-                        Text("Measure it with Standard photo")
+                    // Standard photo uses an AI service, so it is not offered in the China mainland store.
+                    if !region.isChinaStorefront {
+                        Button(action: measureWithStandardInstead) {
+                            Text("Measure it with Standard photo")
+                        }
+                        .buttonStyle(SecondaryButtonStyle(isEnabled: true))
+                        .accessibilityIdentifier("retake.useStandard")
                     }
-                    .buttonStyle(SecondaryButtonStyle(isEnabled: true))
-                    .accessibilityIdentifier("retake.useStandard")
                 } else {
                     Button(action: { screenState = .result }) {
                         Text("Use this photo anyway")
@@ -1001,7 +1022,7 @@ struct MeasureView: View {
 
     /// From the retake screen: measure this one photo the original way instead.
     private func measureWithStandardInstead() {
-        guard let imagePath = cameraService.capturedImagePath else {
+        guard !region.isChinaStorefront, let imagePath = cameraService.capturedImagePath else {
             handleRetake()
             return
         }

@@ -16,6 +16,15 @@ class GeminiPoseService {
     ///   - injuryType: Type of injury for context
     /// - Returns: PoseResult with the detected angle
     func detectKneeAngle(image: UIImage, injuredKnee: KneeSide? = nil, injuryType: InjuryType? = nil, functionName: String = "analyzeKneeAngle", model: String? = nil) async throws -> PoseResult {
+        // The single gate for AI requests: none is ever built or sent from the China mainland
+        // App Store, whatever the screen that asked for it.
+        guard await AppRegion.aiRequestsAllowed() else {
+            #if DEBUG
+            print("ACL_AI_REQUEST blocked \(functionName) (China storefront)")
+            #endif
+            throw GeminiPoseError.notAvailableInRegion
+        }
+
         // Resize image if too large
         let resizedImage = resizeImageIfNeeded(image, maxDimension: 1024)
 
@@ -51,6 +60,9 @@ class GeminiPoseService {
             let callable = functions.httpsCallable(functionName)
             #if ACL_MODEL_TEST
             callable.timeoutInterval = 120
+            #endif
+            #if DEBUG
+            print("ACL_AI_REQUEST sent \(functionName)")
             #endif
             let result = try await callable.call(requestData)
 
@@ -152,9 +164,13 @@ enum GeminiPoseError: LocalizedError {
     case noResponse
     case invalidResponse
     case detectionFailed(String)
+    /// The China mainland App Store version makes no AI requests.
+    case notAvailableInRegion
 
     var errorDescription: String? {
         switch self {
+        case .notAvailableInRegion:
+            return String(localized: "This measuring method isn't available in your region. Use Whole-body mode instead.")
         case .imageLoadFailed:
             return String(localized: "Failed to load image")
         case .noResponse:

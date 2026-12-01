@@ -109,6 +109,40 @@
         }
       }
     },
+    "A close-up of just your knee won't work. Get your whole body in the photo, from the side. This is for personal tracking and is not a medical device.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un primer plano de solo tu rodilla no funciona. Haz que todo tu cuerpo salga en la foto, de lado. Esto es para seguimiento personal y no es un dispositivo médico."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ घुटने की पास से ली गई फ़ोटो काम नहीं करेगी। फ़ोटो में बगल से अपना पूरा शरीर आने दें। यह निजी ट्रैकिंग के लिए है और कोई मेडिकल डिवाइस नहीं है।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma foto de perto só do joelho não funciona. Enquadre o corpo inteiro na foto, de lado. Isto é para acompanhamento pessoal e não é um dispositivo médico."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото одного колена крупным планом не подойдёт. Нужно фото в полный рост, снятое сбоку. Это предназначено для личного отслеживания и не является медицинским изделием."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ảnh chụp cận cảnh chỉ có đầu gối sẽ không dùng được. Hãy chụp sao cho thấy toàn bộ cơ thể, từ bên hông. Tính năng này dùng để tự theo dõi và không phải là thiết bị y tế."
+          }
+        }
+      }
+    },
     "ACL + MCL": {
       "localizations": {
         "es": {
@@ -3441,6 +3475,40 @@
         }
       }
     },
+    "How it works": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo funciona"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैसे काम करता है"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como funciona"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как это работает"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cách hoạt động"
+          }
+        }
+      }
+    },
     "How it's handled": {
       "localizations": {
         "es": {
@@ -3471,6 +3539,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ảnh được xử lý thế nào"
+          }
+        }
+      }
+    },
+    "How measuring works": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo funciona la medición"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मापना कैसे काम करता है"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como a medição funciona"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как работает измерение"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cách đo hoạt động thế nào"
           }
         }
       }
@@ -5617,6 +5719,40 @@
         }
       }
     },
+    "Shows how measuring works": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra cómo funciona la medición"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिखाता है कि मापना कैसे काम करता है"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra como a medição funciona"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывает, как работает измерение"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho biết cách đo hoạt động"
+          }
+        }
+      }
+    },
     "Side-on to the camera": {
       "localizations": {
         "es": {
@@ -6395,6 +6531,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thông tin này giúp chúng tôi xác định đúng đầu gối trong ảnh"
+          }
+        }
+      }
+    },
+    "This measuring method isn't available in your region. Use Whole-body mode instead.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este método de medición no está disponible en tu región. Usa el Modo de cuerpo completo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मापने का यह तरीका आपके क्षेत्र में उपलब्ध नहीं है। इसकी जगह पूरा शरीर मोड इस्तेमाल करें।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este método de medição não está disponível na sua região. Use o Modo corpo inteiro."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот метод измерения недоступен в вашем регионе. Используйте режим «всё тело»."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cách đo này không dùng được ở khu vực của bạn. Hãy dùng Chế độ toàn thân."
           }
         }
       }

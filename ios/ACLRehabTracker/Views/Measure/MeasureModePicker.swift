@@ -3,6 +3,9 @@ import SwiftUI
 /// The row on the Measure tab that shows which method is in use and opens the chooser.
 struct MeasureModeRow: View {
     let mode: MeasureMode
+    /// True in the China mainland store, where there is nothing to choose: the row then opens
+    /// the explanation of how measuring works.
+    var isOnlyMethod = false
     let action: () -> Void
 
     var body: some View {
@@ -14,9 +17,12 @@ struct MeasureModeRow: View {
                     .frame(width: 22)
                     .accessibilityHidden(true)
 
-                Text("Method")
-                    .font(AppTypography.subhead)
-                    .foregroundColor(AppColors.textSecondary)
+                // With one method only, its name is enough; the word "Method" would crowd the row.
+                if !isOnlyMethod {
+                    Text("Method")
+                        .font(AppTypography.subhead)
+                        .foregroundColor(AppColors.textSecondary)
+                }
 
                 Text(mode.shortTitle)
                     .font(AppTypography.subhead.weight(.semibold))
@@ -28,7 +34,7 @@ struct MeasureModeRow: View {
 
                 Spacer(minLength: AppSpacing.sm)
 
-                Text("Change")
+                Text(isOnlyMethod ? String(localized: "How it works") : String(localized: "Change"))
                     .font(AppTypography.subhead)
                     .foregroundColor(AppColors.primary)
             }
@@ -38,20 +44,22 @@ struct MeasureModeRow: View {
             .cornerRadius(AppRadius.md)
         }
         .accessibilityLabel("Measuring method: \(mode.spokenTitle)")
-        .accessibilityHint("Opens the method chooser")
+        .accessibilityHint(isOnlyMethod ? String(localized: "Shows how measuring works") : String(localized: "Opens the method chooser"))
         .accessibilityIdentifier("measureMode.row")
     }
 }
 
 /// Lets the user pick a measuring method and explains, briefly, what each one does.
 struct MeasureModeSheet: View {
+    /// True in the China mainland store: no choice, only the explanation.
+    var onlyWholeBody = false
     @Binding var selection: MeasureMode
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                MeasureModeChooser(selection: $selection, onDone: { dismiss() })
+                MeasureModeChooser(selection: $selection, onlyWholeBody: onlyWholeBody, onDone: { dismiss() })
                     .padding(AppSpacing.lg)
             }
             .background(AppColors.background)
@@ -66,20 +74,29 @@ struct MeasureModeSheet: View {
 /// The chooser's content, without the sheet around it, so it can also be rendered on its own.
 struct MeasureModeChooser: View {
     @Binding var selection: MeasureMode
+    /// True in the China mainland store: Whole-body mode is the one method, so there are no
+    /// cards to pick from and nothing mentions Standard photo.
+    var onlyWholeBody = false
     var onDone: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppSpacing.md) {
-            Text("How do you want to measure?")
-                .font(AppTypography.title2)
-                .foregroundColor(AppColors.text)
+            if onlyWholeBody {
+                Text("How measuring works")
+                    .font(AppTypography.title2)
+                    .foregroundColor(AppColors.text)
+            } else {
+                Text("How do you want to measure?")
+                    .font(AppTypography.title2)
+                    .foregroundColor(AppColors.text)
 
-            Text("Both methods save to the same history. You can switch any time.")
-                .font(AppTypography.subhead)
-                .foregroundColor(AppColors.textSecondary)
+                Text("Both methods save to the same history. You can switch any time.")
+                    .font(AppTypography.subhead)
+                    .foregroundColor(AppColors.textSecondary)
 
-            ForEach(MeasureMode.allCases) { mode in
-                modeCard(mode)
+                ForEach(MeasureMode.allCases) { mode in
+                    modeCard(mode)
+                }
             }
 
             howItWorks
@@ -194,7 +211,9 @@ struct MeasureModeChooser: View {
                  title: String(localized: "Your phone measures the angle"),
                  detail: String(localized: "It marks your hip, knee and ankle and measures the angle between the lines. You see the lines on your photo and can drag a dot if one is off. Pinch the photo to zoom in."))
 
-            Text("A close-up of just your knee won't work in this mode. Use Standard photo for those. Either way, this is for personal tracking and is not a medical device.")
+            Text(onlyWholeBody
+                 ? String(localized: "A close-up of just your knee won't work. Get your whole body in the photo, from the side. This is for personal tracking and is not a medical device.")
+                 : String(localized: "A close-up of just your knee won't work in this mode. Use Standard photo for those. Either way, this is for personal tracking and is not a medical device."))
                 .font(AppTypography.footnote)
                 .foregroundColor(AppColors.textTertiary)
                 .fixedSize(horizontal: false, vertical: true)

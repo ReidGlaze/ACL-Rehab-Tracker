@@ -32,6 +32,9 @@ final class LocalizationUITests: XCTestCase {
 
     private var photoDir: String? { ProcessInfo.processInfo.environment["PHOTO_DIR"] }
     private var shotsDir: String { ProcessInfo.processInfo.environment["SHOTS_DIR"] ?? "/tmp/acl-l10n-shots" }
+    /// `TEST_RUNNER_L10N_STOREFRONT=CHN` runs the walk as the China mainland App Store version.
+    private var storefront: String? { ProcessInfo.processInfo.environment["L10N_STOREFRONT"] }
+    private var isChina: Bool { storefront == "CHN" }
     private static let seatedKeypoints = "0.4031,0.4318,0.5603,0.4702,0.5479,0.6936"
 
     private var selected: [Language] {
@@ -50,6 +53,7 @@ final class LocalizationUITests: XCTestCase {
         app?.terminate()
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language.code))", "-AppleLocale", language.locale] + args
+            + (storefront.map { ["-testStorefront", $0] } ?? [])
         app.launch()
     }
 
@@ -135,7 +139,9 @@ final class LocalizationUITests: XCTestCase {
             app.buttons["measureMode.row"].tap()
             XCTAssertTrue(app.buttons["measureMode.done"].waitForExistence(timeout: 5))
             shot(language, "21-method-chooser")
-            app.buttons["measureMode.accurate"].tap()
+            // In the China mainland store there are no method cards, only the explanation.
+            XCTAssertEqual(app.buttons["measureMode.standard"].exists, !isChina, "\(language.code): Standard photo card")
+            if app.buttons["measureMode.accurate"].exists { app.buttons["measureMode.accurate"].tap() }
             app.swipeUp()
             shot(language, "22-method-chooser-bottom")
             app.buttons["measureMode.done"].tap()
@@ -169,6 +175,12 @@ final class LocalizationUITests: XCTestCase {
             XCTAssertTrue(capture.waitForExistence(timeout: 30))
             Thread.sleep(forTimeInterval: 3)
             capture.tap()
+            if isChina {
+                // No AI is used there, so there is no AI consent to ask for.
+                XCTAssertFalse(app.staticTexts[language.consentTitle].waitForExistence(timeout: 5), "\(language.code): no AI consent sheet in the China store")
+                shot(language, "50-no-consent")
+                continue
+            }
             XCTAssertTrue(app.staticTexts[language.consentTitle].waitForExistence(timeout: 5), "\(language.code): consent sheet")
             shot(language, "50-consent")
             app.swipeUp()
@@ -195,7 +207,8 @@ final class LocalizationUITests: XCTestCase {
 
             // A close-up: no whole leg to find.
             launch(language, base + ["-testPhoto", closeup])
-            XCTAssertTrue(app.buttons["retake.useStandard"].waitForExistence(timeout: 40), "\(language.code): retake screen")
+            XCTAssertTrue(app.staticTexts["retake.message"].waitForExistence(timeout: 40), "\(language.code): retake screen")
+            XCTAssertEqual(app.buttons["retake.useStandard"].exists, !isChina, "\(language.code): Standard photo fallback")
             shot(language, "62-retake")
         }
     }
