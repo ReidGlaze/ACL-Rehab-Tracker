@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit
 
 object DateHelpers {
     /** Languages the app is translated into. Their dates follow the language's own order. */
-    private val translatedLanguages = setOf("es", "pt", "vi", "ru")
+    private val translatedLanguages = setOf("es", "pt", "vi", "ru", "hi")
 
     /**
      * Formats a date for display. English (and any language the app has no translation for) keeps
