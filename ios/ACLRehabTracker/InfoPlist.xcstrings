@@ -16,6 +16,12 @@
             "value": "Esta app necesita acceso a la cámara para registrar la posición de tu pierna y medir el ángulo."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोण मापने के लिए आपके पैर की स्थिति देखने के लिए इस ऐप को कैमरा इस्तेमाल करने की अनुमति चाहिए।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -49,6 +55,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta app necesita acceso a la fototeca para elegir fotos de tu rodilla y medir el ángulo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोण मापने के लिए घुटने की फ़ोटो चुनने के लिए इस ऐप को फ़ोटो लाइब्रेरी की अनुमति चाहिए।"
           }
         },
         "pt-BR": {

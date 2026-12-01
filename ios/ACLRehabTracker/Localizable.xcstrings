@@ -9,6 +9,12 @@
             "value": "%@, beta"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, beta"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -38,6 +44,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld s"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld से."
           }
         },
         "pt-BR": {
@@ -71,6 +83,12 @@
             "value": "Un primer plano de solo tu rodilla no funciona en este modo. Para esas fotos usa Foto estándar. En cualquier caso, esto es para seguimiento personal y no es un dispositivo médico."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ घुटने की पास से ली गई फ़ोटो इस मोड में काम नहीं करेगी। ऐसी फ़ोटो के लिए सामान्य फ़ोटो इस्तेमाल करें। दोनों ही तरीकों में, यह निजी ट्रैकिंग के लिए है और कोई मेडिकल डिवाइस नहीं है।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -97,6 +115,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "LCA + LCM"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL + MCL"
           }
         },
         "pt-BR": {
@@ -127,6 +151,12 @@
             "value": "LCA + menisco"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL + मेनिस्कस"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -153,6 +183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "LCA + menisco + LCM"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL + मेनिस्कस + MCL"
           }
         },
         "pt-BR": {
@@ -183,6 +219,12 @@
             "value": "Solo LCA"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ ACL"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -209,6 +251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "LCA y ligamento colateral medial"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL और मीडियल कोलैटरल लिगामेंट (MCL)"
           }
         },
         "pt-BR": {
@@ -239,6 +287,12 @@
             "value": "Reconstrucción del LCA con reparación de menisco"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL रिकंस्ट्रक्शन के साथ मेनिस्कस रिपेयर"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -265,6 +319,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reparación de LCA, menisco y LCM"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL, मेनिस्कस और MCL रिपेयर"
           }
         },
         "pt-BR": {
@@ -295,6 +355,12 @@
             "value": "Análisis del ángulo de la rodilla con IA"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI से घुटने के कोण की जाँच"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -321,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Análisis de fotos con IA"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI से फ़ोटो की जाँच"
           }
         },
         "pt-BR": {
@@ -351,6 +423,12 @@
             "value": "La IA revisa la foto"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI फ़ोटो जाँचता है"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -377,6 +455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El servicio de IA no está disponible por el momento. Inténtalo más tarde."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद दोबारा कोशिश करें।"
           }
         },
         "pt-BR": {
@@ -407,6 +491,12 @@
             "value": "Sobre tu\nlesión"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी चोट\nके बारे में"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -433,6 +523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी"
           }
         },
         "pt-BR": {
@@ -463,6 +559,12 @@
             "value": "Ya casi..."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बस हो ही गया..."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -489,6 +591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ocurrió un error"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई गड़बड़ी हुई"
           }
         },
         "pt-BR": {
@@ -519,6 +627,12 @@
             "value": "El análisis tardó demasiado. Inténtalo de nuevo con una foto más nítida."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जाँच में बहुत ज़्यादा समय लग गया। कृपया ज़्यादा साफ़ फ़ोटो के साथ दोबारा कोशिश करें।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -545,6 +659,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Analíticas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एनालिटिक्स"
           }
         },
         "pt-BR": {
@@ -575,6 +695,12 @@
             "value": "Analizando tu foto..."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी फ़ोटो की जाँच हो रही है..."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -601,6 +727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tobillo"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टखना"
           }
         },
         "pt-BR": {
@@ -631,6 +763,12 @@
             "value": "Punto del tobillo"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टखने का बिंदु"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -657,6 +795,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reconstrucción del ligamento cruzado anterior"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एंटीरियर क्रूसिएट लिगामेंट (ACL) रिकंस्ट्रक्शन"
           }
         },
         "pt-BR": {
@@ -687,6 +831,12 @@
             "value": "Error de autenticación. Reinicia la app e inténtalo de nuevo."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहचान की पुष्टि नहीं हो सकी। कृपया ऐप दोबारा खोलें और फिर कोशिश करें।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -713,6 +863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antes de medir el ángulo de tu rodilla, revisa cómo se procesa tu foto."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने घुटने का कोण मापने से पहले, कृपया देख लें कि आपकी फ़ोटो कैसे प्रोसेस की जाती है।"
           }
         },
         "pt-BR": {
@@ -743,6 +899,12 @@
             "value": "Dobla la rodilla lo más que puedas y toma la foto de lado"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना घुटना जितना हो सके मोड़ें और बगल से फ़ोटो लें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -769,6 +931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mejor"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबसे अच्छा"
           }
         },
         "pt-BR": {
@@ -799,6 +967,12 @@
             "value": "Ambos métodos se guardan en el mismo historial. Puedes cambiar cuando quieras."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दोनों तरीकों के माप एक ही इतिहास में सेव होते हैं। आप कभी भी तरीका बदल सकते हैं।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -825,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vista previa de la cámara"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा प्रीव्यू"
           }
         },
         "pt-BR": {
@@ -855,6 +1035,12 @@
             "value": "No se autorizó el acceso a la cámara"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा इस्तेमाल करने की अनुमति नहीं है"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -881,6 +1067,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cámara no disponible"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा उपलब्ध नहीं है"
           }
         },
         "pt-BR": {
@@ -911,6 +1103,12 @@
             "value": "La cámara no está lista"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा तैयार नहीं है"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -937,6 +1135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रद्द करें"
           }
         },
         "pt-BR": {
@@ -967,6 +1171,12 @@
             "value": "Cancelar temporizador"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टाइमर रद्द करें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -993,6 +1203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambiar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बदलें"
           }
         },
         "pt-BR": {
@@ -1023,6 +1239,12 @@
             "value": "Cambia entre desactivado, 5 y 10 segundos"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बंद, 5 और 10 सेकंड के बीच बदलता है"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1049,6 +1271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revisando la foto..."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो जाँची जा रही है..."
           }
         },
         "pt-BR": {
@@ -1079,6 +1307,12 @@
             "value": "Cerrar"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बंद करें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1105,6 +1339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contacto"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संपर्क"
           }
         },
         "pt-BR": {
@@ -1135,6 +1375,12 @@
             "value": "No se pudo analizar la foto. Revisa tu conexión e inténtalo de nuevo."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो की जाँच नहीं हो सकी। कृपया अपना कनेक्शन जाँचें और दोबारा कोशिश करें।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1161,6 +1407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo analizar la foto. Inténtalo de nuevo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो की जाँच नहीं हो सकी। कृपया दोबारा कोशिश करें।"
           }
         },
         "pt-BR": {
@@ -1191,6 +1443,12 @@
             "value": "No se pudo interpretar la respuesta del servidor"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्वर का जवाब समझा नहीं जा सका"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1217,6 +1475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo medir esta foto"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस फ़ोटो को मापा नहीं जा सका"
           }
         },
         "pt-BR": {
@@ -1247,6 +1511,12 @@
             "value": "No se pudo saber qué lado está hacia la cámara. Revisa que los puntos estén en tu pierna izquierda."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह पता नहीं चल सका कि कौन-सा हिस्सा कैमरा की तरफ़ है। जाँच लें कि बिंदु आपके बाएं पैर पर हैं।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1273,6 +1543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo saber qué lado está hacia la cámara. Revisa que los puntos estén en tu pierna derecha."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह पता नहीं चल सका कि कौन-सा हिस्सा कैमरा की तरफ़ है। जाँच लें कि बिंदु आपके दाएं पैर पर हैं।"
           }
         },
         "pt-BR": {
@@ -1303,6 +1579,12 @@
             "value": "Consentimiento de datos"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डेटा के लिए सहमति"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1329,6 +1611,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminación de datos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डेटा हटाना"
           }
         },
         "pt-BR": {
@@ -1359,6 +1647,12 @@
             "value": "Día"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिन"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1385,6 +1679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Días"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिन"
           }
         },
         "pt-BR": {
@@ -1415,6 +1715,12 @@
             "value": "Predeterminado"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिफ़ॉल्ट"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1441,6 +1747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिलीट करें"
           }
         },
         "pt-BR": {
@@ -1471,6 +1783,12 @@
             "value": "Eliminar cuenta"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अकाउंट डिलीट करें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1497,6 +1815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Eliminar la cuenta?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अकाउंट डिलीट करें?"
           }
         },
         "pt-BR": {
@@ -1527,6 +1851,12 @@
             "value": "Eliminar medición"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माप डिलीट करें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1553,6 +1883,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listo"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हो गया"
           }
         },
         "pt-BR": {
@@ -1583,6 +1919,12 @@
             "value": "Arrastra para ajustar"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ठीक करने के लिए खींचें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1609,6 +1951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "EXT"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीधा"
           }
         },
         "pt-BR": {
@@ -1639,6 +1987,12 @@
             "value": "Error"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गड़बड़ी"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1665,6 +2019,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Extensión"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीधा करना"
           }
         },
         "pt-BR": {
@@ -1695,6 +2055,12 @@
             "value": "Extensión a lo largo del tiempo"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समय के साथ घुटना सीधा करना"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1721,6 +2087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resultado de extensión"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीधा करने का नतीजा"
           }
         },
         "pt-BR": {
@@ -1751,6 +2123,12 @@
             "value": "FLX"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोड़"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1777,6 +2155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo tomar la foto. Inténtalo de nuevo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो नहीं ली जा सकी। कृपया दोबारा कोशिश करें।"
           }
         },
         "pt-BR": {
@@ -1807,6 +2191,12 @@
             "value": "No se pudo tomar la foto: %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो नहीं ली जा सकी: %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1833,6 +2223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo convertir la imagen"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इमेज बदली नहीं जा सकी"
           }
         },
         "pt-BR": {
@@ -1863,6 +2259,12 @@
             "value": "No se pudo convertir la imagen a JPEG"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इमेज को JPEG में नहीं बदला जा सका"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1889,6 +2291,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo eliminar la cuenta. Inténtalo de nuevo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अकाउंट नहीं हटाया जा सका। कृपया दोबारा कोशिश करें।"
           }
         },
         "pt-BR": {
@@ -1919,6 +2327,12 @@
             "value": "No se pudo eliminar la medición."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माप नहीं हटाया जा सका।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -1945,6 +2359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudieron cargar los datos. Desliza hacia abajo para intentarlo de nuevo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डेटा लोड नहीं हो सका। दोबारा कोशिश करने के लिए नीचे खींचें।"
           }
         },
         "pt-BR": {
@@ -1975,6 +2395,12 @@
             "value": "No se pudo cargar el historial."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतिहास लोड नहीं हो सका।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2001,6 +2427,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo cargar la imagen"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इमेज लोड नहीं हो सकी"
           }
         },
         "pt-BR": {
@@ -2031,6 +2463,12 @@
             "value": "No se pudo cargar la foto"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो लोड नहीं हो सकी"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2057,6 +2495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo cargar el perfil."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रोफ़ाइल लोड नहीं हो सकी।"
           }
         },
         "pt-BR": {
@@ -2087,6 +2531,12 @@
             "value": "No se pudieron cargar los datos de progreso."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रगति का डेटा लोड नहीं हो सका।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2113,6 +2563,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo procesar la foto"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो प्रोसेस नहीं हो सकी"
           }
         },
         "pt-BR": {
@@ -2143,6 +2599,12 @@
             "value": "No se pudo guardar la medición. Inténtalo de nuevo."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माप सेव नहीं हो सका। कृपया दोबारा कोशिश करें।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2169,6 +2631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo guardar la foto"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो सेव नहीं हो सकी"
           }
         },
         "pt-BR": {
@@ -2199,6 +2667,12 @@
             "value": "No se pudo guardar el perfil. Inténtalo de nuevo."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रोफ़ाइल सेव नहीं हो सकी। कृपया दोबारा कोशिश करें।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2225,6 +2699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo configurar la cámara"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा सेट नहीं हो सका"
           }
         },
         "pt-BR": {
@@ -2255,6 +2735,12 @@
             "value": "Buscando tu cadera, rodilla y tobillo..."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका कूल्हा, घुटना और टखना ढूँढा जा रहा है..."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2281,6 +2767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lo primero"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबसे पहले"
           }
         },
         "pt-BR": {
@@ -2311,6 +2803,12 @@
             "value": "Flexión"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोड़ना"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2337,6 +2835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Flexión a lo largo del tiempo"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समय के साथ घुटना मोड़ना"
           }
         },
         "pt-BR": {
@@ -2367,6 +2871,12 @@
             "value": "Resultado de flexión"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोड़ने का नतीजा"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2393,6 +2903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo para seguimiento personal. No es para diagnóstico médico."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ निजी ट्रैकिंग के लिए। मेडिकल डायग्नोसिस के लिए नहीं।"
           }
         },
         "pt-BR": {
@@ -2423,6 +2939,12 @@
             "value": "Extensión completa"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी तरह सीधा"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2449,6 +2971,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Flexión completa"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी तरह मुड़ा"
           }
         },
         "pt-BR": {
@@ -2479,6 +3007,12 @@
             "value": "Comenzar"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरू करें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2505,6 +3039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ponte en posición. Toca el botón para cancelar."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी जगह पर आ जाएं। रद्द करने के लिए बटन दबाएं।"
           }
         },
         "pt-BR": {
@@ -2535,6 +3075,12 @@
             "value": "Haz que todo tu cuerpo salga en la foto. Tu teléfono ubica tu cadera, rodilla y tobillo y mide el ángulo entre ellos."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो में अपना पूरा शरीर आने दें। आपका फ़ोन आपका कूल्हा, घुटना और टखना ढूँढता है और उनके बीच का कोण मापता है।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2561,6 +3107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meta: %lld°"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य: %lld°"
           }
         },
         "pt-BR": {
@@ -2591,6 +3143,12 @@
             "value": "Entendido"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समझ गया"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2617,6 +3175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CÓMO FUNCIONA EL MODO DE CUERPO COMPLETO"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरा शरीर मोड कैसे काम करता है"
           }
         },
         "pt-BR": {
@@ -2647,6 +3211,12 @@
             "value": "Hola, %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नमस्ते, %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2673,6 +3243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cadera"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कूल्हा"
           }
         },
         "pt-BR": {
@@ -2703,6 +3279,12 @@
             "value": "Punto de la cadera"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कूल्हे का बिंदु"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2729,6 +3311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Historial"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतिहास"
           }
         },
         "pt-BR": {
@@ -2759,6 +3347,12 @@
             "value": "Inicio"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "होम"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2785,6 +3379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cómo se almacenan los datos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डेटा कैसे स्टोर किया जाता है"
           }
         },
         "pt-BR": {
@@ -2815,6 +3415,12 @@
             "value": "¿Cómo quieres medir?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप कैसे मापना चाहते हैं?"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2841,6 +3447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cómo se maneja"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे कैसे संभाला जाता है"
           }
         },
         "pt-BR": {
@@ -2871,6 +3483,12 @@
             "value": "Cómo posar"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोज़ कैसे बनाएं"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2897,6 +3515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Acepto"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मैं सहमत हूँ"
           }
         },
         "pt-BR": {
@@ -2927,6 +3551,12 @@
             "value": "Si tienes preguntas sobre esta política, escríbenos a support@twintipsolutions.com."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगर इस पॉलिसी के बारे में आपके कोई सवाल हैं, तो हमसे support@twintipsolutions.com पर संपर्क करें।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -2953,6 +3583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rodilla lesionada"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चोट वाला घुटना"
           }
         },
         "pt-BR": {
@@ -2983,6 +3619,12 @@
             "value": "Tipo de lesión"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चोट का प्रकार"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3009,6 +3651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "URL de almacenamiento no válida"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्टोरेज URL सही नहीं है"
           }
         },
         "pt-BR": {
@@ -3039,6 +3687,12 @@
             "value": "Marca tu cadera, rodilla y tobillo y mide el ángulo entre las líneas. Verás las líneas sobre tu foto y puedes arrastrar un punto si no está en su lugar. Pellizca la foto para acercarla."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह आपके कूल्हे, घुटने और टखने पर निशान लगाता है और रेखाओं के बीच का कोण मापता है। रेखाएं आपकी फ़ोटो पर दिखती हैं और कोई बिंदु सही जगह न हो तो आप उसे खींचकर ठीक कर सकते हैं। फ़ोटो बड़ी करने के लिए दो उँगलियों से फैलाएं।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3065,6 +3719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo decide si la foto sirve, por ejemplo, que tu pierna no salga cortada. Si no sirve, te dice qué cambiar."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह सिर्फ़ यह तय करता है कि फ़ोटो इस्तेमाल करने लायक है या नहीं, जैसे कि आपका पैर कटा हुआ न हो। अगर नहीं है, तो यह बताता है कि क्या बदलना है।"
           }
         },
         "pt-BR": {
@@ -3095,6 +3755,12 @@
             "value": "Rodilla"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "घुटना"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3121,6 +3787,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Punto de la rodilla"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "घुटने का बिंदु"
           }
         },
         "pt-BR": {
@@ -3151,6 +3823,12 @@
             "value": "Última actualización: %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछला अपडेट: %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3177,6 +3855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Última actualización: 3 de noviembre de 2026"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछला अपडेट: 3 नवंबर 2026"
           }
         },
         "pt-BR": {
@@ -3207,6 +3891,12 @@
             "value": "Última"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबसे नया"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3233,6 +3923,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Últimas mediciones"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबसे नए माप"
           }
         },
         "pt-BR": {
@@ -3263,6 +3959,12 @@
             "value": "Izquierda"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बायां"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3289,6 +3991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tomemos otra foto"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चलिए, फ़ोटो दोबारा लेते हैं"
           }
         },
         "pt-BR": {
@@ -3319,6 +4027,12 @@
             "value": "Acuéstate boca arriba y desliza el talón hacia ti para doblar la rodilla hasta donde llegue."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पीठ के बल लेटें और एड़ी को अपनी तरफ़ खिसकाकर घुटना जितना मुड़ सके मोड़ें।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3345,6 +4059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Acuéstate boca arriba y estira la rodilla hasta donde llegue."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पीठ के बल लेटें और घुटना जितना सीधा हो सके सीधा करें।"
           }
         },
         "pt-BR": {
@@ -3375,6 +4095,12 @@
             "value": "ÁNGULO MEDIDO"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मापा गया कोण"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3401,6 +4127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Medir"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मापें"
           }
         },
         "pt-BR": {
@@ -3431,6 +4163,12 @@
             "value": "Medir ahora"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी मापें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3457,6 +4195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Medirla con Foto estándar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे सामान्य फ़ोटो से मापें"
           }
         },
         "pt-BR": {
@@ -3487,6 +4231,12 @@
             "value": "Mide la extensión y la flexión de la rodilla"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "घुटने को सीधा करना और मोड़ना मापें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3513,6 +4263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Medido en tu teléfono a partir de los puntos de la foto. Arrastra un punto si no está en su lugar. Pellizca la foto para acercarla."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह आपके फ़ोन पर, फ़ोटो पर बने बिंदुओं से मापा गया है। कोई बिंदु सही जगह न हो तो उसे खींचकर ठीक करें। फ़ोटो बड़ी करने के लिए दो उँगलियों से फैलाएं।"
           }
         },
         "pt-BR": {
@@ -3543,6 +4299,12 @@
             "value": "¡Medición guardada!"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माप सेव हो गया!"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3569,6 +4331,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Método de medición"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मापने का तरीका"
           }
         },
         "pt-BR": {
@@ -3599,6 +4367,12 @@
             "value": "Método de medición: %@"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मापने का तरीका: %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3625,6 +4399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Midiendo ahora"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी यही माप रहे हैं"
           }
         },
         "pt-BR": {
@@ -3655,6 +4435,12 @@
             "value": "Midiendo el ángulo de tu rodilla..."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके घुटने का कोण मापा जा रहा है..."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3681,6 +4467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Método"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तरीका"
           }
         },
         "pt-BR": {
@@ -3711,6 +4503,12 @@
             "value": "Nombre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाम"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3737,6 +4535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay cámara disponible"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई कैमरा उपलब्ध नहीं है"
           }
         },
         "pt-BR": {
@@ -3767,6 +4571,12 @@
             "value": "Sin datos"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई डेटा नहीं"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3793,6 +4603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aún no hay datos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई डेटा नहीं है"
           }
         },
         "pt-BR": {
@@ -3823,6 +4639,12 @@
             "value": "Aún no hay mediciones"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई माप नहीं है"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3849,6 +4671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El servidor no respondió"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्वर से कोई जवाब नहीं मिला"
           }
         },
         "pt-BR": {
@@ -3879,6 +4707,12 @@
             "value": "Sin ampliar"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बड़ी नहीं की गई"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3905,6 +4739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aceptar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ठीक है"
           }
         },
         "pt-BR": {
@@ -3935,6 +4775,12 @@
             "value": "Apagado"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बंद"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -3961,6 +4807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abre el selector de método"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तरीका चुनने की स्क्रीन खोलता है"
           }
         },
         "pt-BR": {
@@ -3991,6 +4843,12 @@
             "value": "Otra"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अन्य"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4017,6 +4875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Otro procedimiento de rodilla"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "घुटने की कोई और सर्जरी"
           }
         },
         "pt-BR": {
@@ -4047,6 +4911,12 @@
             "value": "Teléfono apoyado a la altura de la rodilla"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोन घुटने की ऊँचाई पर टिका हो"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4073,6 +4943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vista previa de la foto"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो प्रीव्यू"
           }
         },
         "pt-BR": {
@@ -4103,6 +4979,12 @@
             "value": "Foto con la cadera, la rodilla y el tobillo marcados"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो जिसमें कूल्हे, घुटने और टखने पर निशान लगे हैं"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4129,6 +5011,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Las fotos se envían mediante una Google Cloud Function segura a un modelo de IA alojado en Google Cloud Vertex AI (como Claude de Anthropic o Gemini de Google). El modelo específico puede cambiar a medida que mejoramos la precisión."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो एक सुरक्षित Google Cloud Function के ज़रिए Google Cloud Vertex AI पर चलने वाले AI मॉडल (जैसे Anthropic का Claude या Google का Gemini) को भेजी जाती हैं। जैसे-जैसे हम सटीकता बेहतर करते हैं, इस्तेमाल होने वाला मॉडल बदल सकता है।"
           }
         },
         "pt-BR": {
@@ -4159,6 +5047,12 @@
             "value": "Elegir de la fototeca"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो लाइब्रेरी से चुनें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4185,6 +5079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pellizca para ampliar, arrastra para moverte y toca dos veces para acercar o alejar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बड़ा-छोटा करने के लिए दो उँगलियों से फैलाएं या सिकोड़ें, खिसकाने के लिए खींचें, बड़ा या छोटा करने के लिए दो बार टैप करें"
           }
         },
         "pt-BR": {
@@ -4215,6 +5115,12 @@
             "value": "Coloca la pierna en el encuadre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पैर को फ़्रेम में रखें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4241,6 +5147,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coloca tu pierna en el encuadre"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना पैर फ़्रेम में रखें"
           }
         },
         "pt-BR": {
@@ -4271,6 +5183,12 @@
             "value": "Recuperación posoperatoria"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्जरी के बाद रिकवरी"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4297,6 +5215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Política de privacidad"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्राइवेसी पॉलिसी"
           }
         },
         "pt-BR": {
@@ -4327,6 +5251,12 @@
             "value": "Perfil"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रोफ़ाइल"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4353,6 +5283,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Progreso"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रगति"
           }
         },
         "pt-BR": {
@@ -4383,6 +5319,12 @@
             "value": "Progreso a lo largo del tiempo"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समय के साथ प्रगति"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4409,6 +5351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apoya tu teléfono en algo o pídele a alguien que tome la foto. Debes salir de la cabeza a los pies, con la cámara apuntando al costado de tu pierna."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना फ़ोन किसी चीज़ के सहारे खड़ा करें या किसी से फ़ोटो लेने को कहें। फ़ोटो में आप सिर से पैर तक दिखें और कैमरा आपके पैर को बगल से देखे।"
           }
         },
         "pt-BR": {
@@ -4439,6 +5387,12 @@
             "value": "Restablecer zoom"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़ूम रीसेट करें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4465,6 +5419,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repetir foto"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दोबारा लें"
           }
         },
         "pt-BR": {
@@ -4495,6 +5455,12 @@
             "value": "Derecha"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दायां"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4521,6 +5487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेव करें"
           }
         },
         "pt-BR": {
@@ -4551,6 +5523,12 @@
             "value": "Guardar cambios"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बदलाव सेव करें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4577,6 +5555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Temporizador de %lld segundos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टाइमर %lld सेकंड"
           }
         },
         "pt-BR": {
@@ -4607,6 +5591,12 @@
             "value": "Temporizador desactivado"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टाइमर बंद है"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4633,6 +5623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De perfil a la cámara"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा की तरफ़ बगल करके"
           }
         },
         "pt-BR": {
@@ -4663,6 +5659,12 @@
             "value": "También puedes estar sentado o de pie, siempre que la cámara te vea de lado."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैठकर या खड़े होकर भी माप सकते हैं, बस कैमरा आपको बगल से देखे।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4689,6 +5691,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto estándar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सामान्य फ़ोटो"
           }
         },
         "pt-BR": {
@@ -4719,6 +5727,12 @@
             "value": "Empezar a registrar"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ट्रैक करना शुरू करें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4745,6 +5759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciando la cámara..."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा चालू हो रहा है..."
           }
         },
         "pt-BR": {
@@ -4775,6 +5795,12 @@
             "value": "Aléjate hasta que todo tu cuerpo salga en la foto, de perfil. Luego dobla la rodilla lo más que puedas"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतना पीछे जाएं कि आपका पूरा शरीर बगल से फ़ोटो में आ जाए। फिर अपना घुटना जितना हो सके मोड़ें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4801,6 +5827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aléjate hasta que todo tu cuerpo salga en la foto, de perfil. Luego estira la pierna lo más que puedas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतना पीछे जाएं कि आपका पूरा शरीर बगल से फ़ोटो में आ जाए। फिर अपना पैर जितना हो सके सीधा करें"
           }
         },
         "pt-BR": {
@@ -4831,6 +5863,12 @@
             "value": "Estira la pierna lo más que puedas y toma la foto de lado"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना पैर जितना हो सके सीधा करें और बगल से फ़ोटो लें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4857,6 +5895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fecha de la cirugía"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्जरी की तारीख़"
           }
         },
         "pt-BR": {
@@ -4887,6 +5931,12 @@
             "value": "Día de la cirugía"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्जरी का दिन"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4913,6 +5963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cirugía en"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्जरी में बाक़ी"
           }
         },
         "pt-BR": {
@@ -4943,6 +5999,12 @@
             "value": "Cambiar de cámara"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा बदलें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -4969,6 +6031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toma una foto de tu rodilla de lado. La IA estima el ángulo. Tarda unos 15 segundos."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने घुटने की बगल से फ़ोटो लें। AI कोण का अनुमान लगाता है। लगभग 15 सेकंड लगते हैं।"
           }
         },
         "pt-BR": {
@@ -4999,6 +6067,12 @@
             "value": "Haz mediciones para ver tu progreso"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी प्रगति देखने के लिए माप लें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5025,6 +6099,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haz mediciones para seguir tu progreso"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी प्रगति पर नज़र रखने के लिए माप लें"
           }
         },
         "pt-BR": {
@@ -5055,6 +6135,12 @@
             "value": "Tomar foto"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो लें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5081,6 +6167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haz tu primera medición para verla aquí"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना पहला माप लें, वह यहाँ दिखेगा"
           }
         },
         "pt-BR": {
@@ -5111,6 +6203,12 @@
             "value": "No se pudo medir el ángulo de la rodilla en esta foto. Prueba con otra foto tomada de lado, en la que se vea toda la pierna."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस फ़ोटो में घुटने का कोण नहीं मापा जा सका। बगल से ली गई कोई दूसरी फ़ोटो आज़माएं, जिसमें आपका पूरा पैर दिखे।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5137,6 +6235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La pierna que estás midiendo es la más cercana a la cámara"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जिस पैर को आप माप रहे हैं वह कैमरा के सबसे पास हो"
           }
         },
         "pt-BR": {
@@ -5167,6 +6271,12 @@
             "value": "La foto se analiza en tiempo real y el modelo de IA no la almacena ni la conserva después de procesarla."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो की जाँच उसी समय होती है और प्रोसेसिंग के बाद AI मॉडल उसे न सेव करता है, न अपने पास रखता है।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5193,6 +6303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Procesamiento de datos por terceros"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तीसरे पक्ष द्वारा डेटा प्रोसेसिंग"
           }
         },
         "pt-BR": {
@@ -5223,6 +6339,12 @@
             "value": "Esto nos ayuda a calcular en qué semana de tu recuperación estás"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इससे हमें यह पता करने में मदद मिलती है कि आप रिकवरी के किस हफ़्ते में हैं"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5249,6 +6371,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esto nos ayuda a identificar la rodilla correcta en las fotos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इससे हमें फ़ोटो में सही घुटना पहचानने में मदद मिलती है"
           }
         },
         "pt-BR": {
@@ -5279,6 +6407,12 @@
             "value": "Es posible que esta foto no dé un ángulo confiable."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हो सकता है इस फ़ोटो से भरोसेमंद कोण न मिले।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5305,6 +6439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta cuenta de prueba aún no está habilitada. Comparte el UID de tester con tu desarrollador."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह टेस्ट अकाउंट अभी चालू नहीं है। टेस्टर UID अपने डेवलपर को भेजें।"
           }
         },
         "pt-BR": {
@@ -5335,6 +6475,12 @@
             "value": "Normalmente tarda unos segundos"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसमें आम तौर पर कुछ सेकंड लगते हैं"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5361,6 +6507,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Normalmente tarda unos 15 segundos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसमें आम तौर पर लगभग 15 सेकंड लगते हैं"
           }
         },
         "pt-BR": {
@@ -5391,6 +6543,12 @@
             "value": "Esto eliminará permanentemente esta medición y su foto. No se puede deshacer."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इससे यह माप और इसकी फ़ोटो हमेशा के लिए हट जाएगी। इसे वापस नहीं किया जा सकता।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5417,6 +6575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esto eliminará permanentemente tu cuenta y todos tus datos. Esta acción no se puede deshacer."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इससे आपका अकाउंट और सारा डेटा हमेशा के लिए हट जाएगा। इसे वापस नहीं किया जा सकता।"
           }
         },
         "pt-BR": {
@@ -5447,6 +6611,12 @@
             "value": "Hoy"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5473,6 +6643,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se analizaron demasiadas fotos en poco tiempo. Espera un momento e inténtalo de nuevo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कम समय में बहुत ज़्यादा फ़ोटो जाँची गईं। कृपया थोड़ा रुककर दोबारा कोशिश करें।"
           }
         },
         "pt-BR": {
@@ -5503,6 +6679,12 @@
             "value": "Total de mediciones"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल माप"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5529,6 +6711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sigue tu progreso semana a semana"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर हफ़्ते अपनी प्रगति देखें"
           }
         },
         "pt-BR": {
@@ -5559,6 +6747,12 @@
             "value": "Sigue el progreso de la recuperación de tu rodilla con mediciones precisas del ángulo"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोण के सटीक माप से अपने घुटने की रिकवरी की प्रगति पर नज़र रखें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5585,6 +6779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tipo de lesión"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चोट का प्रकार"
           }
         },
         "pt-BR": {
@@ -5615,6 +6815,12 @@
             "value": "No se pudo conectar. Revisa tu conexión a internet e inténtalo de nuevo."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कनेक्ट नहीं हो सका। कृपया अपना इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5641,6 +6847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usa la fototeca en su lugar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसकी जगह फ़ोटो लाइब्रेरी इस्तेमाल करें"
           }
         },
         "pt-BR": {
@@ -5671,6 +6883,12 @@
             "value": "Usar esta foto de todos modos"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर भी यही फ़ोटो इस्तेमाल करें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5697,6 +6915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versión %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वर्शन %@"
           }
         },
         "pt-BR": {
@@ -5727,6 +6951,12 @@
             "value": "Ver la política de privacidad completa"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी प्राइवेसी पॉलिसी देखें"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5753,6 +6983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Registro visual con tus fotos guardadas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेव की गई फ़ोटो से प्रगति साफ़ देखें"
           }
         },
         "pt-BR": {
@@ -5783,6 +7019,12 @@
             "value": "Semana"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हफ़्ता"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5809,6 +7051,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Semana %lld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हफ़्ता %lld"
           }
         },
         "pt-BR": {
@@ -5839,6 +7087,12 @@
             "value": "Qué datos recopilamos"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हम कौन-सा डेटा इकट्ठा करते हैं"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5865,6 +7119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Qué se envía"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या भेजा जाता है"
           }
         },
         "pt-BR": {
@@ -5895,6 +7155,12 @@
             "value": "¿Cuándo fue tu\ncirugía?"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी सर्जरी\nकब हुई थी?"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5921,6 +7187,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Qué rodilla te lesionaste?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किस घुटने में चोट लगी थी?"
           }
         },
         "pt-BR": {
@@ -5951,6 +7223,12 @@
             "value": "Quién la procesa"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे कौन प्रोसेस करता है"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -5977,6 +7255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todo el cuerpo en el encuadre, de la cabeza a los pies"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़्रेम में पूरा शरीर, सिर से पैर तक"
           }
         },
         "pt-BR": {
@@ -6007,6 +7291,12 @@
             "value": "Cuerpo completo, de perfil"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरा शरीर, बगल से"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6033,6 +7323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modo de cuerpo completo"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरा शरीर मोड"
           }
         },
         "pt-BR": {
@@ -6063,6 +7359,12 @@
             "value": "El modo de cuerpo completo necesita que todo tu cuerpo salga en la foto, de la cabeza a los pies, tomada de lado."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरा शरीर मोड के लिए फ़ोटो में सिर से पैर तक आपका पूरा शरीर चाहिए, और फ़ोटो बगल से ली गई हो।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6089,6 +7391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sem %lld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हफ़्ता %lld"
           }
         },
         "pt-BR": {
@@ -6119,6 +7427,12 @@
             "value": "Actualmente estás en la"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी आपकी रिकवरी का"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6145,6 +7459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La foto de tu rodilla se envía para que la IA analice el ángulo. También se envían el lado de tu lesión (izquierdo/derecho) y el tipo de lesión para mejorar la precisión."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके घुटने की फ़ोटो AI से कोण की जाँच के लिए भेजी जाती है। ज़्यादा सटीक नतीजे के लिए चोट की तरफ़ (बायां/दायां) और चोट का प्रकार भी भेजा जाता है।"
           }
         },
         "pt-BR": {
@@ -6175,6 +7495,12 @@
             "value": "Tu pierna izquierda es la más cercana a la cámara"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका बायां पैर कैमरा के सबसे पास हो"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6201,6 +7527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu lado izquierdo está hacia la cámara, pero tu perfil indica la rodilla derecha. Revisa que los puntos estén en tu pierna derecha o repite la foto con esa pierna más cerca de la cámara."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका बायां हिस्सा कैमरा की तरफ़ है, लेकिन आपकी प्रोफ़ाइल में दायां घुटना लिखा है। जाँच लें कि बिंदु आपके दाएं पैर पर हैं, या दायां पैर कैमरा के सबसे पास रखकर फ़ोटो दोबारा लें।"
           }
         },
         "pt-BR": {
@@ -6231,6 +7563,12 @@
             "value": "Tu nombre"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका नाम"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6257,6 +7595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu teléfono no pudo encontrar tu cadera, rodilla y tobillo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका फ़ोन आपका कूल्हा, घुटना और टखना नहीं ढूँढ सका।"
           }
         },
         "pt-BR": {
@@ -6287,6 +7631,12 @@
             "value": "Tu teléfono mide el ángulo"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका फ़ोन कोण मापता है"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6313,6 +7663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu teléfono no estaba seguro con esta foto. Revisa los puntos y arrastra los que no estén en su lugar."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका फ़ोन इस फ़ोटो को लेकर पक्का नहीं था। बिंदु जाँच लें और जो सही जगह न हों उन्हें खींचकर ठीक करें।"
           }
         },
         "pt-BR": {
@@ -6343,6 +7699,12 @@
             "value": "Tu pierna derecha es la más cercana a la cámara"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका दायां पैर कैमरा के सबसे पास हो"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6371,6 +7733,12 @@
             "value": "Tu lado derecho está hacia la cámara, pero tu perfil indica la rodilla izquierda. Revisa que los puntos estén en tu pierna izquierda o repite la foto con esa pierna más cerca de la cámara."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका दायां हिस्सा कैमरा की तरफ़ है, लेकिन आपकी प्रोफ़ाइल में बायां घुटना लिखा है। जाँच लें कि बिंदु आपके बाएं पैर पर हैं, या बायां पैर कैमरा के सबसे पास रखकर फ़ोटो दोबारा लें।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6397,6 +7765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ampliada %@ veces"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ गुना बड़ी की गई"
           }
         },
         "pt-BR": {
@@ -6435,6 +7809,12 @@
             "value": "Días"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिन"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6471,6 +7851,12 @@
             "value": "Cuerpo completo"
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरा शरीर मोड"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6497,6 +7883,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "de tu recuperación"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चल रहा है"
           }
         },
         "pt-BR": {
@@ -6534,6 +7926,12 @@
             "value": "Cuando envías una foto para medir el ángulo, los siguientes datos se envían mediante una Google Cloud Function segura a un modelo de IA alojado en Google Cloud Vertex AI (como Claude de Anthropic o Gemini de Google):\n\n• La foto de tu rodilla (datos de imagen)\n• El lado de tu rodilla lesionada (izquierdo o derecho)\n• Tu tipo de lesión (p. ej., reconstrucción del LCA)\n\nEstos datos se usan únicamente para estimar el ángulo de tu rodilla. El modelo de IA específico puede cambiar a medida que mejoramos la precisión, pero el procesamiento siempre se realiza en Google Cloud Vertex AI. La foto se analiza en tiempo real y el modelo de IA no la almacena ni la conserva después de procesarla. Google procesa estos datos conforme a sus condiciones de tratamiento de datos de Cloud."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब आप कोण मापने के लिए फ़ोटो भेजते हैं, तो यह डेटा एक सुरक्षित Google Cloud Function के ज़रिए Google Cloud Vertex AI पर चलने वाले AI मॉडल (जैसे Anthropic का Claude या Google का Gemini) को भेजा जाता है:\n\n• आपके घुटने की फ़ोटो (इमेज डेटा)\n• चोट वाले घुटने की तरफ़ (बायां या दायां)\n• आपकी चोट का प्रकार (जैसे ACL रिकंस्ट्रक्शन)\n\nइस डेटा का इस्तेमाल सिर्फ़ आपके घुटने के कोण का अनुमान लगाने के लिए किया जाता है। जैसे-जैसे हम सटीकता बेहतर करते हैं, इस्तेमाल होने वाला AI मॉडल बदल सकता है, लेकिन प्रोसेसिंग हमेशा Google Cloud Vertex AI पर ही होती है। फ़ोटो की जाँच उसी समय होती है और प्रोसेसिंग के बाद AI मॉडल उसे न सेव करता है, न अपने पास रखता है। Google इस डेटा को अपनी Cloud डेटा प्रोसेसिंग शर्तों के तहत प्रोसेस करता है।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6567,6 +7965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usamos Google Analytics para Firebase para entender cómo se usa la app, por ejemplo, cuándo se abre, qué pantallas se ven y si las mediciones se completan correctamente. Estos datos de uso están vinculados a un identificador aleatorio de la app, no a tu nombre, y nunca incluyen tus fotos, los ángulos de tu rodilla ni los detalles de tu lesión."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हम यह समझने के लिए Google Analytics for Firebase का इस्तेमाल करते हैं कि ऐप कैसे इस्तेमाल होता है, जैसे ऐप कब खोला गया, कौन-सी स्क्रीन देखी गईं और माप सफल हुए या नहीं। इस्तेमाल का यह डेटा ऐप के एक रैंडम पहचान-कोड से जुड़ा होता है, आपके नाम से नहीं, और इसमें आपकी फ़ोटो, घुटने के कोण या चोट की जानकारी कभी शामिल नहीं होती।"
           }
         },
         "pt-BR": {
@@ -6604,6 +8008,12 @@
             "value": "ACL Rehab Tracker recopila la siguiente información para ayudarte a seguir el progreso de tu rehabilitación:\n\n• Tu nombre (para personalizar la app)\n• Fecha de la cirugía y detalles de la lesión (para calcular la semana de recuperación)\n• Mediciones del ángulo de la rodilla (valores de extensión y flexión)\n• Las fotos de tu rodilla que envías para el análisis del ángulo con IA\n\nTodos los datos se asocian a una cuenta anónima: no recopilamos tu correo electrónico, tu número de teléfono ni ningún otro identificador personal."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL Rehab Tracker आपके रिहैबिलिटेशन की प्रगति पर नज़र रखने में मदद के लिए यह जानकारी इकट्ठा करता है:\n\n• आपका नाम (ऐप को आपके हिसाब से दिखाने के लिए)\n• सर्जरी की तारीख़ और चोट की जानकारी (रिकवरी का हफ़्ता निकालने के लिए)\n• घुटने के कोण के माप (सीधा करने और मोड़ने के मान)\n• घुटने की वे फ़ोटो जो आप AI से कोण की जाँच के लिए भेजते हैं\n\nसारा डेटा एक गुमनाम अकाउंट से जुड़ा होता है। हम आपका ईमेल, फ़ोन नंबर या कोई और निजी पहचान इकट्ठा नहीं करते।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6637,6 +8047,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Como tu cuenta es anónima, al desinstalar la app pierdes, en la práctica, el acceso a los datos. Si quieres que tus datos se eliminen de forma permanente de nuestros servidores, contáctanos."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्योंकि आपका अकाउंट गुमनाम है, ऐप अनइंस्टॉल करने पर असल में आप अपने डेटा तक नहीं पहुँच पाते। अगर आप चाहते हैं कि आपका डेटा हमारे सर्वर से हमेशा के लिए हटा दिया जाए, तो कृपया हमसे संपर्क करें।"
           }
         },
         "pt-BR": {
@@ -6674,6 +8090,12 @@
             "value": "Tus datos se almacenan de forma segura en Google Firebase (Firestore y Cloud Storage) y se asocian únicamente a tu ID de usuario anónimo. Las fotos se guardan en Firebase Storage y solo tu cuenta puede acceder a ellas."
           }
         },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका डेटा Google Firebase (Firestore और Cloud Storage) में सुरक्षित रूप से स्टोर किया जाता है और सिर्फ़ आपकी गुमनाम यूज़र ID से जुड़ा होता है। फ़ोटो Firebase Storage में स्टोर होती हैं और सिर्फ़ आपका अकाउंट ही उन तक पहुँच सकता है।"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
@@ -6707,6 +8129,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Las fotos de tu rodilla y los detalles de tu lesión se procesan en Google Cloud Vertex AI para el análisis del ángulo con IA, y los datos de uso anónimos los procesa Google Analytics para Firebase. Google actúa como encargado del tratamiento de datos en ambos casos.\n\nFuera de este procesamiento, no vendemos, compartimos ni distribuimos tus datos a ningún otro tercero. Tus datos de rehabilitación se usan únicamente para ofrecerte las funciones de la app."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके घुटने की फ़ोटो और चोट की जानकारी AI से कोण की जाँच के लिए Google Cloud Vertex AI पर प्रोसेस की जाती है, और इस्तेमाल का गुमनाम डेटा Google Analytics for Firebase प्रोसेस करता है। दोनों के लिए Google डेटा प्रोसेसर के तौर पर काम करता है।\n\nइस प्रोसेसिंग के अलावा, हम आपका डेटा किसी और तीसरे पक्ष को न बेचते हैं, न शेयर करते हैं, न बाँटते हैं। आपके रिहैबिलिटेशन का डेटा सिर्फ़ आपको ऐप की सुविधाएं देने के लिए इस्तेमाल किया जाता है।"
           }
         },
         "pt-BR": {

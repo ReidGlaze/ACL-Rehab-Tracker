@@ -25,6 +25,7 @@ final class LocalizationUITests: XCTestCase {
         Language(code: "pt-BR", locale: "pt_BR", profile: "Perfil", measure: "Medir", consentTitle: "Análise de fotos com IA", tabs: ["Início", "Medir", "Histórico", "Progresso"]),
         Language(code: "vi", locale: "vi_VN", profile: "Hồ sơ", measure: "Đo", consentTitle: "Phân tích ảnh bằng AI", tabs: ["Trang chủ", "Đo", "Lịch sử", "Tiến độ"]),
         Language(code: "ru", locale: "ru_RU", profile: "Профиль", measure: "Измерение", consentTitle: "Анализ фото с помощью ИИ", tabs: ["Главная", "Измерение", "История", "Прогресс"]),
+        Language(code: "hi", locale: "hi_IN", profile: "प्रोफ़ाइल", measure: "मापें", consentTitle: "AI से फ़ोटो की जाँच", tabs: ["होम", "मापें", "इतिहास", "प्रगति"]),
     ]
 
     private var photoDir: String? { ProcessInfo.processInfo.environment["PHOTO_DIR"] }

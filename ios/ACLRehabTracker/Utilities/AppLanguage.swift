@@ -3,7 +3,7 @@ import Foundation
 /// The language the app's own text is showing. The app follows the phone's language; there is
 /// no in-app picker. English is the development language and the fallback.
 enum AppLanguage {
-    /// The localization in use: "en", "es", "pt-BR", "vi" or "ru".
+    /// The localization in use: "en", "es", "pt-BR", "vi", "ru" or "hi".
     static var current: String {
         Bundle.main.preferredLocalizations.first ?? "en"
     }
@@ -13,7 +13,7 @@ enum AppLanguage {
     static var backendCode: String? {
         let base = current.split(separator: "-").first.map { $0.lowercased() } ?? "en"
         switch base {
-        case "es", "pt", "vi", "ru": return base
+        case "es", "pt", "vi", "ru", "hi": return base
         default: return nil
         }
     }
