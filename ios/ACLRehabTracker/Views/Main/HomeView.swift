@@ -183,6 +183,13 @@ struct HomeView: View {
                 }
             }
 
+            #if DEBUG
+            // UI tests and screenshots: `-testDaysUntilSurgery 5` shows the countdown card for that many days.
+            if let raw = UserDefaults.standard.string(forKey: "testDaysUntilSurgery"), let days = Int(raw) {
+                await MainActor.run { daysUntilSurgery = days }
+            }
+            #endif
+
             // Get measurements
             let measurements = try await FirestoreService.shared.getMeasurements(uid: uid)
             await MainActor.run {

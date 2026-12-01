@@ -17,15 +17,17 @@ final class LocalizationUITests: XCTestCase {
         let measure: String   // the Measure tab
         let consentTitle: String
         let tabs: [String]    // Home, Measure, History, Progress
+        let save: String
+        let delete: String
     }
 
     private static let languages = [
-        Language(code: "en", locale: "en_US", profile: "Profile", measure: "Measure", consentTitle: "AI Photo Analysis", tabs: ["Home", "Measure", "History", "Progress"]),
-        Language(code: "es", locale: "es_MX", profile: "Perfil", measure: "Medir", consentTitle: "Análisis de fotos con IA", tabs: ["Inicio", "Medir", "Historial", "Progreso"]),
-        Language(code: "pt-BR", locale: "pt_BR", profile: "Perfil", measure: "Medir", consentTitle: "Análise de fotos com IA", tabs: ["Início", "Medir", "Histórico", "Progresso"]),
-        Language(code: "vi", locale: "vi_VN", profile: "Hồ sơ", measure: "Đo", consentTitle: "Phân tích ảnh bằng AI", tabs: ["Trang chủ", "Đo", "Lịch sử", "Tiến độ"]),
-        Language(code: "ru", locale: "ru_RU", profile: "Профиль", measure: "Измерение", consentTitle: "Анализ фото с помощью ИИ", tabs: ["Главная", "Измерение", "История", "Прогресс"]),
-        Language(code: "hi", locale: "hi_IN", profile: "प्रोफ़ाइल", measure: "मापें", consentTitle: "AI से फ़ोटो की जाँच", tabs: ["होम", "मापें", "इतिहास", "प्रगति"]),
+        Language(code: "en", locale: "en_US", profile: "Profile", measure: "Measure", consentTitle: "AI Photo Analysis", tabs: ["Home", "Measure", "History", "Progress"], save: "Save", delete: "Delete"),
+        Language(code: "es", locale: "es_MX", profile: "Perfil", measure: "Medir", consentTitle: "Análisis de fotos con IA", tabs: ["Inicio", "Medir", "Historial", "Progreso"], save: "Guardar", delete: "Eliminar"),
+        Language(code: "pt-BR", locale: "pt_BR", profile: "Perfil", measure: "Medir", consentTitle: "Análise de fotos com IA", tabs: ["Início", "Medir", "Histórico", "Progresso"], save: "Salvar", delete: "Excluir"),
+        Language(code: "vi", locale: "vi_VN", profile: "Hồ sơ", measure: "Đo", consentTitle: "Phân tích ảnh bằng AI", tabs: ["Trang chủ", "Đo", "Lịch sử", "Tiến độ"], save: "Lưu", delete: "Xóa"),
+        Language(code: "ru", locale: "ru_RU", profile: "Профиль", measure: "Измерение", consentTitle: "Анализ фото с помощью ИИ", tabs: ["Главная", "Измерение", "История", "Прогресс"], save: "Сохранить", delete: "Удалить"),
+        Language(code: "hi", locale: "hi_IN", profile: "प्रोफ़ाइल", measure: "मापें", consentTitle: "AI से फ़ोटो की जाँच", tabs: ["होम", "मापें", "इतिहास", "प्रगति"], save: "सेव करें", delete: "डिलीट करें"),
     ]
 
     private var photoDir: String? { ProcessInfo.processInfo.environment["PHOTO_DIR"] }
@@ -196,6 +198,109 @@ final class LocalizationUITests: XCTestCase {
             XCTAssertTrue(app.buttons["retake.useStandard"].waitForExistence(timeout: 40), "\(language.code): retake screen")
             shot(language, "62-retake")
         }
+    }
+
+    /// The Home card that counts down to a surgery date in the future, for 1, 2, 5 and 21 days
+    /// (the forms that differ in languages with several plurals).
+    @MainActor
+    func testSurgeryCountdownInEveryLanguage() {
+        for language in selected {
+            for days in [1, 2, 5, 21] {
+                launch(language, ["-onboardingComplete", "YES", "-testDaysUntilSurgery", "\(days)"])
+                XCTAssertTrue(app.buttons[language.profile].waitForExistence(timeout: 30), "\(language.code): home")
+                XCTAssertTrue(app.staticTexts["\(days)"].waitForExistence(timeout: 15), "\(language.code): countdown shows \(days)")
+                shot(language, "13-surgery-in-\(days)")
+            }
+        }
+    }
+
+    /// An error alert, the delete-account question, the "saved" banner and the delete-measurement
+    /// question. Saves one Whole-body measurement under the simulator's own anonymous user and
+    /// deletes it again, so it only runs with `TEST_RUNNER_ACL_NETWORK=1`.
+    @MainActor
+    func testAlertsAndSaveInEveryLanguage() throws {
+        guard ProcessInfo.processInfo.environment["ACL_NETWORK"] == "1" else {
+            throw XCTSkip("Set TEST_RUNNER_ACL_NETWORK=1 to save and delete a measurement.")
+        }
+        guard let seated = photo("seated.jpg") else { throw XCTSkip("Set TEST_RUNNER_PHOTO_DIR.") }
+        let main = ["-onboardingComplete", "YES", "-aiAnalysisConsented", "YES"]
+        for language in selected {
+            // The simulator has no camera, so the shutter in Standard photo ends in an error alert.
+            launch(language, main + ["-resetMeasureMode", "YES", "-startTab", "Measure"])
+            let capture = app.buttons["measure.capture"]
+            XCTAssertTrue(capture.waitForExistence(timeout: 30))
+            Thread.sleep(forTimeInterval: 4)
+            capture.tap()
+            XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10), "\(language.code): error alert")
+            shot(language, "70-error-alert")
+
+            // Delete account: look at the question, then quit without answering it.
+            launch(language, main)
+            let avatar = app.buttons[language.profile]
+            XCTAssertTrue(avatar.waitForExistence(timeout: 30))
+            Thread.sleep(forTimeInterval: 2)
+            avatar.tap()
+            Thread.sleep(forTimeInterval: 2)
+            app.swipeUp()
+            let lowest = app.buttons.allElementsBoundByIndex.filter { $0.isHittable }.max { $0.frame.minY < $1.frame.minY }
+            lowest?.tap()
+            XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5), "\(language.code): delete account question")
+            shot(language, "71-delete-account")
+
+            // Save a Whole-body measurement: the banner shows for two seconds.
+            launch(language, main + ["-startTab", "Measure", "-measureMode", "accurate",
+                                     "-testPhoto", seated, "-testKeypoints", Self.seatedKeypoints, "-testInjuredKnee", "right"])
+            XCTAssertTrue(app.staticTexts["measure.angle"].waitForExistence(timeout: 40))
+            app.buttons[language.save].tap()
+            XCTAssertTrue(app.buttons["measureMode.row"].waitForExistence(timeout: 40), "\(language.code): saved")
+            let banner = XCUIScreen.main.screenshot()
+            try? banner.pngRepresentation.write(to: URL(fileURLWithPath: "\(shotsDir)/\(language.code)-72-saved-banner.png"))
+
+            // History: look at the delete question, then delete what was just saved.
+            deleteNewestMeasurement(language, shotName: "73-delete-measurement")
+        }
+    }
+
+    /// Swipes the newest History row, taps Delete and confirms.
+    @MainActor
+    private func deleteNewestMeasurement(_ language: Language, shotName: String?) {
+        tab(2, language).tap()
+        let row = app.staticTexts.matching(identifier: "history.rowTime").firstMatch
+        guard row.waitForExistence(timeout: 40) else {
+            shot(language, "73-history-did-not-load")
+            XCTFail("\(language.code): no History rows")
+            return
+        }
+        Thread.sleep(forTimeInterval: 2)
+        // Drag across the whole row: a short swipe on the small time label can register as a tap.
+        let y = row.frame.midY / app.frame.height
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: y))
+            .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: y)))
+        let swipeDelete = app.buttons[language.delete].firstMatch
+        guard swipeDelete.waitForExistence(timeout: 5) else {
+            shot(language, "73-no-delete-button")
+            XCTFail("\(language.code): no Delete button after swiping the row")
+            return
+        }
+        swipeDelete.tap()
+        Thread.sleep(forTimeInterval: 1)
+        if let shotName { shot(language, shotName) }
+        let confirm = app.buttons.matching(NSPredicate(format: "label == %@", language.delete)).allElementsBoundByIndex.last
+        confirm?.tap()
+        Thread.sleep(forTimeInterval: 3)
+    }
+
+    /// Clean-up helper: deletes the newest measurement of the simulator's own anonymous user.
+    /// Only runs with `TEST_RUNNER_ACL_DELETE_NEWEST=1`.
+    @MainActor
+    func testDeleteNewestMeasurement() throws {
+        guard ProcessInfo.processInfo.environment["ACL_DELETE_NEWEST"] == "1" else {
+            throw XCTSkip("Set TEST_RUNNER_ACL_DELETE_NEWEST=1 to delete the newest measurement.")
+        }
+        let language = selected[0]
+        launch(language, ["-onboardingComplete", "YES"])
+        XCTAssertTrue(app.buttons[language.profile].waitForExistence(timeout: 30))
+        deleteNewestMeasurement(language, shotName: nil)
     }
 
     /// The date and time formats and the stored English values must not leak into other languages,
