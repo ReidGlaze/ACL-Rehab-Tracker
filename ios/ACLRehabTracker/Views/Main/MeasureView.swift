@@ -701,9 +701,8 @@ struct MeasureView: View {
                 .font(AppTypography.caption1)
                 .foregroundColor(AppColors.textTertiary)
                 .multilineTextAlignment(.center)
-                // The translations are longer and must not be cut off mid-sentence. English is
-                // laid out exactly as before.
-                .fixedSize(horizontal: false, vertical: !AppLanguage.isEnglish)
+                // Wraps onto as many lines as it needs; it must never be cut off mid-sentence.
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, AppSpacing.sm)
         }
         .padding(AppSpacing.xl)

@@ -16,14 +16,15 @@ final class LocalizationUITests: XCTestCase {
         let profile: String   // the avatar button's VoiceOver name
         let measure: String   // the Measure tab
         let consentTitle: String
+        let tabs: [String]    // Home, Measure, History, Progress
     }
 
     private static let languages = [
-        Language(code: "en", locale: "en_US", profile: "Profile", measure: "Measure", consentTitle: "AI Photo Analysis"),
-        Language(code: "es", locale: "es_MX", profile: "Perfil", measure: "Medir", consentTitle: "Análisis de fotos con IA"),
-        Language(code: "pt-BR", locale: "pt_BR", profile: "Perfil", measure: "Medir", consentTitle: "Análise de fotos com IA"),
-        Language(code: "vi", locale: "vi_VN", profile: "Hồ sơ", measure: "Đo", consentTitle: "Phân tích ảnh bằng AI"),
-        Language(code: "ru", locale: "ru_RU", profile: "Профиль", measure: "Измерение", consentTitle: "Анализ фото с помощью ИИ"),
+        Language(code: "en", locale: "en_US", profile: "Profile", measure: "Measure", consentTitle: "AI Photo Analysis", tabs: ["Home", "Measure", "History", "Progress"]),
+        Language(code: "es", locale: "es_MX", profile: "Perfil", measure: "Medir", consentTitle: "Análisis de fotos con IA", tabs: ["Inicio", "Medir", "Historial", "Progreso"]),
+        Language(code: "pt-BR", locale: "pt_BR", profile: "Perfil", measure: "Medir", consentTitle: "Análise de fotos com IA", tabs: ["Início", "Medir", "Histórico", "Progresso"]),
+        Language(code: "vi", locale: "vi_VN", profile: "Hồ sơ", measure: "Đo", consentTitle: "Phân tích ảnh bằng AI", tabs: ["Trang chủ", "Đo", "Lịch sử", "Tiến độ"]),
+        Language(code: "ru", locale: "ru_RU", profile: "Профиль", measure: "Измерение", consentTitle: "Анализ фото с помощью ИИ", tabs: ["Главная", "Измерение", "История", "Прогресс"]),
     ]
 
     private var photoDir: String? { ProcessInfo.processInfo.environment["PHOTO_DIR"] }
@@ -56,6 +57,14 @@ final class LocalizationUITests: XCTestCase {
         try? image.pngRepresentation.write(to: URL(fileURLWithPath: "\(shotsDir)/\(language.code)-\(name).png"))
     }
 
+    /// A tab by position. The iPhone has a tab bar; the iPad shows the tabs as buttons at the top.
+    @MainActor
+    private func tab(_ index: Int, _ language: Language) -> XCUIElement {
+        let bar = app.tabBars.buttons
+        if bar.count > 0 { return bar.element(boundBy: index) }
+        return app.buttons[language.tabs[index]].firstMatch
+    }
+
     private func photo(_ name: String) -> String? {
         guard let photoDir else { return nil }
         let path = "\(photoDir)/\(name)"
@@ -84,8 +93,9 @@ final class LocalizationUITests: XCTestCase {
             // Injury: two knee buttons, five injury types, then the arrow.
             XCTAssertTrue(app.buttons.element(boundBy: 7).waitForExistence(timeout: 5), "\(language.code): injury screen")
             shot(language, "03-injury")
-            // The arrow at the bottom has no name; tap where it is.
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.905)).tap()
+            // The arrow has no name: it is the lowest button on the screen.
+            let arrow = app.buttons.allElementsBoundByIndex.filter { $0.isHittable }.max { $0.frame.minY < $1.frame.minY }
+            arrow?.tap()
 
             Thread.sleep(forTimeInterval: 1.5)
             shot(language, "04-surgery-date")
@@ -96,9 +106,10 @@ final class LocalizationUITests: XCTestCase {
     func testMainScreensInEveryLanguage() {
         for language in selected {
             launch(language, ["-onboardingComplete", "YES", "-aiAnalysisConsented", "YES", "-resetMeasureMode", "YES"])
-            let tabs = app.tabBars.buttons
-            XCTAssertTrue(tabs.element(boundBy: 0).waitForExistence(timeout: 30), "\(language.code): main tabs")
-            XCTAssertTrue(tabs[language.measure].exists, "\(language.code): the Measure tab is named \(language.measure)")
+            XCTAssertTrue(app.buttons[language.tabs[0]].firstMatch.waitForExistence(timeout: 30), "\(language.code): main tabs")
+            for name in language.tabs {
+                XCTAssertTrue(app.buttons[name].firstMatch.exists, "\(language.code): a tab is named \(name)")
+            }
             Thread.sleep(forTimeInterval: 3)
             shot(language, "10-home")
 
@@ -113,7 +124,7 @@ final class LocalizationUITests: XCTestCase {
                 app.navigationBars.buttons.firstMatch.tap()
             }
 
-            tabs.element(boundBy: 1).tap()
+            tab(1, language).tap()
             XCTAssertTrue(app.buttons["measureMode.row"].waitForExistence(timeout: 10))
             Thread.sleep(forTimeInterval: 2)
             shot(language, "20-measure-standard")
@@ -136,10 +147,10 @@ final class LocalizationUITests: XCTestCase {
             app.buttons["measure.selfTimer"].tap()
             shot(language, "25-measure-whole-body")
 
-            tabs.element(boundBy: 2).tap()
+            tab(2, language).tap()
             Thread.sleep(forTimeInterval: 3)
             shot(language, "30-history")
-            tabs.element(boundBy: 3).tap()
+            tab(3, language).tap()
             Thread.sleep(forTimeInterval: 3)
             shot(language, "40-progress")
             app.swipeUp()
@@ -198,7 +209,7 @@ final class LocalizationUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["measure.instruction"].label,
                        "Step back until your whole body is in the photo, side-on. Then straighten your leg as much as possible")
         for tab in ["Home", "Measure", "History", "Progress"] {
-            XCTAssertTrue(app.tabBars.buttons[tab].exists, tab)
+            XCTAssertTrue(app.buttons[tab].firstMatch.exists, tab)
         }
     }
 }
