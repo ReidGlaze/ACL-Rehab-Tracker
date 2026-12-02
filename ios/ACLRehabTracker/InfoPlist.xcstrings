@@ -39,6 +39,12 @@
             "state": "translated",
             "value": "Ứng dụng cần quyền dùng camera để ghi nhận vị trí chân của bạn khi đo góc."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本应用需要使用相机来确定你腿部的位置，以便测量角度。"
+          }
         }
       }
     },
@@ -79,6 +85,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ứng dụng cần quyền truy cập thư viện ảnh để chọn ảnh đầu gối khi đo góc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本应用需要访问相册，以便选择膝盖照片来测量角度。"
           }
         }
       }

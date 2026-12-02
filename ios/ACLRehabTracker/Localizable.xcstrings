@@ -32,6 +32,12 @@
             "state": "translated",
             "value": "%@, beta"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，beta"
+          }
         }
       }
     },
@@ -68,6 +74,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%llds"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 秒"
           }
         }
       }
@@ -106,6 +118,12 @@
             "state": "translated",
             "value": "Ảnh chụp cận cảnh chỉ có đầu gối sẽ không dùng được ở chế độ này. Với những ảnh đó, hãy dùng Ảnh tiêu chuẩn. Dù dùng cách nào, tính năng này dùng để tự theo dõi và không phải là thiết bị y tế."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只拍膝盖的特写在这个模式下无法测量，这类照片请使用标准照片。无论用哪种方式，本功能都用于个人记录，不是医疗器械。"
+          }
         }
       }
     },
@@ -140,6 +158,12 @@
             "state": "translated",
             "value": "Ảnh chụp cận cảnh chỉ có đầu gối sẽ không dùng được. Hãy chụp sao cho thấy toàn bộ cơ thể, từ bên hông. Tính năng này dùng để tự theo dõi và không phải là thiết bị y tế."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只拍膝盖的特写无法测量。请从侧面让全身入镜。本功能用于个人记录，不是医疗器械。"
+          }
         }
       }
     },
@@ -170,6 +194,12 @@
           }
         },
         "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL + MCL"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "ACL + MCL"
@@ -208,6 +238,12 @@
             "state": "translated",
             "value": "ACL + sụn chêm"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL + 半月板"
+          }
         }
       }
     },
@@ -241,6 +277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ACL + sụn chêm + MCL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL + 半月板 + MCL"
           }
         }
       }
@@ -276,6 +318,12 @@
             "state": "translated",
             "value": "Chỉ ACL"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅 ACL"
+          }
         }
       }
     },
@@ -309,6 +357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ACL và dây chằng bên trong (MCL)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL 和内侧副韧带（MCL）"
           }
         }
       }
@@ -344,6 +398,12 @@
             "state": "translated",
             "value": "Tái tạo ACL kèm khâu sụn chêm"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL 重建并修复半月板"
+          }
         }
       }
     },
@@ -377,6 +437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phục hồi ACL, sụn chêm và MCL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL、半月板和 MCL 修复"
           }
         }
       }
@@ -412,6 +478,12 @@
             "state": "translated",
             "value": "Phân tích góc đầu gối bằng AI"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 膝盖角度分析"
+          }
         }
       }
     },
@@ -445,6 +517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phân tích ảnh bằng AI"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 照片分析"
           }
         }
       }
@@ -480,6 +558,12 @@
             "state": "translated",
             "value": "AI kiểm tra ảnh"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 检查照片"
+          }
         }
       }
     },
@@ -513,6 +597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dịch vụ AI tạm thời không khả dụng. Vui lòng thử lại sau."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 服务暂时不可用。请稍后再试。"
           }
         }
       }
@@ -548,6 +638,12 @@
             "state": "translated",
             "value": "Về chấn thương\ncủa bạn"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于你的\n伤情"
+          }
         }
       }
     },
@@ -581,6 +677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tất cả"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部"
           }
         }
       }
@@ -616,6 +718,12 @@
             "state": "translated",
             "value": "Sắp xong..."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "马上就好..."
+          }
         }
       }
     },
@@ -649,6 +757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã xảy ra lỗi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发生错误"
           }
         }
       }
@@ -684,6 +798,12 @@
             "state": "translated",
             "value": "Phân tích mất quá nhiều thời gian. Vui lòng thử lại với ảnh rõ hơn."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分析用时过长。请换一张更清晰的照片再试。"
+          }
         }
       }
     },
@@ -717,6 +837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phân tích sử dụng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用情况分析"
           }
         }
       }
@@ -752,6 +878,12 @@
             "state": "translated",
             "value": "Đang phân tích ảnh của bạn..."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在分析你的照片..."
+          }
         }
       }
     },
@@ -785,6 +917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mắt cá chân"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "踝"
           }
         }
       }
@@ -820,6 +958,12 @@
             "state": "translated",
             "value": "Điểm mắt cá chân"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "脚踝的点"
+          }
         }
       }
     },
@@ -853,6 +997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tái tạo dây chằng chéo trước (ACL)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前交叉韧带（ACL）重建"
           }
         }
       }
@@ -888,6 +1038,12 @@
             "state": "translated",
             "value": "Lỗi xác thực. Vui lòng khởi động lại ứng dụng rồi thử lại."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "身份验证出错。请重新打开应用后再试。"
+          }
         }
       }
     },
@@ -921,6 +1077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trước khi đo góc đầu gối, vui lòng xem cách ảnh của bạn được xử lý."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在测量膝盖角度之前，请先了解你的照片会如何被处理。"
           }
         }
       }
@@ -956,6 +1118,12 @@
             "state": "translated",
             "value": "Gập đầu gối hết mức có thể và chụp từ bên hông"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把膝盖尽量弯曲，从侧面拍摄"
+          }
         }
       }
     },
@@ -989,6 +1157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tốt nhất"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最佳"
           }
         }
       }
@@ -1024,6 +1198,12 @@
             "state": "translated",
             "value": "Cả hai cách đều lưu vào cùng một lịch sử. Bạn có thể đổi bất cứ lúc nào."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两种方式的结果都保存在同一份历史记录里。你可以随时切换。"
+          }
         }
       }
     },
@@ -1057,6 +1237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xem trước camera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机预览"
           }
         }
       }
@@ -1092,6 +1278,12 @@
             "state": "translated",
             "value": "Chưa được cấp quyền dùng camera"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未获得使用相机的权限"
+          }
         }
       }
     },
@@ -1125,6 +1317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không có camera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机不可用"
           }
         }
       }
@@ -1160,6 +1358,12 @@
             "state": "translated",
             "value": "Camera chưa sẵn sàng"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机尚未就绪"
+          }
         }
       }
     },
@@ -1193,6 +1397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hủy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
@@ -1228,6 +1438,12 @@
             "state": "translated",
             "value": "Hủy hẹn giờ"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消定时器"
+          }
         }
       }
     },
@@ -1261,6 +1477,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đổi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改"
           }
         }
       }
@@ -1296,6 +1518,12 @@
             "state": "translated",
             "value": "Chuyển giữa tắt, 5 và 10 giây"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在关闭、5 秒和 10 秒之间切换"
+          }
         }
       }
     },
@@ -1329,6 +1557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đang kiểm tra ảnh..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查照片..."
           }
         }
       }
@@ -1364,6 +1598,12 @@
             "state": "translated",
             "value": "Đóng"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
         }
       }
     },
@@ -1397,6 +1637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liên hệ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "联系我们"
           }
         }
       }
@@ -1432,6 +1678,12 @@
             "state": "translated",
             "value": "Không thể phân tích ảnh. Vui lòng kiểm tra kết nối rồi thử lại."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法分析这张照片。请检查网络连接后再试。"
+          }
         }
       }
     },
@@ -1465,6 +1717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không thể phân tích ảnh. Vui lòng thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法分析这张照片。请再试一次。"
           }
         }
       }
@@ -1500,6 +1758,12 @@
             "state": "translated",
             "value": "Không đọc được phản hồi từ máy chủ"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取服务器的响应"
+          }
         }
       }
     },
@@ -1533,6 +1797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không đo được ảnh này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法测量这张照片"
           }
         }
       }
@@ -1568,6 +1838,12 @@
             "state": "translated",
             "value": "Không xác định được bên nào đang hướng về camera. Hãy kiểm tra xem các chấm có nằm trên chân trái không."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法判断哪一侧朝向相机。请确认这些点在你的左腿上。"
+          }
         }
       }
     },
@@ -1601,6 +1877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không xác định được bên nào đang hướng về camera. Hãy kiểm tra xem các chấm có nằm trên chân phải không."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法判断哪一侧朝向相机。请确认这些点在你的右腿上。"
           }
         }
       }
@@ -1636,6 +1918,12 @@
             "state": "translated",
             "value": "Đồng ý về dữ liệu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据使用同意"
+          }
         }
       }
     },
@@ -1669,6 +1957,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xóa dữ liệu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除数据"
           }
         }
       }
@@ -1704,6 +1998,12 @@
             "state": "translated",
             "value": "Ngày"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天"
+          }
         }
       }
     },
@@ -1737,6 +2037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ngày"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天"
           }
         }
       }
@@ -1772,6 +2078,12 @@
             "state": "translated",
             "value": "Mặc định"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认"
+          }
         }
       }
     },
@@ -1805,6 +2117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xóa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除"
           }
         }
       }
@@ -1840,6 +2158,12 @@
             "state": "translated",
             "value": "Xóa tài khoản"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除账号"
+          }
         }
       }
     },
@@ -1873,6 +2197,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xóa tài khoản?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要删除账号吗？"
           }
         }
       }
@@ -1908,6 +2238,12 @@
             "state": "translated",
             "value": "Xóa lần đo"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除测量记录"
+          }
         }
       }
     },
@@ -1941,6 +2277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xong"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         }
       }
@@ -1976,6 +2318,12 @@
             "state": "translated",
             "value": "Kéo để điều chỉnh"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖动以调整"
+          }
         }
       }
     },
@@ -2009,6 +2357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "DUỖI"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伸直"
           }
         }
       }
@@ -2044,6 +2398,12 @@
             "state": "translated",
             "value": "Lỗi"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出错了"
+          }
         }
       }
     },
@@ -2077,6 +2437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duỗi gối"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伸直"
           }
         }
       }
@@ -2112,6 +2478,12 @@
             "state": "translated",
             "value": "Duỗi gối theo thời gian"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伸直角度变化"
+          }
         }
       }
     },
@@ -2145,6 +2517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kết quả duỗi gối"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伸直测量结果"
           }
         }
       }
@@ -2180,6 +2558,12 @@
             "state": "translated",
             "value": "GẬP"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屈曲"
+          }
         }
       }
     },
@@ -2213,6 +2597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không chụp được ảnh. Vui lòng thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法拍照。请再试一次。"
           }
         }
       }
@@ -2248,6 +2638,12 @@
             "state": "translated",
             "value": "Không chụp được ảnh: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法拍照：%@"
+          }
         }
       }
     },
@@ -2281,6 +2677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không chuyển đổi được hình ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法转换图片"
           }
         }
       }
@@ -2316,6 +2718,12 @@
             "state": "translated",
             "value": "Không chuyển được hình ảnh sang JPEG"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法将图片转换为 JPEG"
+          }
         }
       }
     },
@@ -2349,6 +2757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không xóa được tài khoản. Vui lòng thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法删除账号。请再试一次。"
           }
         }
       }
@@ -2384,6 +2798,12 @@
             "state": "translated",
             "value": "Không xóa được lần đo."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法删除这条测量记录。"
+          }
         }
       }
     },
@@ -2417,6 +2837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không tải được dữ liệu. Kéo xuống để thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载数据。下拉刷新再试一次。"
           }
         }
       }
@@ -2452,6 +2878,12 @@
             "state": "translated",
             "value": "Không tải được lịch sử."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载历史记录。"
+          }
         }
       }
     },
@@ -2485,6 +2917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không tải được hình ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载图片"
           }
         }
       }
@@ -2520,6 +2958,12 @@
             "state": "translated",
             "value": "Không tải được ảnh"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载照片"
+          }
         }
       }
     },
@@ -2553,6 +2997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không tải được hồ sơ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载个人资料。"
           }
         }
       }
@@ -2588,6 +3038,12 @@
             "state": "translated",
             "value": "Không tải được dữ liệu tiến độ."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载进度数据。"
+          }
         }
       }
     },
@@ -2621,6 +3077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không xử lý được ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法处理照片"
           }
         }
       }
@@ -2656,6 +3118,12 @@
             "state": "translated",
             "value": "Không lưu được lần đo. Vui lòng thử lại."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存测量结果。请再试一次。"
+          }
         }
       }
     },
@@ -2689,6 +3157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không lưu được ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存照片"
           }
         }
       }
@@ -2724,6 +3198,12 @@
             "state": "translated",
             "value": "Không lưu được hồ sơ. Vui lòng thử lại."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存个人资料。请再试一次。"
+          }
         }
       }
     },
@@ -2757,6 +3237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không thiết lập được camera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法设置相机"
           }
         }
       }
@@ -2792,6 +3278,12 @@
             "state": "translated",
             "value": "Đang tìm hông, đầu gối và mắt cá chân..."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在寻找你的髋、膝、踝..."
+          }
         }
       }
     },
@@ -2825,6 +3317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trước tiên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先从这里开始"
           }
         }
       }
@@ -2860,6 +3358,12 @@
             "state": "translated",
             "value": "Gập gối"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屈曲"
+          }
         }
       }
     },
@@ -2893,6 +3397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gập gối theo thời gian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屈曲角度变化"
           }
         }
       }
@@ -2928,6 +3438,12 @@
             "state": "translated",
             "value": "Kết quả gập gối"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屈曲测量结果"
+          }
         }
       }
     },
@@ -2961,6 +3477,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chỉ dùng để tự theo dõi. Không dùng để chẩn đoán y khoa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅用于个人记录，不用于医疗诊断。"
           }
         }
       }
@@ -2996,6 +3518,12 @@
             "state": "translated",
             "value": "Duỗi hoàn toàn"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完全伸直"
+          }
         }
       }
     },
@@ -3029,6 +3557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gập hoàn toàn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完全屈曲"
           }
         }
       }
@@ -3064,6 +3598,12 @@
             "state": "translated",
             "value": "Bắt đầu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始使用"
+          }
         }
       }
     },
@@ -3097,6 +3637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vào tư thế. Chạm vào nút để hủy."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请摆好姿势。轻点按钮可取消。"
           }
         }
       }
@@ -3132,6 +3678,12 @@
             "state": "translated",
             "value": "Chụp sao cho thấy toàn bộ cơ thể. Điện thoại tìm hông, đầu gối và mắt cá chân của bạn rồi đo góc giữa chúng."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让全身入镜。手机会找到你的髋、膝、踝，并测量它们之间的角度。"
+          }
         }
       }
     },
@@ -3165,6 +3717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mục tiêu: %lld°"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标：%lld°"
           }
         }
       }
@@ -3200,6 +3758,12 @@
             "state": "translated",
             "value": "Đã hiểu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "知道了"
+          }
         }
       }
     },
@@ -3233,6 +3797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CHẾ ĐỘ TOÀN THÂN HOẠT ĐỘNG THẾ NÀO"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全身模式如何工作"
           }
         }
       }
@@ -3268,6 +3838,12 @@
             "state": "translated",
             "value": "Chào %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你好，%@"
+          }
         }
       }
     },
@@ -3301,6 +3877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hông"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "髋"
           }
         }
       }
@@ -3336,6 +3918,12 @@
             "state": "translated",
             "value": "Điểm hông"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "髋部的点"
+          }
         }
       }
     },
@@ -3369,6 +3957,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lịch sử"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "历史"
           }
         }
       }
@@ -3404,6 +3998,12 @@
             "state": "translated",
             "value": "Trang chủ"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首页"
+          }
         }
       }
     },
@@ -3437,6 +4037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dữ liệu được lưu trữ thế nào"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据如何存储"
           }
         }
       }
@@ -3472,6 +4078,12 @@
             "state": "translated",
             "value": "Bạn muốn đo bằng cách nào?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你想用哪种方式测量？"
+          }
         }
       }
     },
@@ -3505,6 +4117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cách hoạt động"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作原理"
           }
         }
       }
@@ -3540,6 +4158,12 @@
             "state": "translated",
             "value": "Ảnh được xử lý thế nào"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如何处理"
+          }
         }
       }
     },
@@ -3573,6 +4197,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cách đo hoạt động thế nào"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量如何进行"
           }
         }
       }
@@ -3608,6 +4238,12 @@
             "state": "translated",
             "value": "Cách tạo dáng"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍摄姿势"
+          }
         }
       }
     },
@@ -3641,6 +4277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tôi đồng ý"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我同意"
           }
         }
       }
@@ -3676,6 +4318,12 @@
             "state": "translated",
             "value": "Nếu bạn có câu hỏi về chính sách này, hãy liên hệ với chúng tôi qua support@twintipsolutions.com."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果你对本政策有任何疑问，请通过 support@twintipsolutions.com 联系我们。"
+          }
         }
       }
     },
@@ -3709,6 +4357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đầu gối bị chấn thương"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受伤的膝盖"
           }
         }
       }
@@ -3744,6 +4398,12 @@
             "state": "translated",
             "value": "Loại chấn thương"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受伤类型"
+          }
         }
       }
     },
@@ -3777,6 +4437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "URL lưu trữ không hợp lệ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储地址无效"
           }
         }
       }
@@ -3812,6 +4478,12 @@
             "state": "translated",
             "value": "Điện thoại đánh dấu hông, đầu gối và mắt cá chân của bạn rồi đo góc giữa các đường nối. Bạn sẽ thấy các đường trên ảnh và có thể kéo chấm nếu bị lệch. Dùng hai ngón tay để phóng to ảnh."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它会标出你的髋、膝、踝，并测量连线之间的角度。照片上会显示这些连线；如果某个点不准，可以拖动调整。双指张开可放大照片。"
+          }
         }
       }
     },
@@ -3845,6 +4517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI chỉ xác định xem ảnh có dùng được không, ví dụ chân bạn không bị cắt mất. Nếu không, AI sẽ cho bạn biết cần thay đổi gì."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它只判断照片能不能用，例如你的腿有没有被裁掉。如果不能用，它会告诉你需要调整什么。"
           }
         }
       }
@@ -3880,6 +4558,12 @@
             "state": "translated",
             "value": "Đầu gối"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "膝"
+          }
         }
       }
     },
@@ -3913,6 +4597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Điểm đầu gối"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "膝盖的点"
           }
         }
       }
@@ -3948,6 +4638,12 @@
             "state": "translated",
             "value": "Cập nhật lần cuối: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次更新：%@"
+          }
         }
       }
     },
@@ -3981,6 +4677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cập nhật lần cuối: ngày 3 tháng 11 năm 2026"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次更新：2026年11月3日"
           }
         }
       }
@@ -4016,6 +4718,12 @@
             "state": "translated",
             "value": "Mới nhất"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近"
+          }
         }
       }
     },
@@ -4049,6 +4757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Các lần đo gần nhất"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近的测量"
           }
         }
       }
@@ -4084,6 +4798,12 @@
             "state": "translated",
             "value": "Trái"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左膝"
+          }
         }
       }
     },
@@ -4117,6 +4837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hãy chụp lại nhé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们重拍一张吧"
           }
         }
       }
@@ -4152,6 +4878,12 @@
             "state": "translated",
             "value": "Nằm ngửa và trượt gót chân về phía mình để gập đầu gối hết mức có thể."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仰卧，把脚跟滑向身体，让膝盖弯到最大限度。"
+          }
         }
       }
     },
@@ -4185,6 +4917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nằm ngửa và duỗi thẳng đầu gối hết mức có thể."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仰卧，把膝盖伸直到最大限度。"
           }
         }
       }
@@ -4220,6 +4958,12 @@
             "state": "translated",
             "value": "GÓC ĐO ĐƯỢC"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测得的角度"
+          }
         }
       }
     },
@@ -4253,6 +4997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量"
           }
         }
       }
@@ -4288,6 +5038,12 @@
             "state": "translated",
             "value": "Đo ngay"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即测量"
+          }
         }
       }
     },
@@ -4321,6 +5077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đo bằng Ảnh tiêu chuẩn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "改用标准照片测量"
           }
         }
       }
@@ -4356,6 +5118,12 @@
             "state": "translated",
             "value": "Đo độ duỗi và gập của đầu gối"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量膝关节的伸直和屈曲"
+          }
         }
       }
     },
@@ -4389,6 +5157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Được đo trên điện thoại của bạn dựa vào các chấm trên ảnh. Kéo chấm nếu nó bị lệch. Dùng hai ngón tay để phóng to ảnh."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由手机根据照片上的点测得。如果某个点不准，可以拖动调整。双指张开可放大照片。"
           }
         }
       }
@@ -4424,6 +5198,12 @@
             "state": "translated",
             "value": "Đã lưu lần đo!"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量结果已保存！"
+          }
         }
       }
     },
@@ -4457,6 +5237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cách đo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量方式"
           }
         }
       }
@@ -4492,6 +5278,12 @@
             "state": "translated",
             "value": "Cách đo: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量方式：%@"
+          }
         }
       }
     },
@@ -4525,6 +5317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đang đo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在测量这一项"
           }
         }
       }
@@ -4560,6 +5358,12 @@
             "state": "translated",
             "value": "Đang đo góc đầu gối của bạn..."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在测量膝盖角度..."
+          }
         }
       }
     },
@@ -4593,6 +5397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cách đo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "方式"
           }
         }
       }
@@ -4628,6 +5438,12 @@
             "state": "translated",
             "value": "Tên"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名字"
+          }
         }
       }
     },
@@ -4661,6 +5477,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không có camera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可用的相机"
           }
         }
       }
@@ -4696,6 +5518,12 @@
             "state": "translated",
             "value": "Chưa có dữ liệu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无数据"
+          }
         }
       }
     },
@@ -4729,6 +5557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chưa có dữ liệu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有数据"
           }
         }
       }
@@ -4764,6 +5598,12 @@
             "state": "translated",
             "value": "Chưa có lần đo nào"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有测量记录"
+          }
         }
       }
     },
@@ -4797,6 +5637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Máy chủ không phản hồi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器没有响应"
           }
         }
       }
@@ -4832,6 +5678,12 @@
             "state": "translated",
             "value": "Chưa phóng to"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未放大"
+          }
         }
       }
     },
@@ -4865,6 +5717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
           }
         }
       }
@@ -4900,6 +5758,12 @@
             "state": "translated",
             "value": "Tắt"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关"
+          }
         }
       }
     },
@@ -4933,6 +5797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mở phần chọn cách đo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开测量方式选择"
           }
         }
       }
@@ -4968,6 +5838,12 @@
             "state": "translated",
             "value": "Khác"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他"
+          }
         }
       }
     },
@@ -5001,6 +5877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thủ thuật khác ở đầu gối"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他膝关节手术"
           }
         }
       }
@@ -5036,6 +5918,12 @@
             "state": "translated",
             "value": "Dựng điện thoại ngang tầm đầu gối"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机立在膝盖的高度"
+          }
         }
       }
     },
@@ -5069,6 +5957,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xem trước ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片预览"
           }
         }
       }
@@ -5104,6 +5998,12 @@
             "state": "translated",
             "value": "Ảnh có đánh dấu hông, đầu gối và mắt cá chân"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标出了髋、膝、踝的照片"
+          }
         }
       }
     },
@@ -5137,6 +6037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ảnh được gửi qua một Google Cloud Function bảo mật đến mô hình AI chạy trên Google Cloud Vertex AI (chẳng hạn Claude của Anthropic hoặc Gemini của Google). Mô hình cụ thể có thể thay đổi khi chúng tôi cải thiện độ chính xác."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片会通过安全的 Google Cloud Function 发送到托管在 Google Cloud Vertex AI 上的 AI 模型（例如 Anthropic 的 Claude 或 Google 的 Gemini）。随着我们提高准确度，具体使用的模型可能会变化。"
           }
         }
       }
@@ -5172,6 +6078,12 @@
             "state": "translated",
             "value": "Chọn từ thư viện ảnh"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从相册选择"
+          }
         }
       }
     },
@@ -5205,6 +6117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dùng hai ngón tay để thu phóng, kéo để di chuyển, chạm hai lần để phóng to hoặc thu nhỏ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双指捏合或张开可缩放，拖动可移动，轻点两下可放大或缩小"
           }
         }
       }
@@ -5240,6 +6158,12 @@
             "state": "translated",
             "value": "Đặt chân vào khung hình"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让腿进入画面"
+          }
         }
       }
     },
@@ -5273,6 +6197,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đặt chân của bạn vào khung hình"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让你的腿进入画面"
           }
         }
       }
@@ -5308,6 +6238,12 @@
             "state": "translated",
             "value": "Hồi phục sau phẫu thuật"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "术后康复"
+          }
         }
       }
     },
@@ -5341,6 +6277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chính sách quyền riêng tư"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私政策"
           }
         }
       }
@@ -5376,6 +6318,12 @@
             "state": "translated",
             "value": "Hồ sơ"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人资料"
+          }
         }
       }
     },
@@ -5409,6 +6357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tiến độ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度"
           }
         }
       }
@@ -5444,6 +6398,12 @@
             "state": "translated",
             "value": "Tiến độ theo thời gian"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度变化"
+          }
         }
       }
     },
@@ -5477,6 +6437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dựng điện thoại lên hoặc nhờ người khác chụp. Ảnh cần thấy bạn từ đầu đến chân, camera hướng vào mặt bên của chân."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把手机立好，或者请别人帮你拍。照片里要从头到脚拍到你，相机对着腿的侧面。"
           }
         }
       }
@@ -5512,6 +6478,12 @@
             "state": "translated",
             "value": "Đặt lại thu phóng"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还原缩放"
+          }
         }
       }
     },
@@ -5545,6 +6517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chụp lại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重拍"
           }
         }
       }
@@ -5580,6 +6558,12 @@
             "state": "translated",
             "value": "Phải"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右膝"
+          }
         }
       }
     },
@@ -5613,6 +6597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lưu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
           }
         }
       }
@@ -5648,6 +6638,12 @@
             "state": "translated",
             "value": "Lưu thay đổi"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存更改"
+          }
         }
       }
     },
@@ -5681,6 +6677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hẹn giờ %lld giây"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定时器 %lld 秒"
           }
         }
       }
@@ -5716,6 +6718,12 @@
             "state": "translated",
             "value": "Hẹn giờ đang tắt"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定时器已关闭"
+          }
         }
       }
     },
@@ -5749,6 +6757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cho biết cách đo hoạt động"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示测量如何进行"
           }
         }
       }
@@ -5784,6 +6798,12 @@
             "state": "translated",
             "value": "Quay ngang người với camera"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "侧身对着相机"
+          }
         }
       }
     },
@@ -5817,6 +6837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ngồi hoặc đứng cũng được, miễn là camera thấy bạn từ bên hông."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "坐着或站着也可以，只要相机从侧面拍到你。"
           }
         }
       }
@@ -5852,6 +6878,12 @@
             "state": "translated",
             "value": "Ảnh tiêu chuẩn"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标准照片"
+          }
         }
       }
     },
@@ -5885,6 +6917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bắt đầu theo dõi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始记录"
           }
         }
       }
@@ -5920,6 +6958,12 @@
             "state": "translated",
             "value": "Đang mở camera..."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在启动相机..."
+          }
         }
       }
     },
@@ -5953,6 +6997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lùi ra xa cho đến khi toàn bộ cơ thể nằm trong ảnh, quay ngang người. Sau đó gập đầu gối hết mức có thể"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退后到全身从侧面入镜，然后把膝盖尽量弯曲"
           }
         }
       }
@@ -5988,6 +7038,12 @@
             "state": "translated",
             "value": "Lùi ra xa cho đến khi toàn bộ cơ thể nằm trong ảnh, quay ngang người. Sau đó duỗi thẳng chân hết mức có thể"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退后到全身从侧面入镜，然后把腿尽量伸直"
+          }
         }
       }
     },
@@ -6021,6 +7077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duỗi thẳng chân hết mức có thể và chụp từ bên hông"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把腿尽量伸直，从侧面拍摄"
           }
         }
       }
@@ -6056,6 +7118,12 @@
             "state": "translated",
             "value": "Ngày phẫu thuật"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手术日期"
+          }
         }
       }
     },
@@ -6089,6 +7157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ngày phẫu thuật"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手术当天"
           }
         }
       }
@@ -6124,6 +7198,12 @@
             "state": "translated",
             "value": "Phẫu thuật sau"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距离手术还有"
+          }
         }
       }
     },
@@ -6157,6 +7237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đổi camera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换相机"
           }
         }
       }
@@ -6192,6 +7278,12 @@
             "state": "translated",
             "value": "Chụp ảnh đầu gối của bạn từ bên hông. AI ước tính góc. Mất khoảng 15 giây."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从侧面拍一张膝盖的照片，由 AI 估算角度。大约需要 15 秒。"
+          }
         }
       }
     },
@@ -6225,6 +7317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hãy đo để xem tiến độ của bạn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行测量后即可查看进度"
           }
         }
       }
@@ -6260,6 +7358,12 @@
             "state": "translated",
             "value": "Hãy đo để theo dõi tiến độ của bạn"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行测量后即可跟踪进度"
+          }
         }
       }
     },
@@ -6293,6 +7397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chụp ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍照"
           }
         }
       }
@@ -6328,6 +7438,12 @@
             "state": "translated",
             "value": "Hãy đo lần đầu tiên để xem kết quả tại đây"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成第一次测量后，会显示在这里"
+          }
         }
       }
     },
@@ -6361,6 +7477,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không thể đo góc đầu gối trong ảnh này. Hãy thử ảnh khác chụp từ bên hông, thấy rõ toàn bộ chân."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法在这张照片中测量膝盖角度。请换一张从侧面拍摄、能看到整条腿的照片。"
           }
         }
       }
@@ -6396,6 +7518,12 @@
             "state": "translated",
             "value": "Chân bạn đang đo gần camera nhất"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要测量的那条腿靠近相机"
+          }
         }
       }
     },
@@ -6429,6 +7557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ảnh được phân tích theo thời gian thực và mô hình AI không lưu trữ hay giữ lại ảnh sau khi xử lý."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片会被实时分析，处理完成后 AI 模型不会存储或保留它。"
           }
         }
       }
@@ -6464,6 +7598,12 @@
             "state": "translated",
             "value": "Bên thứ ba xử lý dữ liệu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第三方数据处理"
+          }
         }
       }
     },
@@ -6497,6 +7637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thông tin này giúp chúng tôi tính bạn đang ở tuần hồi phục thứ mấy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这有助于我们计算你处于康复的第几周"
           }
         }
       }
@@ -6532,6 +7678,12 @@
             "state": "translated",
             "value": "Thông tin này giúp chúng tôi xác định đúng đầu gối trong ảnh"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这有助于我们在照片中找到正确的膝盖"
+          }
         }
       }
     },
@@ -6565,6 +7717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cách đo này không dùng được ở khu vực của bạn. Hãy dùng Chế độ toàn thân."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你所在的地区无法使用这种测量方式。请改用全身模式。"
           }
         }
       }
@@ -6600,6 +7758,12 @@
             "state": "translated",
             "value": "Ảnh này có thể không cho kết quả góc đáng tin cậy."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这张照片可能无法得出可靠的角度。"
+          }
         }
       }
     },
@@ -6633,6 +7797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tài khoản thử nghiệm này chưa được kích hoạt. Hãy gửi UID người thử nghiệm cho nhà phát triển của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个测试账号尚未启用。请把测试者 UID 发给开发者。"
           }
         }
       }
@@ -6668,6 +7838,12 @@
             "state": "translated",
             "value": "Thường mất vài giây"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常需要几秒钟"
+          }
         }
       }
     },
@@ -6701,6 +7877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thường mất khoảng 15 giây"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常需要大约 15 秒"
           }
         }
       }
@@ -6736,6 +7918,12 @@
             "state": "translated",
             "value": "Thao tác này sẽ xóa vĩnh viễn lần đo này và ảnh kèm theo. Không thể hoàn tác."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这将永久删除这条测量记录及其照片。此操作无法撤销。"
+          }
         }
       }
     },
@@ -6769,6 +7957,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thao tác này sẽ xóa vĩnh viễn tài khoản và toàn bộ dữ liệu của bạn. Không thể hoàn tác."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这将永久删除你的账号和所有数据。此操作无法撤销。"
           }
         }
       }
@@ -6804,6 +7998,12 @@
             "state": "translated",
             "value": "Hôm nay"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天"
+          }
         }
       }
     },
@@ -6837,6 +8037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã phân tích quá nhiều ảnh trong thời gian ngắn. Vui lòng đợi một lát rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "短时间内分析的照片太多。请稍等片刻再试。"
           }
         }
       }
@@ -6872,6 +8078,12 @@
             "state": "translated",
             "value": "Tổng số lần đo"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量总次数"
+          }
         }
       }
     },
@@ -6905,6 +8117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Theo dõi tiến độ theo từng tuần"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按周查看进步"
           }
         }
       }
@@ -6940,6 +8158,12 @@
             "state": "translated",
             "value": "Theo dõi tiến độ hồi phục đầu gối của bạn bằng các lần đo góc chính xác"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过精确的角度测量，记录膝盖的康复进度"
+          }
         }
       }
     },
@@ -6973,6 +8197,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loại chấn thương"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受伤类型"
           }
         }
       }
@@ -7008,6 +8238,12 @@
             "state": "translated",
             "value": "Không thể kết nối. Vui lòng kiểm tra kết nối internet rồi thử lại."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接。请检查网络连接后重试。"
+          }
         }
       }
     },
@@ -7041,6 +8277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hãy dùng thư viện ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请改用相册"
           }
         }
       }
@@ -7076,6 +8318,12 @@
             "state": "translated",
             "value": "Vẫn dùng ảnh này"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仍然使用这张照片"
+          }
         }
       }
     },
@@ -7109,6 +8357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phiên bản %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@"
           }
         }
       }
@@ -7144,6 +8398,12 @@
             "state": "translated",
             "value": "Xem toàn bộ chính sách quyền riêng tư"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看完整的隐私政策"
+          }
         }
       }
     },
@@ -7177,6 +8437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lưu ảnh làm bằng chứng trực quan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存照片，进步看得见"
           }
         }
       }
@@ -7212,6 +8478,12 @@
             "state": "translated",
             "value": "Tuần"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "周数"
+          }
         }
       }
     },
@@ -7245,6 +8517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tuần %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 周"
           }
         }
       }
@@ -7280,6 +8558,12 @@
             "state": "translated",
             "value": "Chúng tôi thu thập dữ liệu gì"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们收集哪些数据"
+          }
         }
       }
     },
@@ -7313,6 +8597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Những gì được gửi đi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会发送什么"
           }
         }
       }
@@ -7348,6 +8638,12 @@
             "state": "translated",
             "value": "Bạn phẫu thuật\nkhi nào?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你是哪天\n做的手术？"
+          }
         }
       }
     },
@@ -7381,6 +8677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bạn bị chấn thương đầu gối nào?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "哪一侧膝盖受伤了？"
           }
         }
       }
@@ -7416,6 +8718,12 @@
             "state": "translated",
             "value": "Ai xử lý ảnh"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由谁处理"
+          }
         }
       }
     },
@@ -7449,6 +8757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toàn thân trong khung hình, từ đầu đến chân"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全身入镜，从头到脚"
           }
         }
       }
@@ -7484,6 +8798,12 @@
             "state": "translated",
             "value": "Toàn thân, quay ngang người"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全身入镜，从侧面拍"
+          }
         }
       }
     },
@@ -7517,6 +8837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chế độ toàn thân"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全身模式"
           }
         }
       }
@@ -7552,6 +8878,12 @@
             "state": "translated",
             "value": "Chế độ toàn thân cần ảnh chụp toàn bộ cơ thể bạn, từ đầu đến chân, chụp từ bên hông."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全身模式需要照片里从头到脚拍到整个身体，并且是从侧面拍摄。"
+          }
         }
       }
     },
@@ -7585,6 +8917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tuần %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 周"
           }
         }
       }
@@ -7620,6 +8958,12 @@
             "state": "translated",
             "value": "Bạn hiện đang ở"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你目前处于"
+          }
         }
       }
     },
@@ -7653,6 +8997,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ảnh đầu gối của bạn được gửi đi để AI phân tích góc. Bên bị chấn thương (trái/phải) và loại chấn thương cũng được gửi kèm để tăng độ chính xác."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的膝盖照片会被发送，用于 AI 角度分析。为了提高准确度，受伤的一侧（左/右）和受伤类型也会一并发送。"
           }
         }
       }
@@ -7688,6 +9038,12 @@
             "state": "translated",
             "value": "Chân trái của bạn gần camera nhất"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左腿靠近相机"
+          }
         }
       }
     },
@@ -7721,6 +9077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bên trái của bạn đang hướng về camera, nhưng hồ sơ ghi là đầu gối phải. Hãy kiểm tra xem các chấm có nằm trên chân phải không, hoặc chụp lại với chân phải gần camera nhất."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的左侧朝向相机，但个人资料里填的是右膝。请确认这些点在你的右腿上，或者让右腿靠近相机后重拍。"
           }
         }
       }
@@ -7756,6 +9118,12 @@
             "state": "translated",
             "value": "Tên của bạn"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的名字"
+          }
         }
       }
     },
@@ -7789,6 +9157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Điện thoại không tìm thấy hông, đầu gối và mắt cá chân của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机没能找到你的髋、膝、踝。"
           }
         }
       }
@@ -7824,6 +9198,12 @@
             "state": "translated",
             "value": "Điện thoại của bạn đo góc"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机测量角度"
+          }
         }
       }
     },
@@ -7857,6 +9237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Điện thoại không chắc chắn về ảnh này. Hãy kiểm tra các chấm và kéo những chấm bị lệch."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机对这张照片不太有把握。请检查这些点，并拖动不准的点。"
           }
         }
       }
@@ -7892,6 +9278,12 @@
             "state": "translated",
             "value": "Chân phải của bạn gần camera nhất"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右腿靠近相机"
+          }
         }
       }
     },
@@ -7926,6 +9318,12 @@
             "state": "translated",
             "value": "Bên phải của bạn đang hướng về camera, nhưng hồ sơ ghi là đầu gối trái. Hãy kiểm tra xem các chấm có nằm trên chân trái không, hoặc chụp lại với chân trái gần camera nhất."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的右侧朝向相机，但个人资料里填的是左膝。请确认这些点在你的左腿上，或者让左腿靠近相机后重拍。"
+          }
         }
       }
     },
@@ -7959,6 +9357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã phóng to %@ lần"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已放大 %@ 倍"
           }
         }
       }
@@ -8002,6 +9406,12 @@
             "state": "translated",
             "value": "Ngày"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天"
+          }
         }
       }
     },
@@ -8044,6 +9454,12 @@
             "state": "translated",
             "value": "Chế độ toàn thân"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全身模式"
+          }
         }
       }
     },
@@ -8077,6 +9493,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "của quá trình hồi phục"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "的康复阶段"
           }
         }
       }
@@ -8119,6 +9541,12 @@
             "state": "translated",
             "value": "Khi bạn gửi ảnh để đo góc, các dữ liệu sau được gửi qua một Google Cloud Function bảo mật đến mô hình AI chạy trên Google Cloud Vertex AI (chẳng hạn Claude của Anthropic hoặc Gemini của Google):\n\n• Ảnh đầu gối của bạn (dữ liệu hình ảnh)\n• Bên đầu gối bị chấn thương (trái hoặc phải)\n• Loại chấn thương của bạn (ví dụ: tái tạo dây chằng chéo trước (ACL))\n\nDữ liệu này chỉ được dùng để ước tính góc đầu gối của bạn. Mô hình AI cụ thể có thể thay đổi khi chúng tôi cải thiện độ chính xác, nhưng việc xử lý luôn diễn ra trên Google Cloud Vertex AI. Ảnh được phân tích theo thời gian thực và mô hình AI không lưu trữ hay giữ lại ảnh sau khi xử lý. Google xử lý dữ liệu này theo các điều khoản xử lý dữ liệu Cloud của họ."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你提交照片进行角度测量时，以下数据会通过安全的 Google Cloud Function 发送到托管在 Google Cloud Vertex AI 上的 AI 模型（例如 Anthropic 的 Claude 或 Google 的 Gemini）：\n\n• 你的膝盖照片（图像数据）\n• 受伤膝盖的一侧（左或右）\n• 你的受伤类型（例如 ACL 重建）\n\n这些数据仅用于估算你的膝盖角度。随着我们提高准确度，具体使用的 AI 模型可能会变化，但处理始终在 Google Cloud Vertex AI 上进行。照片会被实时分析，处理完成后 AI 模型不会存储或保留它。Google 依据其 Cloud 数据处理条款处理这些数据。"
+          }
         }
       }
     },
@@ -8159,6 +9587,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chúng tôi dùng Google Analytics cho Firebase để hiểu cách ứng dụng được sử dụng, chẳng hạn số lần mở ứng dụng, các màn hình đã xem và các lần đo có thành công hay không. Dữ liệu sử dụng này gắn với một mã định danh ứng dụng ngẫu nhiên, không gắn với tên của bạn, và không bao giờ bao gồm ảnh, góc đầu gối hay thông tin chấn thương của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们使用 Google Analytics for Firebase 来了解应用的使用情况，例如应用的打开次数、浏览过的页面以及测量是否成功。这些使用数据关联的是一个随机的应用标识符，而不是你的名字，并且绝不会包含你的照片、膝盖角度或伤情信息。"
           }
         }
       }
@@ -8201,6 +9635,12 @@
             "state": "translated",
             "value": "ACL Rehab Tracker thu thập các thông tin sau để giúp bạn theo dõi tiến độ phục hồi chức năng:\n\n• Tên của bạn (để cá nhân hóa)\n• Ngày phẫu thuật và thông tin chấn thương (để tính tuần hồi phục)\n• Các lần đo góc đầu gối (giá trị duỗi gối và gập gối)\n• Ảnh đầu gối bạn gửi để AI phân tích góc\n\nMọi dữ liệu đều gắn với một tài khoản ẩn danh. Chúng tôi không thu thập email, số điện thoại hay bất kỳ thông tin định danh cá nhân nào khác của bạn."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ACL Rehab Tracker 会收集以下信息，帮助你记录康复进度：\n\n• 你的名字（用于个性化显示）\n• 手术日期和伤情信息（用于计算康复周数）\n• 膝盖角度的测量结果（伸直和屈曲的数值）\n• 你提交用于 AI 角度分析的膝盖照片\n\n所有数据都关联到一个匿名账号。我们不会收集你的电子邮件、电话号码或任何其他个人身份信息。"
+          }
         }
       }
     },
@@ -8241,6 +9681,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vì tài khoản của bạn là ẩn danh, việc gỡ cài đặt ứng dụng trên thực tế sẽ khiến bạn không còn truy cập được dữ liệu. Nếu bạn muốn dữ liệu của mình bị xóa vĩnh viễn khỏi máy chủ của chúng tôi, vui lòng liên hệ với chúng tôi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由于你的账号是匿名的，卸载应用后你实际上就无法再访问这些数据。如果你希望从我们的服务器上永久删除你的数据，请联系我们。"
           }
         }
       }
@@ -8283,6 +9729,12 @@
             "state": "translated",
             "value": "Dữ liệu của bạn được lưu trữ an toàn trên Google Firebase (Firestore và Cloud Storage) và chỉ gắn với ID người dùng ẩn danh của bạn. Ảnh được lưu trong Firebase Storage và chỉ tài khoản của bạn mới truy cập được."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的数据安全地存储在 Google Firebase（Firestore 和 Cloud Storage）中，并且只与你的匿名用户 ID 关联。照片存储在 Firebase Storage 中，只有你的账号可以访问。"
+          }
         }
       }
     },
@@ -8323,6 +9775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ảnh đầu gối và thông tin chấn thương của bạn được xử lý trên Google Cloud Vertex AI để AI phân tích góc, còn dữ liệu sử dụng ẩn danh được xử lý bởi Google Analytics cho Firebase. Google đóng vai trò là bên xử lý dữ liệu trong cả hai trường hợp.\n\nNgoài việc xử lý này, chúng tôi không bán, chia sẻ hay phân phối dữ liệu của bạn cho bất kỳ bên thứ ba nào khác. Dữ liệu phục hồi chức năng của bạn chỉ được dùng để cung cấp cho bạn các tính năng của ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的膝盖照片和伤情信息会在 Google Cloud Vertex AI 上处理，用于 AI 角度分析；匿名的使用数据由 Google Analytics for Firebase 处理。在这两种情况下，Google 都是数据处理方。\n\n除上述处理之外，我们不会向任何其他第三方出售、分享或分发你的数据。你的康复数据仅用于为你提供本应用的功能。"
           }
         }
       }
