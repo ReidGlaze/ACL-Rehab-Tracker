@@ -19,23 +19,32 @@ enum AnalyticsService {
         case save
     }
 
+    /// Every event goes through here. Debug builds also note the event's name (never its
+    /// parameters) in the debug event log, so tests can see what was logged.
+    private static func logEvent(_ name: String, parameters: [String: Any]?) {
+        #if DEBUG
+        DebugEventLog.record("ACL_ANALYTICS \(name)")
+        #endif
+        Analytics.logEvent(name, parameters: parameters)
+    }
+
     static func onboardingCompleted() {
-        Analytics.logEvent("onboarding_complete", parameters: nil)
+        logEvent("onboarding_complete", parameters: nil)
     }
 
     static func aiConsent(accepted: Bool) {
-        Analytics.logEvent("ai_consent", parameters: ["accepted": accepted ? "true" : "false"])
+        logEvent("ai_consent", parameters: ["accepted": accepted ? "true" : "false"])
     }
 
     static func measurementStarted(type: MeasurementType, source: Source) {
-        Analytics.logEvent("measurement_started", parameters: [
+        logEvent("measurement_started", parameters: [
             "measurement_type": type.rawValue,
             "source": source.rawValue,
         ])
     }
 
     static func measurementAnalyzed(type: MeasurementType, source: Source) {
-        Analytics.logEvent("measurement_analyzed", parameters: [
+        logEvent("measurement_analyzed", parameters: [
             "measurement_type": type.rawValue,
             "source": source.rawValue,
         ])
@@ -47,17 +56,17 @@ enum AnalyticsService {
             "stage": stage.rawValue,
         ]
         if let source { params["source"] = source.rawValue }
-        Analytics.logEvent("measurement_failed", parameters: params)
+        logEvent("measurement_failed", parameters: params)
     }
 
     static func measurementRetaken(type: MeasurementType) {
-        Analytics.logEvent("measurement_retake", parameters: ["measurement_type": type.rawValue])
+        logEvent("measurement_retake", parameters: ["measurement_type": type.rawValue])
     }
 
     /// `saveCount` is the user's lifetime saved-measurement count, so GA can show
     /// how many users get to their 2nd, 5th, 10th measurement.
     static func measurementSaved(type: MeasurementType, saveCount: Int) {
-        Analytics.logEvent("measurement_saved", parameters: [
+        logEvent("measurement_saved", parameters: [
             "measurement_type": type.rawValue,
             "save_count": saveCount,
         ])
@@ -65,22 +74,22 @@ enum AnalyticsService {
 
     /// The user switched measuring method in the chooser.
     static func measureModeSelected(_ mode: MeasureMode) {
-        Analytics.logEvent("measure_mode_selected", parameters: ["mode": mode.rawValue])
+        logEvent("measure_mode_selected", parameters: ["mode": mode.rawValue])
     }
 
     /// How an Accurate-mode photo ended: measured, measured_unchecked, no_leg or check_failed.
     static func accurateModeOutcome(_ outcome: String) {
-        Analytics.logEvent("accurate_mode_outcome", parameters: ["outcome": outcome])
+        logEvent("accurate_mode_outcome", parameters: ["outcome": outcome])
     }
 
     /// The Accurate-mode self-timer was set to 0 (off), 5 or 10 seconds.
     static func selfTimerChanged(seconds: Int) {
-        Analytics.logEvent("self_timer_changed", parameters: ["seconds": seconds])
+        logEvent("self_timer_changed", parameters: ["seconds": seconds])
     }
 
     /// SwiftUI tabs don't trigger automatic screen tracking, so log them explicitly.
     static func screenViewed(_ name: String) {
-        Analytics.logEvent(AnalyticsEventScreenView, parameters: [
+        logEvent(AnalyticsEventScreenView, parameters: [
             AnalyticsParameterScreenName: name,
             AnalyticsParameterScreenClass: name,
         ])

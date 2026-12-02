@@ -188,6 +188,9 @@ struct MeasureModeChooser: View {
             .cornerRadius(AppRadius.sm)
     }
 
+    /// The "AI checks the photo" step. Never in the China mainland store, where no AI is used.
+    private var showsPhotoCheckStep: Bool { KneeAnalyzer.photoCheckEnabled && !onlyWholeBody }
+
     private var howItWorks: some View {
         VStack(alignment: .leading, spacing: AppSpacing.md) {
             HStack(spacing: AppSpacing.sm) {
@@ -202,12 +205,12 @@ struct MeasureModeChooser: View {
             step(1, icon: "figure.stand",
                  title: String(localized: "Whole body, side-on"),
                  detail: String(localized: "Prop your phone up or ask someone to take the photo. Head to feet in the picture, with the camera looking at the side of your leg."))
-            if KneeAnalyzer.photoCheckEnabled {
+            if showsPhotoCheckStep {
                 step(2, icon: "checkmark.shield",
                      title: String(localized: "AI checks the photo"),
                      detail: String(localized: "It only decides whether the photo is usable, for example that your leg isn't cut off. If not, it tells you what to change."))
             }
-            step(KneeAnalyzer.photoCheckEnabled ? 3 : 2, icon: "iphone",
+            step(showsPhotoCheckStep ? 3 : 2, icon: "iphone",
                  title: String(localized: "Your phone measures the angle"),
                  detail: String(localized: "It marks your hip, knee and ankle and measures the angle between the lines. You see the lines on your photo and can drag a dot if one is off. Pinch the photo to zoom in."))
 

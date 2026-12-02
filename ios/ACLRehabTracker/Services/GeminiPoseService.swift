@@ -20,7 +20,7 @@ class GeminiPoseService {
         // App Store, whatever the screen that asked for it.
         guard await AppRegion.aiRequestsAllowed() else {
             #if DEBUG
-            print("ACL_AI_REQUEST blocked \(functionName) (China storefront)")
+            DebugEventLog.record("ACL_AI_REQUEST blocked \(functionName) (China storefront)")
             #endif
             throw GeminiPoseError.notAvailableInRegion
         }
@@ -62,7 +62,7 @@ class GeminiPoseService {
             callable.timeoutInterval = 120
             #endif
             #if DEBUG
-            print("ACL_AI_REQUEST sent \(functionName)")
+            DebugEventLog.record("ACL_AI_REQUEST sent \(functionName)")
             #endif
             let result = try await callable.call(requestData)
 

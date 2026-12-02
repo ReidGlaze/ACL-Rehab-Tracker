@@ -52,7 +52,14 @@ final class KneeAnalyzer {
     /// The AI photo check (`checkKneePhoto`) is not deployed yet, so the app neither calls it nor
     /// tells users about it. Whole-body mode then measures entirely on the phone. Turn this on in the
     /// same release that deploys the function.
-    static let photoCheckEnabled = false
+    static var photoCheckEnabled: Bool {
+        #if DEBUG
+        // Tests: `-forcePhotoCheck YES` turns the check on, to show that the China mainland store
+        // still sends nothing (and that other stores do send it).
+        if UserDefaults.standard.bool(forKey: "forcePhotoCheck") { return true }
+        #endif
+        return false
+    }
 
     /// Returns nil when the check couldn't run (offline, rate limited, not deployed). A check that
     /// can't run must never stop the user from measuring.
@@ -61,7 +68,7 @@ final class KneeAnalyzer {
         // Same gate as the angle request: no AI request from the China mainland App Store.
         guard await AppRegion.aiRequestsAllowed() else {
             #if DEBUG
-            print("ACL_AI_REQUEST blocked checkKneePhoto (China storefront)")
+            DebugEventLog.record("ACL_AI_REQUEST blocked checkKneePhoto (China storefront)")
             #endif
             return nil
         }
@@ -79,7 +86,7 @@ final class KneeAnalyzer {
                 requestData["language"] = language
             }
             #if DEBUG
-            print("ACL_AI_REQUEST sent checkKneePhoto")
+            DebugEventLog.record("ACL_AI_REQUEST sent checkKneePhoto")
             #endif
             let response = try await callable.call(requestData)
             return Self.parseCheck(response.data)

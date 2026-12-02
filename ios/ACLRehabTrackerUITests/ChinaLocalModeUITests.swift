@@ -10,6 +10,8 @@ import XCTest
 ///   -resetLocalData YES            forgets local mode and deletes the local files
 ///   -resetOnboarding YES           forgets that onboarding was finished
 ///   -localStoreSelfTest YES        runs the LocalStore checks and shows the result
+///   -forcePhotoCheck YES           turns the (normally off) AI photo check on
+///   -debugEventLog <file>          appends one line per AI request and analytics event
 ///
 /// The photo test needs `TEST_RUNNER_PHOTO_DIR` with seated.jpg, as in `AccurateModeUITests`.
 /// Screenshots go to `TEST_RUNNER_SHOTS_DIR` (default /tmp/acl-local-mode-shots).
@@ -42,12 +44,39 @@ final class ChinaLocalModeUITests: XCTestCase {
         }
     }
 
+    /// The file the app's debug event log is appended to during the current test.
+    private var eventLogPath: String { "\(shotsDir)/events-\(name.split(separator: " ").last?.dropLast() ?? "test").log" }
+
+    private func startEventLog() {
+        try? FileManager.default.removeItem(atPath: eventLogPath)
+    }
+
+    private func eventLog() -> String {
+        (try? String(contentsOfFile: eventLogPath, encoding: .utf8)) ?? ""
+    }
+
     @MainActor
     private func launch(_ args: [String]) {
         app?.terminate()
         app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + args
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-debugEventLog", eventLogPath] + args
         app.launch()
+    }
+
+    /// Feeds the seated photo to Whole-body mode and waits for what comes next: the result, or
+    /// the retake screen when a photo check turned it down.
+    @MainActor
+    private func measureSeatedPhoto(_ args: [String]) throws {
+        guard let photoDir, FileManager.default.fileExists(atPath: "\(photoDir)/seated.jpg") else {
+            throw XCTSkip("Set TEST_RUNNER_PHOTO_DIR to run the measuring part.")
+        }
+        launch(args + ["-onboardingComplete", "YES", "-startTab", "Measure", "-measureMode", "accurate",
+                       "-testPhoto", "\(photoDir)/seated.jpg", "-testKeypoints", Self.seatedKeypoints, "-testInjuredKnee", "right"])
+        let angle = app.staticTexts["measure.angle"]
+        let retake = app.staticTexts["retake.message"]
+        let deadline = Date().addingTimeInterval(60)
+        while Date() < deadline, !angle.exists, !retake.exists { Thread.sleep(forTimeInterval: 0.5) }
+        XCTAssertTrue(angle.exists || retake.exists, "Whole-body mode gave a result or asked for a retake")
     }
 
     @MainActor
@@ -112,7 +141,9 @@ final class ChinaLocalModeUITests: XCTestCase {
 
     @MainActor
     func testChinaBlocked_EverythingWorksOnThePhone() throws {
-        let base = Self.china + Self.blockedNewPhone
+        // The AI photo check is forced on for the whole flow, to show it is stopped, not sent.
+        let base = Self.china + Self.blockedNewPhone + ["-forcePhotoCheck", "YES"]
+        startEventLog()
 
         // Onboarding finishes (today it cannot), with no "Unable to connect" alert.
         launch(base + ["-resetLocalData", "YES", "-resetOnboarding", "YES", "-resetMeasureMode", "YES"])
@@ -165,6 +196,15 @@ final class ChinaLocalModeUITests: XCTestCase {
         app.alerts.buttons["Delete"].tap()
         XCTAssertTrue(app.buttons["Get Started"].waitForExistence(timeout: 15), "Back to the welcome screen")
 
+        // No AI request left the app at any point, although the photo check was attempted, and the
+        // funnel events were logged with no signed-in user.
+        let log = eventLog()
+        XCTAssertFalse(log.contains("ACL_AI_REQUEST sent"), "No AI request in the China store:\n\(log)")
+        XCTAssertTrue(log.contains("ACL_AI_REQUEST blocked checkKneePhoto"), "The photo check was stopped where requests are built:\n\(log)")
+        for event in ["onboarding_complete", "measurement_started", "measurement_analyzed", "measurement_saved", "screen_view"] {
+            XCTAssertTrue(log.contains("ACL_ANALYTICS \(event)"), "Analytics logged \(event) in local mode:\n\(log)")
+        }
+
         // Nothing is left.
         launch(base + ["-onboardingComplete", "YES", "-startTab", "History"])
         XCTAssertTrue(app.staticTexts["No measurements yet"].waitForExistence(timeout: 20), "Delete all data removed the measurements")
@@ -186,6 +226,32 @@ final class ChinaLocalModeUITests: XCTestCase {
         let delete = app.buttons["profile.delete"]
         XCTAssertTrue(delete.waitForExistence(timeout: 10))
         XCTAssertEqual(delete.label, "Delete Account", "The online profile screen")
+    }
+
+    // MARK: - China store, storage reachable, photo check forced on: still no AI request
+
+    @MainActor
+    func testChinaNotBlocked_PhotoCheckForced_SendsNoAIRequest() throws {
+        startEventLog()
+        try measureSeatedPhoto(Self.china + ["-forcePhotoCheck", "YES", "-resetLocalData", "YES"])
+        XCTAssertTrue(app.staticTexts["measure.angle"].exists, "Measured on the phone; a stopped check never asks for a retake")
+        XCTAssertTrue(app.buttons["Save"].exists)
+        let log = eventLog()
+        XCTAssertFalse(log.contains("ACL_AI_REQUEST sent"), "No AI request in the China store:\n\(log)")
+        XCTAssertTrue(log.contains("ACL_AI_REQUEST blocked checkKneePhoto"), log)
+        shot("china-online-photo-check-forced")
+    }
+
+    // MARK: - Outside China, photo check forced on: the request is sent, as it would be
+
+    @MainActor
+    func testUSA_PhotoCheckForced_SendsTheRequest() throws {
+        startEventLog()
+        try measureSeatedPhoto(Self.usa + ["-forcePhotoCheck", "YES", "-resetLocalData", "YES"])
+        let log = eventLog()
+        XCTAssertTrue(log.contains("ACL_AI_REQUEST sent checkKneePhoto"), "Outside China the photo check goes out:\n\(log)")
+        XCTAssertFalse(log.contains("ACL_AI_REQUEST blocked"), log)
+        shot("usa-photo-check-forced")
     }
 
     // MARK: - Outside China, storage unreachable: unchanged (the alert, and onboarding cannot finish)
