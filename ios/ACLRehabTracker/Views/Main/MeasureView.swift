@@ -837,10 +837,10 @@ struct MeasureView: View {
     }
 
     private func loadUserProfile() async {
-        guard let uid = authService.currentUserId else { return }
+        guard DataStore.shared.isReady else { return }
 
         do {
-            userProfile = try await FirestoreService.shared.getUserProfile(uid: uid)
+            userProfile = try await DataStore.shared.getUserProfile()
         } catch {
             print("Failed to load user profile: \(error)")
         }
@@ -1121,7 +1121,7 @@ struct MeasureView: View {
 
     private func handleSave() {
         guard poseResult != nil || accurateKeypoints != nil,
-              let uid = authService.currentUserId else { return }
+              DataStore.shared.isReady else { return }
 
         // Read once, before the screen changes: in Accurate mode the angle comes from the dots.
         let angle = displayedAngle
@@ -1133,7 +1133,7 @@ struct MeasureView: View {
         Task {
             do {
                 // Get surgery date to calculate week
-                let profile = try await FirestoreService.shared.getUserProfile(uid: uid)
+                let profile = try await DataStore.shared.getUserProfile()
                 let surgeryDate = profile?.surgeryDate ?? Date()
                 let weekPostOp = DateHelpers.calculateWeekPostOp(from: surgeryDate)
 
@@ -1144,8 +1144,7 @@ struct MeasureView: View {
                 var photoUrl = ""
                 if let image = cameraService.capturedImage {
                     do {
-                        photoUrl = try await StorageService.shared.uploadImage(
-                            uid: uid,
+                        photoUrl = try await DataStore.shared.savePhoto(
                             measurementId: measurementId,
                             image: image
                         )
@@ -1166,7 +1165,7 @@ struct MeasureView: View {
                     adjusted: adjusted
                 )
 
-                _ = try await FirestoreService.shared.saveMeasurement(uid: uid, measurement: measurement)
+                _ = try await DataStore.shared.saveMeasurement(measurement)
 
                 await MainActor.run {
                     // Success haptic

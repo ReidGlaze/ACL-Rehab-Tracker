@@ -63,6 +63,11 @@ final class AppRegion: ObservableObject {
         return !region.isChinaStorefront
     }
 
+    /// The storefront once this launch's first lookup has answered (or after a short wait).
+    static func resolvedIsChinaStorefront() async -> Bool {
+        await !aiRequestsAllowed()
+    }
+
     /// UI tests and screenshots: `-testStorefront CHN` (or `USA`) stands in for the App Store's answer.
     private static var debugOverride: String? {
         #if DEBUG

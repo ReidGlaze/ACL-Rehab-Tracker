@@ -34,6 +34,13 @@ struct PrivacyPolicyView: View {
                         """)
                     }
 
+                    // China mainland App Store version: what local mode means for the user's data.
+                    if AppRegion.shared.isChinaStorefront {
+                        Text("In the China mainland App Store version, when the app cannot reach its online storage, your measurements and photos are kept only on your phone and are not uploaded.")
+                            .font(AppTypography.body)
+                            .foregroundColor(AppColors.textSecondary)
+                    }
+
                     section(title: String(localized: "AI Knee Angle Analysis")) {
                         String(localized: "privacy.ai.body", defaultValue: """
                         When you submit a photo for angle measurement, the following data is sent \

@@ -47,26 +47,53 @@ struct ContentView: View {
     @State private var surgeryDate = Date()
     @State private var selectedTab: MainTab = .home
     @State private var errorMessage: String?
+    #if DEBUG
+    /// The result of `-localStoreSelfTest YES`; nil otherwise.
+    @State private var selfTestResult: String?
+    #endif
 
     var body: some View {
         Group {
-            if authService.isLoading {
-                loadingView
-            } else if !onboardingComplete {
-                onboardingFlow
+            #if DEBUG
+            if let selfTestResult {
+                Text(verbatim: selfTestResult)
+                    .accessibilityIdentifier("localStoreSelfTest.result")
             } else {
-                mainTabView
+                rootContent
             }
+            #else
+            rootContent
+            #endif
         }
         .task {
             // Start the App Store storefront lookup with the app, before any measuring screen.
             _ = AppRegion.shared
+            #if DEBUG
+            if UserDefaults.standard.bool(forKey: "localStoreSelfTest") {
+                selfTestResult = await LocalStoreSelfTest.run()
+                return
+            }
+            if UserDefaults.standard.bool(forKey: "resetLocalData") {
+                await authService.debugResetLocalMode()
+            }
+            #endif
             await ensureAuthenticated()
         }
         .alert("Error", isPresented: .init(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("OK", role: .cancel) { }
         } message: {
             Text(errorMessage ?? "")
+        }
+    }
+
+    @ViewBuilder
+    private var rootContent: some View {
+        if authService.isLoading {
+            loadingView
+        } else if !onboardingComplete {
+            onboardingFlow
+        } else {
+            mainTabView
         }
     }
 
@@ -182,22 +209,56 @@ struct ContentView: View {
             return
         }
 
-        do {
-            _ = try await authService.signInAnonymously()
-            #if ACL_MODEL_TEST
-            if let uid = authService.currentUserId {
-                print("ACL_MODEL_TEST_UID=\(uid)")
+        // Local mode stays on for this phone; there is no account to sign in to.
+        if authService.isLocalMode { return }
+
+        // The sign-in starts at once, as always. Only what happens when it fails depends on the store.
+        let signIn = Task { try await authService.signInAnonymously() }
+
+        guard await AppRegion.resolvedIsChinaStorefront() else {
+            do {
+                _ = try await signIn.value
+                #if ACL_MODEL_TEST
+                if let uid = authService.currentUserId {
+                    print("ACL_MODEL_TEST_UID=\(uid)")
+                }
+                #endif
+            } catch {
+                print("Auth error: \(error)")
+                errorMessage = String(localized: "Unable to connect. Please check your internet connection and try again.")
             }
-            #endif
-        } catch {
-            print("Auth error: \(error)")
-            errorMessage = String(localized: "Unable to connect. Please check your internet connection and try again.")
+            return
+        }
+
+        // China mainland App Store: where the app's online storage can't be reached, the sign-in
+        // fails or hangs. Give it a few seconds, then keep everything on the phone instead of
+        // stopping the user with an error they can do nothing about.
+        let signedIn = await withTaskGroup(of: Bool.self) { group in
+            group.addTask { (try? await signIn.value) != nil }
+            group.addTask {
+                try? await Task.sleep(for: .seconds(Self.chinaSignInWait))
+                return false
+            }
+            let first = await group.next() ?? false
+            group.cancelAll()
+            return first
+        }
+        if !signedIn, authService.currentUserId == nil {
+            authService.enterLocalMode()
         }
     }
 
+    /// How long the China mainland store version waits for sign-in before going to local mode.
+    private static let chinaSignInWait: Double = 8
+
     // MARK: - Onboarding Completion
     private func completeOnboarding() async {
-        guard let uid = authService.currentUserId else { return }
+        // China mainland store: if the sign-in is still undecided, wait for the decision (a user or
+        // local mode) rather than leave the last onboarding step doing nothing.
+        if !DataStore.shared.isReady, AppRegion.shared.isChinaStorefront {
+            await ensureAuthenticated()
+        }
+        guard DataStore.shared.isReady else { return }
 
         AnalyticsService.onboardingCompleted()
 
@@ -210,7 +271,7 @@ struct ContentView: View {
         )
 
         do {
-            try await FirestoreService.shared.saveUserProfile(uid: uid, profile: profile)
+            try await DataStore.shared.saveUserProfile(profile)
             await MainActor.run {
                 onboardingComplete = true
             }

@@ -2207,6 +2207,46 @@
         }
       }
     },
+    "Delete All Data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar todos los datos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारा डेटा डिलीट करें"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir todos os dados"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить все данные"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa toàn bộ dữ liệu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除所有数据"
+          }
+        }
+      }
+    },
     "Delete Measurement": {
       "localizations": {
         "es": {
@@ -2243,6 +2283,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除测量记录"
+          }
+        }
+      }
+    },
+    "Delete all data?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar todos los datos?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारा डेटा डिलीट करें?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir todos os dados?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить все данные?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa toàn bộ dữ liệu?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要删除所有数据吗？"
           }
         }
       }
@@ -4323,6 +4403,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "如果你对本政策有任何疑问，请通过 support@twintipsolutions.com 联系我们。"
+          }
+        }
+      }
+    },
+    "In the China mainland App Store version, when the app cannot reach its online storage, your measurements and photos are kept only on your phone and are not uploaded.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la versión del App Store de China continental, cuando la app no puede conectarse a su almacenamiento en línea, tus mediciones y fotos se guardan solo en tu teléfono y no se suben."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चीन (मुख्य भूमि) के App Store वाले वर्शन में, जब ऐप अपने ऑनलाइन स्टोरेज तक नहीं पहुंच पाता, तो आपके माप और फ़ोटो सिर्फ़ आपके फ़ोन में रखे जाते हैं और अपलोड नहीं किए जाते।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na versão da App Store da China continental, quando o app não consegue acessar o armazenamento online, suas medições e fotos ficam apenas no seu celular e não são enviadas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В версии для App Store материкового Китая, когда приложение не может подключиться к онлайн-хранилищу, ваши измерения и фото хранятся только на телефоне и никуда не отправляются."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ở phiên bản trên App Store Trung Quốc đại lục, khi ứng dụng không kết nối được với nơi lưu trữ trực tuyến, các lần đo và ảnh của bạn chỉ được lưu trên điện thoại và không được tải lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在中国大陆 App Store 版本中，当应用无法连接在线存储时，你的测量记录和照片只保存在你的手机上，不会上传。"
           }
         }
       }
@@ -6647,6 +6767,46 @@
         }
       }
     },
+    "Saved on this phone only": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado solo en este teléfono"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ इस फ़ोन में सेव है"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvo apenas neste celular"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранено только на этом телефоне"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ lưu trên điện thoại này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅保存在这部手机上"
+          }
+        }
+      }
+    },
     "Self-timer %lld seconds": {
       "localizations": {
         "es": {
@@ -7887,6 +8047,46 @@
         }
       }
     },
+    "This will permanently delete all measurements and photos on this phone. This cannot be undone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto eliminará permanentemente todas las mediciones y fotos de este teléfono. No se puede deshacer."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इससे इस फ़ोन के सारे माप और फ़ोटो हमेशा के लिए हट जाएंगे। इसे वापस नहीं किया जा सकता।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso excluirá permanentemente todas as medições e fotos deste celular. Não é possível desfazer."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все измерения и фото на этом телефоне будут удалены навсегда. Отменить это нельзя."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác này sẽ xóa vĩnh viễn mọi lần đo và ảnh trên điện thoại này. Không thể hoàn tác."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这将永久删除这部手机上的所有测量记录和照片。此操作无法撤销。"
+          }
+        }
+      }
+    },
     "This will permanently delete this measurement and its photo. This cannot be undone.": {
       "localizations": {
         "es": {
@@ -9083,6 +9283,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的左侧朝向相机，但个人资料里填的是右膝。请确认这些点在你的右腿上，或者让右腿靠近相机后重拍。"
+          }
+        }
+      }
+    },
+    "Your measurements and photos are kept on this phone and in its backup. If you delete the app without a backup, they are gone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus mediciones y fotos se guardan en este teléfono y en su copia de seguridad. Si eliminas la app sin tener una copia de seguridad, se pierden."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके माप और फ़ोटो इस फ़ोन में और इसके बैकअप में रखे जाते हैं। अगर आप बिना बैकअप के ऐप डिलीट करते हैं, तो ये चले जाएंगे।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suas medições e fotos ficam neste celular e no backup dele. Se você apagar o app sem ter um backup, elas se perdem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваши измерения и фото хранятся на этом телефоне и в его резервной копии. Если удалить приложение без резервной копии, они пропадут."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các lần đo và ảnh của bạn được lưu trên điện thoại này và trong bản sao lưu của máy. Nếu bạn xóa ứng dụng mà không có bản sao lưu, chúng sẽ mất."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的测量记录和照片保存在这部手机及其备份中。如果在没有备份的情况下删除应用，它们将无法找回。"
           }
         }
       }

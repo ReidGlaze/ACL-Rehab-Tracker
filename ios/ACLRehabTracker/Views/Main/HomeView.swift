@@ -168,14 +168,14 @@ struct HomeView: View {
 
     // MARK: - Data Loading
     private func loadData() async {
-        guard let uid = authService.currentUserId else {
+        guard DataStore.shared.isReady else {
             isLoading = false
             return
         }
 
         do {
             // Get profile
-            if let profile = try await FirestoreService.shared.getUserProfile(uid: uid) {
+            if let profile = try await DataStore.shared.getUserProfile() {
                 await MainActor.run {
                     userName = profile.name
                     weekPostOp = DateHelpers.calculateWeekPostOp(from: profile.surgeryDate)
@@ -191,7 +191,7 @@ struct HomeView: View {
             #endif
 
             // Get measurements
-            let measurements = try await FirestoreService.shared.getMeasurements(uid: uid)
+            let measurements = try await DataStore.shared.getMeasurements()
             await MainActor.run {
                 latestExtension = measurements.first { $0.type == .extension }
                 latestFlexion = measurements.first { $0.type == .flexion }

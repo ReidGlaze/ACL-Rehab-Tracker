@@ -189,13 +189,13 @@ struct RehabProgressView: View {
 
     // MARK: - Data Loading
     private func loadData() async {
-        guard let uid = authService.currentUserId else {
+        guard DataStore.shared.isReady else {
             isLoading = false
             return
         }
 
         do {
-            let data = try await FirestoreService.shared.getMeasurements(uid: uid)
+            let data = try await DataStore.shared.getMeasurements()
             await MainActor.run {
                 measurements = data
                 isLoading = false

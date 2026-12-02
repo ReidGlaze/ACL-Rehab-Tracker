@@ -16,6 +16,7 @@ struct ProfileView: View {
     @State private var showDeleteConfirmation = false
     @State private var isDeleting = false
     @AppStorage("onboardingComplete") private var onboardingComplete = false
+    private var isLocalMode: Bool { AuthService.shared.isLocalMode }
 
     var body: some View {
         NavigationStack {
@@ -159,11 +160,30 @@ struct ProfileView: View {
                         Button(role: .destructive) {
                             showDeleteConfirmation = true
                         } label: {
-                            Text("Delete Account")
+                            Text(isLocalMode ? String(localized: "Delete All Data") : String(localized: "Delete Account"))
                                 .font(AppTypography.footnote)
                                 .foregroundColor(.red)
                         }
                         .padding(.top, AppSpacing.lg)
+                        .accessibilityIdentifier("profile.delete")
+
+                        // Local mode only: there is no account and nothing is stored online.
+                        if isLocalMode {
+                            VStack(spacing: 4) {
+                                Text("Saved on this phone only")
+                                    .font(AppTypography.footnote.weight(.semibold))
+                                    .foregroundColor(AppColors.textSecondary)
+                                Text("Your measurements and photos are kept on this phone and in its backup. If you delete the app without a backup, they are gone.")
+                                    .font(AppTypography.caption1)
+                                    .foregroundColor(AppColors.textTertiary)
+                                    .multilineTextAlignment(.center)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, AppSpacing.md)
+                            .accessibilityElement(children: .combine)
+                            .accessibilityIdentifier("profile.localOnly")
+                        }
 
                         // Version Info
                         Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")")
@@ -191,16 +211,13 @@ struct ProfileView: View {
             } message: {
                 Text(errorMessage ?? "")
             }
-            .alert("Delete Account?", isPresented: $showDeleteConfirmation) {
+            .alert(isLocalMode ? String(localized: "Delete all data?") : String(localized: "Delete Account?"), isPresented: $showDeleteConfirmation) {
                 Button("Cancel", role: .cancel) { }
                 Button("Delete", role: .destructive) {
                     Task {
                         isDeleting = true
                         do {
-                            if let uid = AuthService.shared.currentUserId {
-                                try await FirestoreService.shared.deleteUserData(uid: uid)
-                            }
-                            try await AuthService.shared.deleteUser()
+                            try await DataStore.shared.deleteAllData()
                             onboardingComplete = false
                             dismiss()
                         } catch {
@@ -211,18 +228,20 @@ struct ProfileView: View {
                     }
                 }
             } message: {
-                Text("This will permanently delete your account and all data. This action cannot be undone.")
+                Text(isLocalMode
+                     ? String(localized: "This will permanently delete all measurements and photos on this phone. This cannot be undone.")
+                     : String(localized: "This will permanently delete your account and all data. This action cannot be undone."))
             }
         }
     }
 
     private func loadProfile() async {
-        guard let uid = AuthService.shared.currentUserId else {
+        guard DataStore.shared.isReady else {
             isLoading = false
             return
         }
         do {
-            if let profile = try await FirestoreService.shared.getUserProfile(uid: uid) {
+            if let profile = try await DataStore.shared.getUserProfile() {
                 name = profile.name
                 injuredKnee = profile.injuredKnee
                 injuryType = profile.injuryType
@@ -236,7 +255,7 @@ struct ProfileView: View {
     }
 
     private func save() {
-        guard let uid = AuthService.shared.currentUserId else { return }
+        guard DataStore.shared.isReady else { return }
         isSaving = true
         Task {
             do {
@@ -246,7 +265,7 @@ struct ProfileView: View {
                     injuredKnee: injuredKnee,
                     injuryType: injuryType
                 )
-                try await FirestoreService.shared.saveUserProfile(uid: uid, profile: profile)
+                try await DataStore.shared.saveUserProfile(profile)
                 dismiss()
             } catch {
                 print("Error saving profile: \(error)")

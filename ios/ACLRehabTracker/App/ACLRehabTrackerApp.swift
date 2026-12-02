@@ -20,6 +20,11 @@ struct ACLRehabTrackerApp: App {
             UserDefaults.standard.removeObject(forKey: "accuratePoseGuideSeen")
             UserDefaults.standard.removeObject(forKey: "accurateSelfTimerSeconds")
         }
+        // UI tests: `-resetOnboarding YES` forgets that onboarding was finished, like a fresh install.
+        // (Passing `-onboardingComplete NO` instead would also stop the app from ever finishing it.)
+        if UserDefaults.standard.bool(forKey: "resetOnboarding") {
+            UserDefaults.standard.removeObject(forKey: "onboardingComplete")
+        }
         if UserDefaults.standard.bool(forKey: "resetSelfTimer") {
             UserDefaults.standard.removeObject(forKey: "accurateSelfTimerSeconds")
         }

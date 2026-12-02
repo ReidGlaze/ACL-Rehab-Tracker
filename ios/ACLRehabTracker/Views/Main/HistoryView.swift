@@ -60,6 +60,17 @@ struct HistoryView: View {
                 Text("History")
                     .font(AppTypography.largeTitle)
                     .foregroundColor(AppColors.text)
+                // Local mode only: nothing here is stored online.
+                if authService.isLocalMode {
+                    Spacer()
+                    Label(String(localized: "Saved on this phone only"), systemImage: "iphone")
+                        .font(AppTypography.caption1)
+                        .foregroundColor(AppColors.textSecondary)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                        .multilineTextAlignment(.trailing)
+                        .accessibilityIdentifier("history.localOnly")
+                }
                 Spacer()
             }
             .padding(.horizontal, AppSpacing.lg)
@@ -283,7 +294,7 @@ struct HistoryView: View {
 
         Task {
             do {
-                let image = try await StorageService.shared.downloadImage(from: urlString)
+                let image = try await DataStore.shared.loadImage(from: urlString)
                 await MainActor.run {
                     loadedImage = image
                     isLoadingPhoto = false
@@ -299,18 +310,12 @@ struct HistoryView: View {
 
     // MARK: - Delete
     private func deleteMeasurement(_ measurement: Measurement) {
-        guard let uid = authService.currentUserId,
-              let measurementId = measurement.id else { return }
+        guard DataStore.shared.isReady, measurement.id != nil else { return }
 
         Task {
             do {
-                // Delete photo from Storage if it exists
-                if !measurement.photoUrl.isEmpty {
-                    try? await StorageService.shared.deletePhoto(uid: uid, measurementId: measurementId)
-                }
-
-                // Delete measurement from Firestore
-                try await FirestoreService.shared.deleteMeasurement(uid: uid, measurementId: measurementId)
+                // The photo (if any), then the measurement
+                try await DataStore.shared.deleteMeasurement(measurement)
 
                 // Remove from local list
                 await MainActor.run {
@@ -328,13 +333,13 @@ struct HistoryView: View {
 
     // MARK: - Data Loading
     private func loadData() async {
-        guard let uid = authService.currentUserId else {
+        guard DataStore.shared.isReady else {
             isLoading = false
             return
         }
 
         do {
-            let data = try await FirestoreService.shared.getMeasurements(uid: uid)
+            let data = try await DataStore.shared.getMeasurements()
             await MainActor.run {
                 measurements = data
                 isLoading = false
@@ -450,7 +455,7 @@ struct MeasurementRow: View {
         .task(id: measurement.photoUrl) {
             guard !measurement.photoUrl.isEmpty else { return }
             do {
-                let image = try await StorageService.shared.downloadImage(from: measurement.photoUrl)
+                let image = try await DataStore.shared.loadImage(from: measurement.photoUrl)
                 await MainActor.run { thumbnailImage = image }
             } catch {
                 print("Thumbnail load failed: \(error)")
