@@ -21,7 +21,7 @@ object GeminiPoseService {
     private val functions = FirebaseFunctions.getInstance("us-central1")
 
     /**
-     * `language` is the language the UI is showing ("es", "pt", "vi", "ru"), or null for English,
+     * `language` is the language the UI is showing ("es", "pt", "vi", "ru", "hi", "zh"), or null for English,
      * in which case the request is exactly what it has always been. Failures are thrown as
      * [LocalizedException] so the screen shows them in the phone's language.
      */

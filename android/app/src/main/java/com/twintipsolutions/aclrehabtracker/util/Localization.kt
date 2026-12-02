@@ -11,7 +11,7 @@ import com.twintipsolutions.aclrehabtracker.R
 class LocalizedException(@StringRes val messageRes: Int) : Exception()
 
 /**
- * The language the UI is showing, as the backend wants it ("es", "pt", "vi", "ru"), or null when
+ * The language the UI is showing, as the backend wants it ("es", "pt", "vi", "ru", "hi", "zh"), or null when
  * the UI is English. It comes from the string resources themselves, so it always matches the text
  * on screen, whatever the phone's language list looks like.
  */

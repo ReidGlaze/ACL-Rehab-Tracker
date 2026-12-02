@@ -12,13 +12,25 @@ object DateHelpers {
     private val translatedLanguages = setOf("es", "pt", "vi", "ru", "hi")
 
     /**
+     * True when the app shows this locale in its own language. Chinese is translated in Simplified
+     * script only; a Traditional Chinese phone sees the English app, so it keeps the English patterns.
+     */
+    private fun isTranslated(locale: Locale): Boolean = when (locale.language) {
+        in translatedLanguages -> true
+        "zh" -> runCatching {
+            android.icu.util.ULocale.addLikelySubtags(android.icu.util.ULocale.forLocale(locale)).script == "Hans"
+        }.getOrDefault(false)
+        else -> false
+    }
+
+    /**
      * Formats a date for display. English (and any language the app has no translation for) keeps
      * the fixed pattern the app has always used, so its output does not change. A translated
      * language gets the same fields in that language's natural order ("30 de noviembre de 2026").
      */
     fun format(date: Date, englishPattern: String, skeleton: String): String {
         val locale = Locale.getDefault()
-        val pattern = if (locale.language in translatedLanguages) {
+        val pattern = if (isTranslated(locale)) {
             runCatching { DateFormat.getBestDateTimePattern(locale, skeleton) }.getOrDefault(englishPattern)
         } else englishPattern
         return SimpleDateFormat(pattern, locale).format(date)
